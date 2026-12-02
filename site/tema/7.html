@@ -185,6 +185,16 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 .ctrls .chk input{width:20px;height:20px;accent-color:var(--acc)}
 .deck .empty{margin:10px 0 0;color:var(--mute)}
 @media(max-width:600px){.prog li{grid-template-columns:24px minmax(0,1fr) 3.6em auto}.prog .bar{display:none}.total{grid-template-columns:1fr}}
+.stackinfo{color:var(--mute);margin-bottom:14px}
+.stackinfo b{color:var(--ink);font-size:18px}
+.stack{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;max-width:640px}
+.sb{position:relative;aspect-ratio:1;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;font-size:17px;color:var(--mute);transition:background .15s,border-color .15s,color .15s}
+.sb:hover{border-color:var(--ok)}
+.sb.done{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#0f1a14)}
+.sb.done::after{content:"✓";position:absolute;top:4px;right:7px;font-size:12px}
+@media(max-width:520px){.stack{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:32px}
+.fopt{padding:22px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .which{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .which li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
 .which a{font-weight:600;white-space:nowrap;text-decoration:none}
@@ -380,6 +390,16 @@ if(sok){
   const run=()=>{const q=sok.value.trim().toLowerCase();$$('.rows li').forEach(li=>{li.hidden=q&&!li.dataset.k.toLowerCase().includes(q);});};
   sok.addEventListener('input',run);
   if(location.hash==='#sok')sok.focus();
+}
+
+/* STACK-avkrysning */
+const sbs=$$('.stack .sb');
+if(sbs.length){
+  let done=get('tma4245-stack',{})||{};
+  const paintS=()=>{sbs.forEach(b=>{const on=!!done[b.dataset.s];b.classList.toggle('done',on);b.setAttribute('aria-pressed',String(on));});
+    const n=$('#stN');if(n)n.textContent=Object.keys(done).length;};
+  sbs.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.s;if(done[k])delete done[k];else done[k]=1;put('tma4245-stack',done);paintS();}));
+  paintS();
 }
 
 /* kopier kontekst */

@@ -45,6 +45,16 @@ if(sok){
   if(location.hash==='#sok')sok.focus();
 }
 
+/* STACK-avkrysning */
+const sbs=$$('.stack .sb');
+if(sbs.length){
+  let done=get('tma4245-stack',{})||{};
+  const paintS=()=>{sbs.forEach(b=>{const on=!!done[b.dataset.s];b.classList.toggle('done',on);b.setAttribute('aria-pressed',String(on));});
+    const n=$('#stN');if(n)n.textContent=Object.keys(done).length;};
+  sbs.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.s;if(done[k])delete done[k];else done[k]=1;put('tma4245-stack',done);paintS();}));
+  paintS();
+}
+
 /* kopier kontekst */
 const ctx=$('#ctx');
 if(ctx){ctx.addEventListener('click',()=>{

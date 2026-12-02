@@ -207,6 +207,11 @@ def build_index():
 <h2>Innhold</h2>
 <ul class="rows">{"".join(rows)}</ul>
 </section>
+<section id="stack">
+<h2>STACK</h2>
+<p class="stackinfo"><b id="stN">0</b> av 14 gjennomført · <a href="https://stack.math.ntnu.no/course/view.php?id=57">Åpne STACK ↗</a></p>
+<div class="stack" role="group" aria-label="STACK-oppgaver gjennomført">{"".join(f'<button class="sb" data-s="{k}" aria-pressed="false" aria-label="STACK {k}">{k}</button>' for k in range(1, 15))}</div>
+</section>
 <section>
 <h2>Eksamensoppskriften</h2>
 <p class="chain">Fordelingsfunksjon <b>→</b> simulering <b>→</b> SME <b>→</b> kjikvadrat og pivot <b>→</b> konfidensintervall <b>→</b> prediksjonsintervall</p>
@@ -292,6 +297,31 @@ def build_flashcards():
     return shell("Flashcards – TMA4245", main, 0, "flashcards.html", js=js)
 
 
+FONT_OPTIONS = [
+    ("A", "Inter Tight", "Inter+Tight:wght@800", 800, "Moderne og stram"),
+    ("B", "Space Grotesk", "Space+Grotesk:wght@700", 700, "Teknisk, litt leken"),
+    ("C", "Sora", "Sora:wght@700", 700, "Geometrisk og vennlig"),
+    ("D", "Manrope", "Manrope:wght@800", 800, "Rund og ryddig"),
+    ("E", "DM Serif Display", "DM+Serif+Display", 400, "Myk, klassisk serif"),
+    ("F", "Instrument Serif", "Instrument+Serif", 400, "Elegant og tynn serif"),
+]
+
+
+def build_fonts():
+    fam = "&".join(f"family={q}" for _, _, q, _, _ in FONT_OPTIONS)
+    cards = "".join(
+        f'<div class="fopt"><p class="kicker">{k} · {escape(n)}</p>'
+        f'<div style="font-family:\'{n}\',sans-serif;font-weight:{w};font-size:clamp(52px,7vw,88px);line-height:1;letter-spacing:-.02em">Statistikk</div>'
+        f'<div style="font-family:\'{n}\',sans-serif;font-weight:{w};font-size:36px;line-height:1.1;margin-top:10px">Hypotesetesting</div>'
+        f'<p class="key" style="margin-top:8px">{d}</p></div>'
+        for k, n, q, w, d in FONT_OPTIONS)
+    main = (f'<link href="https://fonts.googleapis.com/css2?{fam}&display=swap" rel="stylesheet">'
+            '<div class="read"><p class="kicker">Velg font</p><h1 class="title">Fonter for titlene</h1>'
+            '<p class="core">Brødteksten er den samme. Si fra hvilken bokstav du vil ha.</p></div>'
+            f'<div class="fgrid">{cards}</div>')
+    return shell("Fonter – TMA4245", main, 0, "fonter.html")
+
+
 def copy_static():
     import shutil
     d = os.path.join(SRC, "static")
@@ -317,4 +347,5 @@ if __name__ == "__main__":
         if page_src(srcname):
             write(outname, build_extra(srcname, outname, label))
     write("flashcards.html", build_flashcards())
+    write("fonter.html", build_fonts())
     copy_static()

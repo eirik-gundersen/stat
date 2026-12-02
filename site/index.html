@@ -185,6 +185,16 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 .ctrls .chk input{width:20px;height:20px;accent-color:var(--acc)}
 .deck .empty{margin:10px 0 0;color:var(--mute)}
 @media(max-width:600px){.prog li{grid-template-columns:24px minmax(0,1fr) 3.6em auto}.prog .bar{display:none}.total{grid-template-columns:1fr}}
+.stackinfo{color:var(--mute);margin-bottom:14px}
+.stackinfo b{color:var(--ink);font-size:18px}
+.stack{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;max-width:640px}
+.sb{position:relative;aspect-ratio:1;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;font-size:17px;color:var(--mute);transition:background .15s,border-color .15s,color .15s}
+.sb:hover{border-color:var(--ok)}
+.sb.done{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#0f1a14)}
+.sb.done::after{content:"✓";position:absolute;top:4px;right:7px;font-size:12px}
+@media(max-width:520px){.stack{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:32px}
+.fopt{padding:22px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .which{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .which li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
 .which a{font-weight:600;white-space:nowrap;text-decoration:none}
@@ -224,6 +234,11 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 <section>
 <h2>Innhold</h2>
 <ul class="rows"><li data-k="1 Hendelser og sannsynlighet Uke 2–3 WMMY 2.1–2.8 hendelser sannsynlighet venndiagram kombinatorikk betinget bayes uavhengige total"><a href="tema/1.html" data-topic="1"><small>Uke 2–3</small><b>Hendelser og sannsynlighet</b></a></li><li data-k="2 Stokastiske variabler og fordelinger Uke 3 WMMY kap. 3 stokastisk variabel punktsannsynlighet tetthet kumulativ fordelingsfunksjon kvantil simultan marginal"><a href="tema/2.html" data-topic="2"><small>Uke 3</small><b>Stokastiske variabler og fordelinger</b></a></li><li data-k="3 Stokastisk simulering Uke 4 Evans og Rosenthal 2.10, 4.5 simulering monte carlo tilfeldige tall invers transformasjon python"><a href="tema/3.html" data-topic="3"><small>Uke 4</small><b>Stokastisk simulering</b></a></li><li data-k="4 Forventningsverdi og varians Uke 4–5 WMMY 4.1–4.3 forventning varians standardavvik kovarians korrelasjon lineærkombinasjon"><a href="tema/4.html" data-topic="4"><small>Uke 4–5</small><b>Forventningsverdi og varians</b></a></li><li data-k="5 Viktige diskrete fordelinger Uke 5–6 WMMY 5.1–5.2, 5.4–5.6 binomisk geometrisk negativ binomisk poisson poissonprosess bernoulli"><a href="tema/5.html" data-topic="5"><small>Uke 5–6</small><b>Viktige diskrete fordelinger</b></a></li><li data-k="6 Viktige kontinuerlige fordelinger Uke 6–7 WMMY 6.1–6.4, 6.6–6.7 normalfordeling eksponensial gamma kjikvadrat t-fordeling uniform"><a href="tema/6.html" data-topic="6"><small>Uke 6–7</small><b>Viktige kontinuerlige fordelinger</b></a></li><li data-k="7 Funksjoner av stokastiske variabler Uke 7–8 WMMY 7.1–7.3, 8.4, 6.5 transformasjon feilforplantning momentgenererende sentralgrenseteoremet normaltilnærming"><a href="tema/7.html" data-topic="7"><small>Uke 7–8</small><b>Funksjoner av stokastiske variabler</b></a></li><li data-k="8 Parameterestimering Uke 9 WMMY 9.1–9.5, 1.1–1.7, 8.2–8.3, 8.8, 9.14 estimator forventningsrett sme sannsynlighetsmaksimering rimelighetsfunksjon histogram boksplott"><a href="tema/8.html" data-topic="8"><small>Uke 9</small><b>Parameterestimering</b></a></li><li data-k="9 Konfidens- og prediksjonsintervall Uke 10 WMMY 9.2–9.6, 9.8, 8.5–8.6 konfidensintervall prediksjonsintervall pivot pivotal"><a href="tema/9.html" data-topic="9"><small>Uke 10</small><b>Konfidens- og prediksjonsintervall</b></a></li><li data-k="10 Hypotesetesting Uke 11–12 WMMY 10.1–10.8, 10.10, 16.1 og Ernst hypotesetest p-verdi type i type ii teststyrke signifikansnivå fortegnstest permutasjonstest t-test"><a href="tema/10.html" data-topic="10"><small>Uke 11–12</small><b>Hypotesetesting</b></a></li><li data-k="11 Enkel lineær regresjon Uke 13 og 16 WMMY 11.1–11.6, 11.10 regresjon minste kvadraters residual residualplott prediksjon"><a href="tema/11.html" data-topic="11"><small>Uke 13 og 16</small><b>Enkel lineær regresjon</b></a></li><li data-k="Fordelinger alle fordelinger sammenhenger binomisk poisson normal gamma kjikvadrat"><a href="fordelinger.html"><small>Oversikt</small><b>Fordelinger</b></a></li><li data-k="flashcards øving repetisjon alle kort fremgang"><a href="flashcards.html"><small>Øving</small><b>Flashcards</b></a></li></ul>
+</section>
+<section id="stack">
+<h2>STACK</h2>
+<p class="stackinfo"><b id="stN">0</b> av 14 gjennomført · <a href="https://stack.math.ntnu.no/course/view.php?id=57">Åpne STACK ↗</a></p>
+<div class="stack" role="group" aria-label="STACK-oppgaver gjennomført"><button class="sb" data-s="1" aria-pressed="false" aria-label="STACK 1">1</button><button class="sb" data-s="2" aria-pressed="false" aria-label="STACK 2">2</button><button class="sb" data-s="3" aria-pressed="false" aria-label="STACK 3">3</button><button class="sb" data-s="4" aria-pressed="false" aria-label="STACK 4">4</button><button class="sb" data-s="5" aria-pressed="false" aria-label="STACK 5">5</button><button class="sb" data-s="6" aria-pressed="false" aria-label="STACK 6">6</button><button class="sb" data-s="7" aria-pressed="false" aria-label="STACK 7">7</button><button class="sb" data-s="8" aria-pressed="false" aria-label="STACK 8">8</button><button class="sb" data-s="9" aria-pressed="false" aria-label="STACK 9">9</button><button class="sb" data-s="10" aria-pressed="false" aria-label="STACK 10">10</button><button class="sb" data-s="11" aria-pressed="false" aria-label="STACK 11">11</button><button class="sb" data-s="12" aria-pressed="false" aria-label="STACK 12">12</button><button class="sb" data-s="13" aria-pressed="false" aria-label="STACK 13">13</button><button class="sb" data-s="14" aria-pressed="false" aria-label="STACK 14">14</button></div>
 </section>
 <section>
 <h2>Eksamensoppskriften</h2>
@@ -297,6 +312,16 @@ if(sok){
   const run=()=>{const q=sok.value.trim().toLowerCase();$$('.rows li').forEach(li=>{li.hidden=q&&!li.dataset.k.toLowerCase().includes(q);});};
   sok.addEventListener('input',run);
   if(location.hash==='#sok')sok.focus();
+}
+
+/* STACK-avkrysning */
+const sbs=$$('.stack .sb');
+if(sbs.length){
+  let done=get('tma4245-stack',{})||{};
+  const paintS=()=>{sbs.forEach(b=>{const on=!!done[b.dataset.s];b.classList.toggle('done',on);b.setAttribute('aria-pressed',String(on));});
+    const n=$('#stN');if(n)n.textContent=Object.keys(done).length;};
+  sbs.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.s;if(done[k])delete done[k];else done[k]=1;put('tma4245-stack',done);paintS();}));
+  paintS();
 }
 
 /* kopier kontekst */
