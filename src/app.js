@@ -60,16 +60,25 @@ $$('.copycode').forEach(b=>b.addEventListener('click',()=>{
 }));
 
 /* flashcards: ett kort om gangen */
+const TYPES={teori:'Teori',forklaring:'Forklaring',formel:'Formel'};
 $$('.deck').forEach(deck=>{
-  const cards=[...deck.querySelectorAll('.fc')];
-  if(!cards.length)return;
-  let i=0;
+  const all=[...deck.querySelectorAll('.fc')];
+  if(!all.length)return;
+  let cards=all,i=0;
   const pos=deck.querySelector('.pos'),cnt=deck.querySelector('.cnt'),show=deck.querySelector('.show');
+  const fl=deck.previousElementSibling&&deck.previousElementSibling.classList.contains('filters')?deck.previousElementSibling:null;
+  if(fl){
+    fl.querySelectorAll('button').forEach(b=>{const f=b.dataset.f;const n=f==='alle'?all.length:all.filter(c=>c.dataset.type===f).length;b.textContent+=' ('+n+')';});
+    fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      const f=b.dataset.f;cards=f==='alle'?all:all.filter(c=>c.dataset.type===f);i=0;paint();});
+  }
   function paint(){
-    cards.forEach((c,j)=>{c.classList.toggle('cur',j===i);c.classList.toggle('known',!!known[c.dataset.id]);});
+    all.forEach(c=>{c.classList.toggle('cur',c===cards[i]);c.classList.toggle('known',!!known[c.dataset.id]);});
     deck.classList.remove('open');show.textContent='Vis svar';
-    pos.textContent='Kort '+(i+1)+' av '+cards.length;
-    cnt.textContent=cards.filter(c=>known[c.dataset.id]).length+' av '+cards.length+' kan du';
+    const ty=TYPES[cards[i].dataset.type]||'';
+    pos.innerHTML=(ty?'<span class="tag">'+ty+'</span> · ':'')+'kort '+(i+1)+' av '+cards.length;
+    cnt.textContent=all.filter(c=>known[c.dataset.id]).length+' av '+all.length+' kan du';
   }
   const step=d=>{i=(i+d+cards.length)%cards.length;paint();};
   deck.addEventListener('click',e=>{

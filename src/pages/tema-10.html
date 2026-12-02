@@ -1,5 +1,5 @@
 <p class="core">Avgjør om dataene er sterke nok bevis mot $H_0$ til at vi forkaster den. Sjansen for å forkaste en sann $H_0$ er $\alpha$, som vi velger selv.</p>
-<nav class="jump" aria-label="På denne siden"><a href="#se">Figur</a><a href="#fagstoff">Fagstoff</a><a href="#analogi">Analogi</a><a href="#formler">Formler</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#python">Python</a><a href="#pensum">Pensum</a></nav>
+<nav class="jump" aria-label="På denne siden"><a href="#se">Figur</a><a href="#forklaring">Forklaring</a><a href="#steg">Steg for steg</a><a href="#observatorer">Testobservatorer</a><a href="#formler">Formler</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#python">Python</a><a href="#pensum">Pensum</a></nav>
 
 <section id="se">
 <div class="figcard">
@@ -23,20 +23,66 @@
 </div>
 </section>
 
-<section id="fagstoff">
-<h2>Fagstoff</h2>
-<ol class="parts">
-<li><b>Hypotesene.</b> $H_0$ har alltid likhet, for eksempel $\mu = \mu_0$. $H_1$ er påstanden du vil finne bevis for: $\mu &gt; \mu_0$, $\mu &lt; \mu_0$ eller $\mu \ne \mu_0$. Vi forkaster eller beholder $H_0$, men beviser den aldri.</li>
-<li><b>Testobservatoren.</b> En funksjon av dataene alene, med kjent fordeling når $H_0$ er sann. Står den ukjente $\mu$ i uttrykket, er det ingen testobservator.</li>
-<li><b>Forkastningsområdet.</b> Verdiene som peker mot $H_1$, valgt slik at sannsynligheten under $H_0$ er høyst $\alpha$. I diskrete fordelinger treffer du sjelden $\alpha$ nøyaktig. Velg da det største området med sannsynlighet $\le \alpha$. Den sannsynligheten er det faktiske signifikansnivået.</li>
-<li><b>Type I og type II.</b> Type I-feil er å forkaste en sann $H_0$, med sannsynlighet $\alpha$. Type II-feil er å beholde $H_0$ når $H_1$ er sann, med sannsynlighet $\beta$. $\beta$ avhenger av den sanne verdien.</li>
-<li><b>p-verdien.</b> Sannsynligheten under $H_0$ for en testobservator minst like ekstrem i retning $H_1$ som den du fikk. Forkast når $p \le \alpha$. Tosidig test: doble halen.</li>
-<li><b>Teststyrke.</b> $1-\beta$, altså sannsynligheten for å forkaste når en bestemt alternativ verdi er sann. Øker med $n$, med avstanden fra $H_0$ og med $\alpha$, og avtar med $\sigma$. Summer over hele forkastningsområdet.</li>
-<li><b>Konfidensintervall.</b> En tosidig test på nivå $\alpha$ forkaster $H_0: \mu = \mu_0$ nøyaktig når $\mu_0$ ligger utenfor $(1-\alpha)\cdot 100\,\%$ konfidensintervallet.</li>
-<li><b>Fortegnstesten.</b> Tester medianen uten antakelse om normalfordeling. Antall observasjoner over $m_0$ er $\text{Bin}(n, 1/2)$ under $H_0$.</li>
-<li><b>Permutasjonstest.</b> Under $H_0$ er alle måter å fordele gruppemerkene på like sannsynlige. p-verdien er andelen omfordelinger med differanse minst like ekstrem som den observerte. Er de for mange, simulerer du tilfeldige omfordelinger.</li>
+<section id="forklaring" class="prose">
+<h2>Forklaring</h2>
+
+<h3>Idéen</h3>
+<p>En hypotesetest er et bevis ved motsigelse, bare med sannsynlighet. Vi later som om den kjedelige forklaringen, $H_0$, er sann, og spør hvor sannsynlig det da er å få data som dem vi fikk. Er svaret «svært usannsynlig», forkaster vi $H_0$ til fordel for $H_1$. Er svaret «helt vanlig», beholder vi $H_0$.</p>
+<div class="real"><b>Ekte eksempel: straffekonkurranser</b><p>I VM fra 1982 til 2002 endte 16 kamper med straffekonkurranse, og laget som skjøt først vant 11 av dem. Kanskje gir det et psykologisk overtak å skyte først. Kanskje er det bare flaks. Under $H_0$ er hver konkurranse et myntkast, og spørsmålet er hvor overraskende 11 av 16 da er.</p></div>
+
+<h3>Hypotesene</h3>
+<p>$H_0$ er den kjedelige forklaringen: ingen effekt, ingen forskjell. $H_1$ er påstanden du vil finne bevis for. $H_0$ får alltid likhetstegnet, fordi vi må kunne regne ut sannsynligheter når $H_0$ er sann, og det krever én bestemt verdi.</p>
+<p>Om testen er ensidig eller tosidig, bestemmer du ut fra spørsmålet før du ser på dataene. Handler påstanden om «større enn», blir $H_1$ ensidig.</p>
+<div class="real"><b>Straffespark</b><p>$H_0: p = 1/2$, ingen fordel, mot $H_1: p &gt; 1/2$, fordel å skyte først. Testen er ensidig fordi påstanden går i én retning.</p></div>
+
+<h3>Testobservatoren</h3>
+<p>Testobservatoren koker dataene ned til ett tall som måler hvor langt de ligger fra det $H_0$ forventer. Den må oppfylle to krav: den kan regnes ut fra dataene alene, og fordelingen er kjent når $H_0$ er sann. Det siste er hele poenget, for da kan vi si hvor sjeldent et utfall er.</p>
+<div class="real"><b>Straffespark</b><p>Testobservatoren er antall seire $X$. Er konkurransene uavhengige med samme $p$ hver gang, er $X \sim \text{Bin}(16, 1/2)$ når $H_0$ er sann.</p></div>
+
+<h3>Forkastningsområdet og signifikansnivået</h3>
+<p>Signifikansnivået $\alpha$ er risikoen for falsk alarm du godtar. Du velger det på forhånd, ofte 5 %. Forkastningsområdet er de utfallene som peker sterkest mot $H_1$, og som til sammen har sannsynlighet høyst $\alpha$ når $H_0$ er sann.</p>
+<p>I diskrete fordelinger går sannsynlighetene i trinn, så du treffer sjelden $\alpha$ nøyaktig. Velg det største området som holder seg under.</p>
+<div class="real"><b>Straffespark</b><p>$P(X \ge 11) = 0{,}105$ er for mye, mens $P(X \ge 12) = 0{,}038$ holder. Vi forkaster altså $H_0$ hvis laget som skyter først vinner 12 eller flere. Det faktiske signifikansnivået er 3,8 %, ikke 5 %.</p></div>
+
+<h3>p-verdien</h3>
+<p>p-verdien måler hvor overraskende det du faktisk så er, dersom $H_0$ er sann. Den er sannsynligheten for et utfall minst like ekstremt i retning $H_1$. En liten p-verdi betyr at dataene passer dårlig med $H_0$. Forkast når $p \le \alpha$, som alltid gir samme svar som forkastningsområdet.</p>
+<p>p-verdien er ikke sannsynligheten for at $H_0$ er sann. Den er regnet ut under antakelsen om at $H_0$ er sann.</p>
+<div class="real"><b>Straffespark</b><p>Med 11 seire er p-verdien $P(X \ge 11 \mid p = 1/2) = 0{,}105$. Den er større enn 0,05, så vi beholder $H_0$: dataene gir ikke grunnlag for å si at det er en fordel å skyte først. Det betyr ikke at fordelen ikke finnes, bare at 16 kamper er for få til å avsløre den.</p></div>
+
+<h3>To typer feil og teststyrke</h3>
+<p>En test kan gå galt på to måter. Type I-feil er falsk alarm: du forkaster en sann $H_0$, og det skjer med sannsynlighet $\alpha$. Type II-feil er å overse en ekte effekt: du beholder $H_0$ selv om $H_1$ er sann, og det skjer med sannsynlighet $\beta$. Teststyrken $1-\beta$ er sjansen for å oppdage effekten når den finnes, og den avhenger av hvor stor effekten er.</p>
+<p>Feilene trekker hver sin vei. Gjør du $\alpha$ mindre, flyttes grensen lenger fra $H_0$, og $\beta$ vokser. Det ser du i figuren øverst. Bare flere observasjoner, eller mindre støy, kan redusere begge.</p>
+<div class="real"><b>Straffespark</b><p>Anta at laget som skyter først faktisk vinner 60 % av konkurransene. Da er styrken $P(X \ge 12 \mid p = 0{,}6) = 0{,}167$, så testen ville oversett fordelen fem av seks ganger. Først når $p = 0{,}8$ blir styrken omtrent 0,8.</p></div>
+
+<h3>Når du ikke kan anta normalfordeling</h3>
+<p>t-testen forutsetter normalfordelte data. Er du i tvil, kan du bruke fortegnstesten: tell hvor mange observasjoner som ligger over medianen $m_0$ i $H_0$. Når $H_0$ er sann, er antallet $\text{Bin}(n, 1/2)$ uansett fordeling. Prisen er lavere styrke, fordi testen bare ser på fortegnet og overser hvor langt unna observasjonene ligger.</p>
+<p>Permutasjonstesten sammenligner to grupper uten noen fordelingsantakelse. Er $H_0$ sann, betyr ikke gruppemerkene noe. Bytt dem tilfeldig om mange ganger, og se hvor ofte du får en forskjell minst like stor som den observerte.</p>
+<div class="real"><b>Fra eksamen</b><p>Både desember 2024 og mai 2024 hadde t-test og fortegnstest på de samme dataene. Mai 2024 spurte i tillegg hvorfor fortegnstesten ikke kan få nøyaktig 5 % signifikansnivå.</p></div>
+
+<h3>Analogi: rettssaken</h3>
+<dl class="ana">
+<dt>$H_0$</dt><dd>Tiltalte er uskyldig til det motsatte er bevist.</dd>
+<dt>Beholde $H_0$</dt><dd>Frifinnelse. Bevisene holdt ikke, men uskyld er ikke bevist.</dd>
+<dt>Type I-feil, $\alpha$</dt><dd>Å dømme en uskyldig. Holdes lav med vilje.</dd>
+<dt>Type II-feil, $\beta$</dt><dd>Å frikjenne en skyldig.</dd>
+<dt>p-verdi</dt><dd>Hvor usannsynlige ville bevisene vært hvis tiltalte var uskyldig?</dd>
+<dt>Teststyrke</dt><dd>Sjansen for å dømme en skyldig. Flere bevis, altså større $n$, gir høyere styrke.</dd>
+</dl>
+</section>
+
+<section id="steg">
+<h2>Steg for steg på eksamen</h2>
+<ol class="walk">
+<li><div><b>Modell og antakelser</b><p>Skriv opp fordelingen og hva den bygger på. «Konkurransene er uavhengige og $p$ er lik hver gang, så $X \sim \text{Bin}(16, p)$.»</p></div></li>
+<li><div><b>Hypoteser</b><p>$H_0$ med likhet, $H_1$ er påstanden. $H_0: p = 1/2$ mot $H_1: p &gt; 1/2$.</p></div></li>
+<li><div><b>Testobservator og fordeling under $H_0$</b><p>$X \sim \text{Bin}(16, 1/2)$ når $H_0$ er sann.</p></div></li>
+<li><div><b>Forkastningsregel eller p-verdi</b><p>Forkast hvis $X \ge 12$, siden $P(X \ge 12) = 0{,}038 \le 0{,}05$. Eller: p-verdi $= P(X \ge 11) = 0{,}105$.</p></div></li>
+<li><div><b>Konklusjon i ord</b><p>«Vi kan ikke på 5 %-nivå påstå at laget som skyter først har en fordel.»</p></div></li>
 </ol>
-<h3>Valg av testobservator</h3>
+</section>
+
+<section id="observatorer">
+<h2>Valg av testobservator</h2>
 <div class="scroll"><table>
 <thead><tr><th>Situasjon</th><th>Testobservator</th><th>Under $H_0$</th></tr></thead>
 <tbody>
@@ -47,18 +93,6 @@
 <tr><td>$\sigma^2$, normal</td><td>$\chi^2 = \dfrac{(n-1)S^2}{\sigma_0^2}$</td><td>$\chi^2_{n-1}$</td></tr>
 <tr><td>Median</td><td>Antall over $m_0$</td><td>$\text{Bin}(n, 1/2)$</td></tr>
 </tbody></table></div>
-</section>
-
-<section id="analogi">
-<h2>Analogi: rettssaken</h2>
-<dl class="ana">
-<dt>$H_0$</dt><dd>Tiltalte er uskyldig.</dd>
-<dt>Beholde $H_0$</dt><dd>Frifinnelse. Bevisene holdt ikke, men uskyld er ikke bevist.</dd>
-<dt>Type I-feil, $\alpha$</dt><dd>Å dømme en uskyldig. Holdes lav med vilje.</dd>
-<dt>Type II-feil, $\beta$</dt><dd>Å frikjenne en skyldig.</dd>
-<dt>p-verdi</dt><dd>Hvor usannsynlige ville bevisene vært hvis tiltalte var uskyldig?</dd>
-<dt>Teststyrke</dt><dd>Sjansen for å dømme en skyldig. Flere bevis, altså større $n$, gir høyere styrke.</dd>
-</dl>
 </section>
 
 <section id="formler">
@@ -77,7 +111,7 @@
 <ul class="list">
 <li><b>Snudde hypoteser</b>$H_0$ skal ha likhet ($p = 1/2$), og $H_1$ skal være påstanden ($p &gt; 1/2$).<small>Konten august 2026, oppg. 5a</small></li>
 <li><b>Type I og type II byttet om</b>Type I-feil var $\Phi(-2) \approx 0{,}023$. Tallet $0{,}477 = 0{,}5 - \Phi(-2)$ betyr ingenting her.<small>Mai 2026, oppg. 6</small></li>
-<li><b>Styrke som én punktsannsynlighet</b>Forkastes $H_0$ når $X &gt; 11$, er styrken $P(X \ge 12 \mid p = 0{,}6) \approx 0{,}167$, ikke $P(X = 11)$.<small>Konten august 2026, oppg. 5b</small></li>
+<li><b>Styrke som én punktsannsynlighet</b>Forkastes $H_0$ når $X \ge 12$, er styrken $P(X \ge 12 \mid p = 0{,}6) \approx 0{,}167$, ikke $P(X = 11)$.<small>Konten august 2026, oppg. 5b</small></li>
 <li><b>$\ge$ og $&gt;$ om hverandre</b>I diskrete fordelinger er $P(X \ge c) \ne P(X &gt; c)$. Skriv forkastningsregelen eksplisitt.<small>Sensorveiledningen, august 2026</small></li>
 <li><b>Ukjent parameter i testobservatoren</b>$(\bar X - \mu)/(\sigma/\sqrt n)$ er ingen testobservator. $\bar X$, $\bar X - \mu_0$ og $Z$ med $\mu_0$ er alle gyldige.<small>Mai 2026, oppg. 5</small></li>
 <li><b>«$H_0$ er bevist»</b>Skriv heller at dataene ikke gir grunnlag for å forkaste $H_0$.</li>
@@ -99,16 +133,25 @@
 
 <section id="kort">
 <h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
 <div class="deck">
 <div class="meta"><span class="pos"></span><span class="cnt"></span></div>
-<div class="fc" data-id="t10-1"><div class="q">Hva er type I- og type II-feil?</div><div class="a">Type I: forkaste $H_0$ når $H_0$ er sann, sannsynlighet $\alpha$. Type II: beholde $H_0$ når $H_1$ er sann, sannsynlighet $\beta$.<div class="an">Dømme en uskyldig, og frikjenne en skyldig.</div></div></div>
-<div class="fc" data-id="t10-2"><div class="q">Hva er en p-verdi?</div><div class="a">Sannsynligheten, gitt at $H_0$ er sann, for en testobservator minst like ekstrem som den observerte. Forkast $H_0$ hvis $p \le \alpha$.<div class="an">Hvor usannsynlige er bevisene hvis tiltalte er uskyldig?</div></div></div>
-<div class="fc" data-id="t10-3"><div class="q">Hva er teststyrke, og hvordan regner du den?</div><div class="a">$P(\text{forkast } H_0 \mid \text{en bestemt } H_1\text{-verdi}) = 1-\beta$. Summer over hele forkastningsområdet under den alternative verdien.</div></div>
-<div class="fc" data-id="t10-4"><div class="q">Hvilke to krav stilles til en testobservator?</div><div class="a">Den er en funksjon av dataene alene, uten ukjente parametre, og fordelingen er kjent når $H_0$ er sann.</div></div>
-<div class="fc" data-id="t10-5"><div class="q">Hvilken hypotese får likhetstegnet?</div><div class="a">Alltid $H_0$, for eksempel $p = 1/2$. $H_1$ er påstanden, for eksempel $p &gt; 1/2$.</div></div>
-<div class="fc" data-id="t10-6"><div class="q">Hvorfor treffer du ikke α = 0,05 nøyaktig i en fortegnstest?</div><div class="a">Testobservatoren er binomisk og dermed diskret. Velg det største området med sannsynlighet $\le \alpha$. Den sannsynligheten er det faktiske signifikansnivået.</div></div>
-<div class="fc" data-id="t10-7"><div class="q">Hvordan henger tosidig test og konfidensintervall sammen?</div><div class="a">Testen på nivå $\alpha$ forkaster $H_0: \mu = \mu_0$ nøyaktig når $\mu_0$ ligger utenfor $(1-\alpha)\cdot100\,\%$ konfidensintervallet.</div></div>
-<div class="fc" data-id="t10-8"><div class="q">Hva gir høyere teststyrke?</div><div class="a">Større $n$, større avstand fra $H_0$, mindre $\sigma$ og større $\alpha$.<div class="an">Flere bevis gjør det lettere å dømme den skyldige.</div></div></div>
+<div class="fc" data-id="t10-1" data-type="teori"><div class="q">Hva er type I- og type II-feil?</div><div class="a">Type I: forkaste $H_0$ når $H_0$ er sann, sannsynlighet $\alpha$. Type II: beholde $H_0$ når $H_1$ er sann, sannsynlighet $\beta$.<div class="an">Dømme en uskyldig, og frikjenne en skyldig.</div></div></div>
+<div class="fc" data-id="t10-2" data-type="teori"><div class="q">Hva er en p-verdi?</div><div class="a">Sannsynligheten, gitt at $H_0$ er sann, for en testobservator minst like ekstrem som den observerte. Forkast $H_0$ hvis $p \le \alpha$.<div class="an">Hvor usannsynlige er bevisene hvis tiltalte er uskyldig?</div></div></div>
+<div class="fc" data-id="t10-3" data-type="teori"><div class="q">Hva er teststyrke?</div><div class="a">$P(\text{forkast } H_0 \mid \text{en bestemt } H_1\text{-verdi er sann}) = 1-\beta$. Du summerer over hele forkastningsområdet.</div></div>
+<div class="fc" data-id="t10-4" data-type="teori"><div class="q">Hvilke to krav stilles til en testobservator?</div><div class="a">Den kan regnes ut fra dataene alene, uten ukjente parametre, og fordelingen er kjent når $H_0$ er sann.</div></div>
+<div class="fc" data-id="t10-5" data-type="teori"><div class="q">Hva er det faktiske signifikansnivået i en diskret test?</div><div class="a">Sannsynligheten for forkastningsområdet når $H_0$ er sann. I straffesparkeksempelet er det $P(X \ge 12) = 0{,}038$, ikke $0{,}05$.</div></div>
+<div class="fc" data-id="t10-6" data-type="forklaring"><div class="q">Hvorfor får $H_0$ alltid likhetstegnet?</div><div class="a">Vi må kunne regne ut sannsynligheter når $H_0$ er sann, og det krever én bestemt verdi for parameteren.</div></div>
+<div class="fc" data-id="t10-7" data-type="forklaring"><div class="q">Hvorfor kan du ikke si at $H_0$ er bevist når du beholder den?</div><div class="a">Testen kan ha for lav styrke til å se effekten. 11 av 16 straffekonkurranser er forenlig både med $p = 1/2$ og med en ekte fordel.<div class="an">Frifinnelse er ikke bevis for uskyld.</div></div></div>
+<div class="fc" data-id="t10-8" data-type="forklaring"><div class="q">Hvorfor blir $\beta$ større når du gjør $\alpha$ mindre?</div><div class="a">Grensen for å forkaste flyttes lenger bort fra $H_0$. Da havner flere utfall under $H_1$ på «behold»-siden. Bare større $n$ eller mindre støy reduserer begge feilene.</div></div>
+<div class="fc" data-id="t10-9" data-type="forklaring"><div class="q">Hvorfor er p-verdien ikke sannsynligheten for at $H_0$ er sann?</div><div class="a">Den er regnet ut under antakelsen om at $H_0$ er sann. Den sier hvor sjeldne dataene er gitt $H_0$, ikke hvor sannsynlig $H_0$ er gitt dataene.</div></div>
+<div class="fc" data-id="t10-10" data-type="forklaring"><div class="q">Når velger du fortegnstest i stedet for t-test?</div><div class="a">Når du ikke kan anta normalfordeling, for eksempel ved skjeve data eller uteliggere. Den tester medianen, men har lavere styrke enn t-testen når dataene faktisk er normale.</div></div>
+<div class="fc" data-id="t10-11" data-type="formel"><div class="q">Testobservator for $\mu$ når $\sigma$ er kjent?</div><div class="a">$$Z = \frac{\bar X - \mu_0}{\sigma/\sqrt n} \sim N(0,1) \text{ under } H_0$$</div></div>
+<div class="fc" data-id="t10-12" data-type="formel"><div class="q">Testobservator for $\mu$ når $\sigma$ er ukjent?</div><div class="a">$$T = \frac{\bar X - \mu_0}{S/\sqrt n} \sim t_{n-1} \text{ under } H_0,$$ når dataene er normalfordelte.</div></div>
+<div class="fc" data-id="t10-13" data-type="formel"><div class="q">Testobservator for variansen $\sigma^2$?</div><div class="a">$$\chi^2 = \frac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1} \text{ under } H_0$$</div></div>
+<div class="fc" data-id="t10-14" data-type="formel"><div class="q">p-verdi i en tosidig z-test?</div><div class="a">$$p = 2\,\big(1 - \Phi(|z_{\text{obs}}|)\big)$$</div></div>
+<div class="fc" data-id="t10-15" data-type="formel"><div class="q">Styrke i en ensidig z-test med $H_1: \mu &lt; \mu_0$?</div><div class="a">$$\text{styrke}(\mu_1) = \Phi\!\left(-z_\alpha + \frac{\mu_0-\mu_1}{\sigma/\sqrt n}\right)$$</div></div>
+<div class="fc" data-id="t10-16" data-type="formel"><div class="q">Hvor stor $n$ trengs for styrke $1-\beta$ i en ensidig test?</div><div class="a">$$n = \left(\frac{(z_\alpha + z_\beta)\,\sigma}{\mu_1 - \mu_0}\right)^{2}$$</div></div>
 <div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
 </div>
 </section>

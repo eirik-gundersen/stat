@@ -1,10 +1,10 @@
-/* VOICE calm study notebook, few words
+/* VOICE calm study notebook: plain explanations, real examples
    IDEA a tidy course binder: tab list on the left, one clean page on the right
-   PICTURE index: a small plotted density in a lavender card; topic pages: the live figure for the topic
-   COLOUR white page, pale lavender sidebar, navy ink, one violet accent
+   PICTURE index: a small plotted density in an orange-tinted card; topic pages: the live figure for the topic
+   COLOUR white page, cool grey sidebar, navy ink, one orange accent
    TYPE Fraunces for big titles, Inter for everything else
    LAYOUT fixed sidebar + reading column; below 900px the sidebar slides in from a menu button */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13141a);--side:light-dark(#f6f6fb,#191a22);--ink:light-dark(#262a40,#e8e9f2);--mute:light-dark(#62667c,#a0a4ba);--line:light-dark(#e4e4ee,#2b2d3a);--acc:light-dark(#4b44a8,#aaa5ff);--accsoft:light-dark(#f0effa,#23223a);--card:light-dark(#ffffff,#1b1c25);--ok:light-dark(#2f7a55,#86d9ad);--code:light-dark(#f7f7fb,#181920)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131419);--side:light-dark(#f6f7f9,#1a1b20);--ink:light-dark(#252a3a,#ececf1);--mute:light-dark(#5f6577,#a3a7b6);--line:light-dark(#e4e6ec,#2c2e36);--acc:light-dark(#c2410c,#ff9b5e);--accsoft:light-dark(#fff3eb,#2c1f17);--card:light-dark(#ffffff,#1c1d23);--ok:light-dark(#2f7a55,#86d9ad);--code:light-dark(#f7f8fa,#18191e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
@@ -104,8 +104,23 @@ th{font-weight:600;color:var(--mute);font-size:14px}
 .fx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .fx li{padding:6px 0;border-bottom:1px solid var(--line);overflow-x:auto}
 .fx small{display:block;color:var(--mute);font-size:14px;padding-top:8px}
+.prose h3{font-size:19px;margin:30px 0 8px}
+.prose h3:first-child{margin-top:0}
+.prose p{max-width:68ch}
+.prose ul{padding-left:20px;margin:0 0 12px}
+.real{margin:14px 0 18px;padding:16px 18px;border-left:3px solid var(--acc);background:var(--accsoft);border-radius:0 12px 12px 0}
+.real>b:first-child{display:block;color:var(--acc);font-size:14px;margin-bottom:4px}
+.real p:last-child{margin-bottom:0}
+.walk{counter-reset:s;list-style:none;padding:0;margin:0}
+.walk>li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.walk>li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:light-dark(#fff,#1a120c);font-weight:700;font-size:14px}
+.walk>li p{margin:4px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filters button{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .deck{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--card)}
 .deck .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:14px}
+.deck .tag{color:var(--acc);font-weight:600}
 .deck .fc{display:none;min-height:150px}
 .deck .fc.cur{display:block}
 .deck .q{font-size:22px;font-weight:600;line-height:1.35}

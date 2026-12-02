@@ -9,13 +9,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-/* VOICE calm study notebook, few words
+/* VOICE calm study notebook: plain explanations, real examples
    IDEA a tidy course binder: tab list on the left, one clean page on the right
-   PICTURE index: a small plotted density in a lavender card; topic pages: the live figure for the topic
-   COLOUR white page, pale lavender sidebar, navy ink, one violet accent
+   PICTURE index: a small plotted density in an orange-tinted card; topic pages: the live figure for the topic
+   COLOUR white page, cool grey sidebar, navy ink, one orange accent
    TYPE Fraunces for big titles, Inter for everything else
    LAYOUT fixed sidebar + reading column; below 900px the sidebar slides in from a menu button */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13141a);--side:light-dark(#f6f6fb,#191a22);--ink:light-dark(#262a40,#e8e9f2);--mute:light-dark(#62667c,#a0a4ba);--line:light-dark(#e4e4ee,#2b2d3a);--acc:light-dark(#4b44a8,#aaa5ff);--accsoft:light-dark(#f0effa,#23223a);--card:light-dark(#ffffff,#1b1c25);--ok:light-dark(#2f7a55,#86d9ad);--code:light-dark(#f7f7fb,#181920)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131419);--side:light-dark(#f6f7f9,#1a1b20);--ink:light-dark(#252a3a,#ececf1);--mute:light-dark(#5f6577,#a3a7b6);--line:light-dark(#e4e6ec,#2c2e36);--acc:light-dark(#c2410c,#ff9b5e);--accsoft:light-dark(#fff3eb,#2c1f17);--card:light-dark(#ffffff,#1c1d23);--ok:light-dark(#2f7a55,#86d9ad);--code:light-dark(#f7f8fa,#18191e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
@@ -115,8 +115,23 @@ th{font-weight:600;color:var(--mute);font-size:14px}
 .fx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .fx li{padding:6px 0;border-bottom:1px solid var(--line);overflow-x:auto}
 .fx small{display:block;color:var(--mute);font-size:14px;padding-top:8px}
+.prose h3{font-size:19px;margin:30px 0 8px}
+.prose h3:first-child{margin-top:0}
+.prose p{max-width:68ch}
+.prose ul{padding-left:20px;margin:0 0 12px}
+.real{margin:14px 0 18px;padding:16px 18px;border-left:3px solid var(--acc);background:var(--accsoft);border-radius:0 12px 12px 0}
+.real>b:first-child{display:block;color:var(--acc);font-size:14px;margin-bottom:4px}
+.real p:last-child{margin-bottom:0}
+.walk{counter-reset:s;list-style:none;padding:0;margin:0}
+.walk>li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.walk>li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:light-dark(#fff,#1a120c);font-weight:700;font-size:14px}
+.walk>li p{margin:4px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filters button{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .deck{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--card)}
 .deck .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:14px}
+.deck .tag{color:var(--acc);font-weight:600}
 .deck .fc{display:none;min-height:150px}
 .deck .fc.cur{display:block}
 .deck .q{font-size:22px;font-weight:600;line-height:1.35}
@@ -153,10 +168,10 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 <body data-topic="10">
 <div class="top"><a href="../index.html">TMA4245</a><button class="btn" id="menuBtn" aria-expanded="false" aria-controls="side">Meny</button></div>
 <div class="shell">
-<aside class="side" id="side" aria-label="Meny"><div class="brand"><a href="../index.html">TMA4245</a><a class="find" href="../index.html#sok" aria-label="Søk i temaene"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a></div><small>Statistikk</small><p class="grp">Temaer</p><ul class="nav"><li><span class="off" title="Kommer"><span class="n">1</span><span>Hendelser og sannsynlighet</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">2</span><span>Stokastiske variabler og fordelinger</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">3</span><span>Stokastisk simulering</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">4</span><span>Forventningsverdi og varians</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">5</span><span>Viktige diskrete fordelinger</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">6</span><span>Viktige kontinuerlige fordelinger</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">7</span><span>Funksjoner av stokastiske variabler</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">8</span><span>Parameterestimering</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">9</span><span>Konfidens- og prediksjonsintervall</span><span></span></span></li><li><a href="../tema/10.html" data-topic="10" data-cards="8" aria-current="page"><span class="n">10</span><span>Hypotesetesting</span><span class="dot"></span></a></li><li><span class="off" title="Kommer"><span class="n">11</span><span>Enkel lineær regresjon</span><span></span></span></li></ul><p class="grp">Mer</p><ul class="nav"><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/eksamenssett"><span class="n"></span><span>Tidligere eksamener ↗</span><span></span></a></li><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/matrise"><span class="n"></span><span>Emnematrisa ↗</span><span></span></a></li></ul><div class="husk"><label for="husk">Husk</label><textarea id="husk" placeholder="Noe du må huske? Skriv det her."></textarea></div></aside>
+<aside class="side" id="side" aria-label="Meny"><div class="brand"><a href="../index.html">TMA4245</a><a class="find" href="../index.html#sok" aria-label="Søk i temaene"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a></div><small>Statistikk</small><p class="grp">Temaer</p><ul class="nav"><li><span class="off" title="Kommer"><span class="n">1</span><span>Hendelser og sannsynlighet</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">2</span><span>Stokastiske variabler og fordelinger</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">3</span><span>Stokastisk simulering</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">4</span><span>Forventningsverdi og varians</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">5</span><span>Viktige diskrete fordelinger</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">6</span><span>Viktige kontinuerlige fordelinger</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">7</span><span>Funksjoner av stokastiske variabler</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">8</span><span>Parameterestimering</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">9</span><span>Konfidens- og prediksjonsintervall</span><span></span></span></li><li><a href="../tema/10.html" data-topic="10" data-cards="16" aria-current="page"><span class="n">10</span><span>Hypotesetesting</span><span class="dot"></span></a></li><li><span class="off" title="Kommer"><span class="n">11</span><span>Enkel lineær regresjon</span><span></span></span></li></ul><p class="grp">Mer</p><ul class="nav"><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/eksamenssett"><span class="n"></span><span>Tidligere eksamener ↗</span><span></span></a></li><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/matrise"><span class="n"></span><span>Emnematrisa ↗</span><span></span></a></li></ul><div class="husk"><label for="husk">Husk</label><textarea id="husk" placeholder="Noe du må huske? Skriv det her."></textarea></div></aside>
 <main class="page">
 <div class="read"><p class="kicker">Tema 10 · Uke 11–12</p><h1 class="title">Hypotesetesting</h1><p class="core">Avgjør om dataene er sterke nok bevis mot $H_0$ til at vi forkaster den. Sjansen for å forkaste en sann $H_0$ er $\alpha$, som vi velger selv.</p>
-<nav class="jump" aria-label="På denne siden"><a href="#se">Figur</a><a href="#fagstoff">Fagstoff</a><a href="#analogi">Analogi</a><a href="#formler">Formler</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#python">Python</a><a href="#pensum">Pensum</a></nav>
+<nav class="jump" aria-label="På denne siden"><a href="#se">Figur</a><a href="#forklaring">Forklaring</a><a href="#steg">Steg for steg</a><a href="#observatorer">Testobservatorer</a><a href="#formler">Formler</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#python">Python</a><a href="#pensum">Pensum</a></nav>
 
 <section id="se">
 <div class="figcard">
@@ -180,20 +195,66 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 </div>
 </section>
 
-<section id="fagstoff">
-<h2>Fagstoff</h2>
-<ol class="parts">
-<li><b>Hypotesene.</b> $H_0$ har alltid likhet, for eksempel $\mu = \mu_0$. $H_1$ er påstanden du vil finne bevis for: $\mu &gt; \mu_0$, $\mu &lt; \mu_0$ eller $\mu \ne \mu_0$. Vi forkaster eller beholder $H_0$, men beviser den aldri.</li>
-<li><b>Testobservatoren.</b> En funksjon av dataene alene, med kjent fordeling når $H_0$ er sann. Står den ukjente $\mu$ i uttrykket, er det ingen testobservator.</li>
-<li><b>Forkastningsområdet.</b> Verdiene som peker mot $H_1$, valgt slik at sannsynligheten under $H_0$ er høyst $\alpha$. I diskrete fordelinger treffer du sjelden $\alpha$ nøyaktig. Velg da det største området med sannsynlighet $\le \alpha$. Den sannsynligheten er det faktiske signifikansnivået.</li>
-<li><b>Type I og type II.</b> Type I-feil er å forkaste en sann $H_0$, med sannsynlighet $\alpha$. Type II-feil er å beholde $H_0$ når $H_1$ er sann, med sannsynlighet $\beta$. $\beta$ avhenger av den sanne verdien.</li>
-<li><b>p-verdien.</b> Sannsynligheten under $H_0$ for en testobservator minst like ekstrem i retning $H_1$ som den du fikk. Forkast når $p \le \alpha$. Tosidig test: doble halen.</li>
-<li><b>Teststyrke.</b> $1-\beta$, altså sannsynligheten for å forkaste når en bestemt alternativ verdi er sann. Øker med $n$, med avstanden fra $H_0$ og med $\alpha$, og avtar med $\sigma$. Summer over hele forkastningsområdet.</li>
-<li><b>Konfidensintervall.</b> En tosidig test på nivå $\alpha$ forkaster $H_0: \mu = \mu_0$ nøyaktig når $\mu_0$ ligger utenfor $(1-\alpha)\cdot 100\,\%$ konfidensintervallet.</li>
-<li><b>Fortegnstesten.</b> Tester medianen uten antakelse om normalfordeling. Antall observasjoner over $m_0$ er $\text{Bin}(n, 1/2)$ under $H_0$.</li>
-<li><b>Permutasjonstest.</b> Under $H_0$ er alle måter å fordele gruppemerkene på like sannsynlige. p-verdien er andelen omfordelinger med differanse minst like ekstrem som den observerte. Er de for mange, simulerer du tilfeldige omfordelinger.</li>
+<section id="forklaring" class="prose">
+<h2>Forklaring</h2>
+
+<h3>Idéen</h3>
+<p>En hypotesetest er et bevis ved motsigelse, bare med sannsynlighet. Vi later som om den kjedelige forklaringen, $H_0$, er sann, og spør hvor sannsynlig det da er å få data som dem vi fikk. Er svaret «svært usannsynlig», forkaster vi $H_0$ til fordel for $H_1$. Er svaret «helt vanlig», beholder vi $H_0$.</p>
+<div class="real"><b>Ekte eksempel: straffekonkurranser</b><p>I VM fra 1982 til 2002 endte 16 kamper med straffekonkurranse, og laget som skjøt først vant 11 av dem. Kanskje gir det et psykologisk overtak å skyte først. Kanskje er det bare flaks. Under $H_0$ er hver konkurranse et myntkast, og spørsmålet er hvor overraskende 11 av 16 da er.</p></div>
+
+<h3>Hypotesene</h3>
+<p>$H_0$ er den kjedelige forklaringen: ingen effekt, ingen forskjell. $H_1$ er påstanden du vil finne bevis for. $H_0$ får alltid likhetstegnet, fordi vi må kunne regne ut sannsynligheter når $H_0$ er sann, og det krever én bestemt verdi.</p>
+<p>Om testen er ensidig eller tosidig, bestemmer du ut fra spørsmålet før du ser på dataene. Handler påstanden om «større enn», blir $H_1$ ensidig.</p>
+<div class="real"><b>Straffespark</b><p>$H_0: p = 1/2$, ingen fordel, mot $H_1: p &gt; 1/2$, fordel å skyte først. Testen er ensidig fordi påstanden går i én retning.</p></div>
+
+<h3>Testobservatoren</h3>
+<p>Testobservatoren koker dataene ned til ett tall som måler hvor langt de ligger fra det $H_0$ forventer. Den må oppfylle to krav: den kan regnes ut fra dataene alene, og fordelingen er kjent når $H_0$ er sann. Det siste er hele poenget, for da kan vi si hvor sjeldent et utfall er.</p>
+<div class="real"><b>Straffespark</b><p>Testobservatoren er antall seire $X$. Er konkurransene uavhengige med samme $p$ hver gang, er $X \sim \text{Bin}(16, 1/2)$ når $H_0$ er sann.</p></div>
+
+<h3>Forkastningsområdet og signifikansnivået</h3>
+<p>Signifikansnivået $\alpha$ er risikoen for falsk alarm du godtar. Du velger det på forhånd, ofte 5 %. Forkastningsområdet er de utfallene som peker sterkest mot $H_1$, og som til sammen har sannsynlighet høyst $\alpha$ når $H_0$ er sann.</p>
+<p>I diskrete fordelinger går sannsynlighetene i trinn, så du treffer sjelden $\alpha$ nøyaktig. Velg det største området som holder seg under.</p>
+<div class="real"><b>Straffespark</b><p>$P(X \ge 11) = 0{,}105$ er for mye, mens $P(X \ge 12) = 0{,}038$ holder. Vi forkaster altså $H_0$ hvis laget som skyter først vinner 12 eller flere. Det faktiske signifikansnivået er 3,8 %, ikke 5 %.</p></div>
+
+<h3>p-verdien</h3>
+<p>p-verdien måler hvor overraskende det du faktisk så er, dersom $H_0$ er sann. Den er sannsynligheten for et utfall minst like ekstremt i retning $H_1$. En liten p-verdi betyr at dataene passer dårlig med $H_0$. Forkast når $p \le \alpha$, som alltid gir samme svar som forkastningsområdet.</p>
+<p>p-verdien er ikke sannsynligheten for at $H_0$ er sann. Den er regnet ut under antakelsen om at $H_0$ er sann.</p>
+<div class="real"><b>Straffespark</b><p>Med 11 seire er p-verdien $P(X \ge 11 \mid p = 1/2) = 0{,}105$. Den er større enn 0,05, så vi beholder $H_0$: dataene gir ikke grunnlag for å si at det er en fordel å skyte først. Det betyr ikke at fordelen ikke finnes, bare at 16 kamper er for få til å avsløre den.</p></div>
+
+<h3>To typer feil og teststyrke</h3>
+<p>En test kan gå galt på to måter. Type I-feil er falsk alarm: du forkaster en sann $H_0$, og det skjer med sannsynlighet $\alpha$. Type II-feil er å overse en ekte effekt: du beholder $H_0$ selv om $H_1$ er sann, og det skjer med sannsynlighet $\beta$. Teststyrken $1-\beta$ er sjansen for å oppdage effekten når den finnes, og den avhenger av hvor stor effekten er.</p>
+<p>Feilene trekker hver sin vei. Gjør du $\alpha$ mindre, flyttes grensen lenger fra $H_0$, og $\beta$ vokser. Det ser du i figuren øverst. Bare flere observasjoner, eller mindre støy, kan redusere begge.</p>
+<div class="real"><b>Straffespark</b><p>Anta at laget som skyter først faktisk vinner 60 % av konkurransene. Da er styrken $P(X \ge 12 \mid p = 0{,}6) = 0{,}167$, så testen ville oversett fordelen fem av seks ganger. Først når $p = 0{,}8$ blir styrken omtrent 0,8.</p></div>
+
+<h3>Når du ikke kan anta normalfordeling</h3>
+<p>t-testen forutsetter normalfordelte data. Er du i tvil, kan du bruke fortegnstesten: tell hvor mange observasjoner som ligger over medianen $m_0$ i $H_0$. Når $H_0$ er sann, er antallet $\text{Bin}(n, 1/2)$ uansett fordeling. Prisen er lavere styrke, fordi testen bare ser på fortegnet og overser hvor langt unna observasjonene ligger.</p>
+<p>Permutasjonstesten sammenligner to grupper uten noen fordelingsantakelse. Er $H_0$ sann, betyr ikke gruppemerkene noe. Bytt dem tilfeldig om mange ganger, og se hvor ofte du får en forskjell minst like stor som den observerte.</p>
+<div class="real"><b>Fra eksamen</b><p>Både desember 2024 og mai 2024 hadde t-test og fortegnstest på de samme dataene. Mai 2024 spurte i tillegg hvorfor fortegnstesten ikke kan få nøyaktig 5 % signifikansnivå.</p></div>
+
+<h3>Analogi: rettssaken</h3>
+<dl class="ana">
+<dt>$H_0$</dt><dd>Tiltalte er uskyldig til det motsatte er bevist.</dd>
+<dt>Beholde $H_0$</dt><dd>Frifinnelse. Bevisene holdt ikke, men uskyld er ikke bevist.</dd>
+<dt>Type I-feil, $\alpha$</dt><dd>Å dømme en uskyldig. Holdes lav med vilje.</dd>
+<dt>Type II-feil, $\beta$</dt><dd>Å frikjenne en skyldig.</dd>
+<dt>p-verdi</dt><dd>Hvor usannsynlige ville bevisene vært hvis tiltalte var uskyldig?</dd>
+<dt>Teststyrke</dt><dd>Sjansen for å dømme en skyldig. Flere bevis, altså større $n$, gir høyere styrke.</dd>
+</dl>
+</section>
+
+<section id="steg">
+<h2>Steg for steg på eksamen</h2>
+<ol class="walk">
+<li><div><b>Modell og antakelser</b><p>Skriv opp fordelingen og hva den bygger på. «Konkurransene er uavhengige og $p$ er lik hver gang, så $X \sim \text{Bin}(16, p)$.»</p></div></li>
+<li><div><b>Hypoteser</b><p>$H_0$ med likhet, $H_1$ er påstanden. $H_0: p = 1/2$ mot $H_1: p &gt; 1/2$.</p></div></li>
+<li><div><b>Testobservator og fordeling under $H_0$</b><p>$X \sim \text{Bin}(16, 1/2)$ når $H_0$ er sann.</p></div></li>
+<li><div><b>Forkastningsregel eller p-verdi</b><p>Forkast hvis $X \ge 12$, siden $P(X \ge 12) = 0{,}038 \le 0{,}05$. Eller: p-verdi $= P(X \ge 11) = 0{,}105$.</p></div></li>
+<li><div><b>Konklusjon i ord</b><p>«Vi kan ikke på 5 %-nivå påstå at laget som skyter først har en fordel.»</p></div></li>
 </ol>
-<h3>Valg av testobservator</h3>
+</section>
+
+<section id="observatorer">
+<h2>Valg av testobservator</h2>
 <div class="scroll"><table>
 <thead><tr><th>Situasjon</th><th>Testobservator</th><th>Under $H_0$</th></tr></thead>
 <tbody>
@@ -204,18 +265,6 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 <tr><td>$\sigma^2$, normal</td><td>$\chi^2 = \dfrac{(n-1)S^2}{\sigma_0^2}$</td><td>$\chi^2_{n-1}$</td></tr>
 <tr><td>Median</td><td>Antall over $m_0$</td><td>$\text{Bin}(n, 1/2)$</td></tr>
 </tbody></table></div>
-</section>
-
-<section id="analogi">
-<h2>Analogi: rettssaken</h2>
-<dl class="ana">
-<dt>$H_0$</dt><dd>Tiltalte er uskyldig.</dd>
-<dt>Beholde $H_0$</dt><dd>Frifinnelse. Bevisene holdt ikke, men uskyld er ikke bevist.</dd>
-<dt>Type I-feil, $\alpha$</dt><dd>Å dømme en uskyldig. Holdes lav med vilje.</dd>
-<dt>Type II-feil, $\beta$</dt><dd>Å frikjenne en skyldig.</dd>
-<dt>p-verdi</dt><dd>Hvor usannsynlige ville bevisene vært hvis tiltalte var uskyldig?</dd>
-<dt>Teststyrke</dt><dd>Sjansen for å dømme en skyldig. Flere bevis, altså større $n$, gir høyere styrke.</dd>
-</dl>
 </section>
 
 <section id="formler">
@@ -234,7 +283,7 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 <ul class="list">
 <li><b>Snudde hypoteser</b>$H_0$ skal ha likhet ($p = 1/2$), og $H_1$ skal være påstanden ($p &gt; 1/2$).<small>Konten august 2026, oppg. 5a</small></li>
 <li><b>Type I og type II byttet om</b>Type I-feil var $\Phi(-2) \approx 0{,}023$. Tallet $0{,}477 = 0{,}5 - \Phi(-2)$ betyr ingenting her.<small>Mai 2026, oppg. 6</small></li>
-<li><b>Styrke som én punktsannsynlighet</b>Forkastes $H_0$ når $X &gt; 11$, er styrken $P(X \ge 12 \mid p = 0{,}6) \approx 0{,}167$, ikke $P(X = 11)$.<small>Konten august 2026, oppg. 5b</small></li>
+<li><b>Styrke som én punktsannsynlighet</b>Forkastes $H_0$ når $X \ge 12$, er styrken $P(X \ge 12 \mid p = 0{,}6) \approx 0{,}167$, ikke $P(X = 11)$.<small>Konten august 2026, oppg. 5b</small></li>
 <li><b>$\ge$ og $&gt;$ om hverandre</b>I diskrete fordelinger er $P(X \ge c) \ne P(X &gt; c)$. Skriv forkastningsregelen eksplisitt.<small>Sensorveiledningen, august 2026</small></li>
 <li><b>Ukjent parameter i testobservatoren</b>$(\bar X - \mu)/(\sigma/\sqrt n)$ er ingen testobservator. $\bar X$, $\bar X - \mu_0$ og $Z$ med $\mu_0$ er alle gyldige.<small>Mai 2026, oppg. 5</small></li>
 <li><b>«$H_0$ er bevist»</b>Skriv heller at dataene ikke gir grunnlag for å forkaste $H_0$.</li>
@@ -256,16 +305,25 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 
 <section id="kort">
 <h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
 <div class="deck">
 <div class="meta"><span class="pos"></span><span class="cnt"></span></div>
-<div class="fc" data-id="t10-1"><div class="q">Hva er type I- og type II-feil?</div><div class="a">Type I: forkaste $H_0$ når $H_0$ er sann, sannsynlighet $\alpha$. Type II: beholde $H_0$ når $H_1$ er sann, sannsynlighet $\beta$.<div class="an">Dømme en uskyldig, og frikjenne en skyldig.</div></div></div>
-<div class="fc" data-id="t10-2"><div class="q">Hva er en p-verdi?</div><div class="a">Sannsynligheten, gitt at $H_0$ er sann, for en testobservator minst like ekstrem som den observerte. Forkast $H_0$ hvis $p \le \alpha$.<div class="an">Hvor usannsynlige er bevisene hvis tiltalte er uskyldig?</div></div></div>
-<div class="fc" data-id="t10-3"><div class="q">Hva er teststyrke, og hvordan regner du den?</div><div class="a">$P(\text{forkast } H_0 \mid \text{en bestemt } H_1\text{-verdi}) = 1-\beta$. Summer over hele forkastningsområdet under den alternative verdien.</div></div>
-<div class="fc" data-id="t10-4"><div class="q">Hvilke to krav stilles til en testobservator?</div><div class="a">Den er en funksjon av dataene alene, uten ukjente parametre, og fordelingen er kjent når $H_0$ er sann.</div></div>
-<div class="fc" data-id="t10-5"><div class="q">Hvilken hypotese får likhetstegnet?</div><div class="a">Alltid $H_0$, for eksempel $p = 1/2$. $H_1$ er påstanden, for eksempel $p &gt; 1/2$.</div></div>
-<div class="fc" data-id="t10-6"><div class="q">Hvorfor treffer du ikke α = 0,05 nøyaktig i en fortegnstest?</div><div class="a">Testobservatoren er binomisk og dermed diskret. Velg det største området med sannsynlighet $\le \alpha$. Den sannsynligheten er det faktiske signifikansnivået.</div></div>
-<div class="fc" data-id="t10-7"><div class="q">Hvordan henger tosidig test og konfidensintervall sammen?</div><div class="a">Testen på nivå $\alpha$ forkaster $H_0: \mu = \mu_0$ nøyaktig når $\mu_0$ ligger utenfor $(1-\alpha)\cdot100\,\%$ konfidensintervallet.</div></div>
-<div class="fc" data-id="t10-8"><div class="q">Hva gir høyere teststyrke?</div><div class="a">Større $n$, større avstand fra $H_0$, mindre $\sigma$ og større $\alpha$.<div class="an">Flere bevis gjør det lettere å dømme den skyldige.</div></div></div>
+<div class="fc" data-id="t10-1" data-type="teori"><div class="q">Hva er type I- og type II-feil?</div><div class="a">Type I: forkaste $H_0$ når $H_0$ er sann, sannsynlighet $\alpha$. Type II: beholde $H_0$ når $H_1$ er sann, sannsynlighet $\beta$.<div class="an">Dømme en uskyldig, og frikjenne en skyldig.</div></div></div>
+<div class="fc" data-id="t10-2" data-type="teori"><div class="q">Hva er en p-verdi?</div><div class="a">Sannsynligheten, gitt at $H_0$ er sann, for en testobservator minst like ekstrem som den observerte. Forkast $H_0$ hvis $p \le \alpha$.<div class="an">Hvor usannsynlige er bevisene hvis tiltalte er uskyldig?</div></div></div>
+<div class="fc" data-id="t10-3" data-type="teori"><div class="q">Hva er teststyrke?</div><div class="a">$P(\text{forkast } H_0 \mid \text{en bestemt } H_1\text{-verdi er sann}) = 1-\beta$. Du summerer over hele forkastningsområdet.</div></div>
+<div class="fc" data-id="t10-4" data-type="teori"><div class="q">Hvilke to krav stilles til en testobservator?</div><div class="a">Den kan regnes ut fra dataene alene, uten ukjente parametre, og fordelingen er kjent når $H_0$ er sann.</div></div>
+<div class="fc" data-id="t10-5" data-type="teori"><div class="q">Hva er det faktiske signifikansnivået i en diskret test?</div><div class="a">Sannsynligheten for forkastningsområdet når $H_0$ er sann. I straffesparkeksempelet er det $P(X \ge 12) = 0{,}038$, ikke $0{,}05$.</div></div>
+<div class="fc" data-id="t10-6" data-type="forklaring"><div class="q">Hvorfor får $H_0$ alltid likhetstegnet?</div><div class="a">Vi må kunne regne ut sannsynligheter når $H_0$ er sann, og det krever én bestemt verdi for parameteren.</div></div>
+<div class="fc" data-id="t10-7" data-type="forklaring"><div class="q">Hvorfor kan du ikke si at $H_0$ er bevist når du beholder den?</div><div class="a">Testen kan ha for lav styrke til å se effekten. 11 av 16 straffekonkurranser er forenlig både med $p = 1/2$ og med en ekte fordel.<div class="an">Frifinnelse er ikke bevis for uskyld.</div></div></div>
+<div class="fc" data-id="t10-8" data-type="forklaring"><div class="q">Hvorfor blir $\beta$ større når du gjør $\alpha$ mindre?</div><div class="a">Grensen for å forkaste flyttes lenger bort fra $H_0$. Da havner flere utfall under $H_1$ på «behold»-siden. Bare større $n$ eller mindre støy reduserer begge feilene.</div></div>
+<div class="fc" data-id="t10-9" data-type="forklaring"><div class="q">Hvorfor er p-verdien ikke sannsynligheten for at $H_0$ er sann?</div><div class="a">Den er regnet ut under antakelsen om at $H_0$ er sann. Den sier hvor sjeldne dataene er gitt $H_0$, ikke hvor sannsynlig $H_0$ er gitt dataene.</div></div>
+<div class="fc" data-id="t10-10" data-type="forklaring"><div class="q">Når velger du fortegnstest i stedet for t-test?</div><div class="a">Når du ikke kan anta normalfordeling, for eksempel ved skjeve data eller uteliggere. Den tester medianen, men har lavere styrke enn t-testen når dataene faktisk er normale.</div></div>
+<div class="fc" data-id="t10-11" data-type="formel"><div class="q">Testobservator for $\mu$ når $\sigma$ er kjent?</div><div class="a">$$Z = \frac{\bar X - \mu_0}{\sigma/\sqrt n} \sim N(0,1) \text{ under } H_0$$</div></div>
+<div class="fc" data-id="t10-12" data-type="formel"><div class="q">Testobservator for $\mu$ når $\sigma$ er ukjent?</div><div class="a">$$T = \frac{\bar X - \mu_0}{S/\sqrt n} \sim t_{n-1} \text{ under } H_0,$$ når dataene er normalfordelte.</div></div>
+<div class="fc" data-id="t10-13" data-type="formel"><div class="q">Testobservator for variansen $\sigma^2$?</div><div class="a">$$\chi^2 = \frac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1} \text{ under } H_0$$</div></div>
+<div class="fc" data-id="t10-14" data-type="formel"><div class="q">p-verdi i en tosidig z-test?</div><div class="a">$$p = 2\,\big(1 - \Phi(|z_{\text{obs}}|)\big)$$</div></div>
+<div class="fc" data-id="t10-15" data-type="formel"><div class="q">Styrke i en ensidig z-test med $H_1: \mu &lt; \mu_0$?</div><div class="a">$$\text{styrke}(\mu_1) = \Phi\!\left(-z_\alpha + \frac{\mu_0-\mu_1}{\sigma/\sqrt n}\right)$$</div></div>
+<div class="fc" data-id="t10-16" data-type="formel"><div class="q">Hvor stor $n$ trengs for styrke $1-\beta$ i en ensidig test?</div><div class="a">$$n = \left(\frac{(z_\alpha + z_\beta)\,\sigma}{\mu_1 - \mu_0}\right)^{2}$$</div></div>
 <div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
 </div>
 </section>
@@ -371,16 +429,25 @@ $$('.copycode').forEach(b=>b.addEventListener('click',()=>{
 }));
 
 /* flashcards: ett kort om gangen */
+const TYPES={teori:'Teori',forklaring:'Forklaring',formel:'Formel'};
 $$('.deck').forEach(deck=>{
-  const cards=[...deck.querySelectorAll('.fc')];
-  if(!cards.length)return;
-  let i=0;
+  const all=[...deck.querySelectorAll('.fc')];
+  if(!all.length)return;
+  let cards=all,i=0;
   const pos=deck.querySelector('.pos'),cnt=deck.querySelector('.cnt'),show=deck.querySelector('.show');
+  const fl=deck.previousElementSibling&&deck.previousElementSibling.classList.contains('filters')?deck.previousElementSibling:null;
+  if(fl){
+    fl.querySelectorAll('button').forEach(b=>{const f=b.dataset.f;const n=f==='alle'?all.length:all.filter(c=>c.dataset.type===f).length;b.textContent+=' ('+n+')';});
+    fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      const f=b.dataset.f;cards=f==='alle'?all:all.filter(c=>c.dataset.type===f);i=0;paint();});
+  }
   function paint(){
-    cards.forEach((c,j)=>{c.classList.toggle('cur',j===i);c.classList.toggle('known',!!known[c.dataset.id]);});
+    all.forEach(c=>{c.classList.toggle('cur',c===cards[i]);c.classList.toggle('known',!!known[c.dataset.id]);});
     deck.classList.remove('open');show.textContent='Vis svar';
-    pos.textContent='Kort '+(i+1)+' av '+cards.length;
-    cnt.textContent=cards.filter(c=>known[c.dataset.id]).length+' av '+cards.length+' kan du';
+    const ty=TYPES[cards[i].dataset.type]||'';
+    pos.innerHTML=(ty?'<span class="tag">'+ty+'</span> · ':'')+'kort '+(i+1)+' av '+cards.length;
+    cnt.textContent=all.filter(c=>known[c.dataset.id]).length+' av '+all.length+' kan du';
   }
   const step=d=>{i=(i+d+cards.length)%cards.length;paint();};
   deck.addEventListener('click',e=>{

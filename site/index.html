@@ -9,13 +9,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-/* VOICE calm study notebook, few words
+/* VOICE calm study notebook: plain explanations, real examples
    IDEA a tidy course binder: tab list on the left, one clean page on the right
-   PICTURE index: a small plotted density in a lavender card; topic pages: the live figure for the topic
-   COLOUR white page, pale lavender sidebar, navy ink, one violet accent
+   PICTURE index: a small plotted density in an orange-tinted card; topic pages: the live figure for the topic
+   COLOUR white page, cool grey sidebar, navy ink, one orange accent
    TYPE Fraunces for big titles, Inter for everything else
    LAYOUT fixed sidebar + reading column; below 900px the sidebar slides in from a menu button */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13141a);--side:light-dark(#f6f6fb,#191a22);--ink:light-dark(#262a40,#e8e9f2);--mute:light-dark(#62667c,#a0a4ba);--line:light-dark(#e4e4ee,#2b2d3a);--acc:light-dark(#4b44a8,#aaa5ff);--accsoft:light-dark(#f0effa,#23223a);--card:light-dark(#ffffff,#1b1c25);--ok:light-dark(#2f7a55,#86d9ad);--code:light-dark(#f7f7fb,#181920)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131419);--side:light-dark(#f6f7f9,#1a1b20);--ink:light-dark(#252a3a,#ececf1);--mute:light-dark(#5f6577,#a3a7b6);--line:light-dark(#e4e6ec,#2c2e36);--acc:light-dark(#c2410c,#ff9b5e);--accsoft:light-dark(#fff3eb,#2c1f17);--card:light-dark(#ffffff,#1c1d23);--ok:light-dark(#2f7a55,#86d9ad);--code:light-dark(#f7f8fa,#18191e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
@@ -115,8 +115,23 @@ th{font-weight:600;color:var(--mute);font-size:14px}
 .fx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .fx li{padding:6px 0;border-bottom:1px solid var(--line);overflow-x:auto}
 .fx small{display:block;color:var(--mute);font-size:14px;padding-top:8px}
+.prose h3{font-size:19px;margin:30px 0 8px}
+.prose h3:first-child{margin-top:0}
+.prose p{max-width:68ch}
+.prose ul{padding-left:20px;margin:0 0 12px}
+.real{margin:14px 0 18px;padding:16px 18px;border-left:3px solid var(--acc);background:var(--accsoft);border-radius:0 12px 12px 0}
+.real>b:first-child{display:block;color:var(--acc);font-size:14px;margin-bottom:4px}
+.real p:last-child{margin-bottom:0}
+.walk{counter-reset:s;list-style:none;padding:0;margin:0}
+.walk>li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.walk>li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:light-dark(#fff,#1a120c);font-weight:700;font-size:14px}
+.walk>li p{margin:4px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filters button{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .deck{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--card)}
 .deck .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:14px}
+.deck .tag{color:var(--acc);font-weight:600}
 .deck .fc{display:none;min-height:150px}
 .deck .fc.cur{display:block}
 .deck .q{font-size:22px;font-weight:600;line-height:1.35}
@@ -153,7 +168,7 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 <body>
 <div class="top"><a href="index.html">TMA4245</a><button class="btn" id="menuBtn" aria-expanded="false" aria-controls="side">Meny</button></div>
 <div class="shell">
-<aside class="side" id="side" aria-label="Meny"><div class="brand"><a href="index.html">TMA4245</a><a class="find" href="index.html#sok" aria-label="Søk i temaene"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a></div><small>Statistikk</small><p class="grp">Temaer</p><ul class="nav"><li><span class="off" title="Kommer"><span class="n">1</span><span>Hendelser og sannsynlighet</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">2</span><span>Stokastiske variabler og fordelinger</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">3</span><span>Stokastisk simulering</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">4</span><span>Forventningsverdi og varians</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">5</span><span>Viktige diskrete fordelinger</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">6</span><span>Viktige kontinuerlige fordelinger</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">7</span><span>Funksjoner av stokastiske variabler</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">8</span><span>Parameterestimering</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">9</span><span>Konfidens- og prediksjonsintervall</span><span></span></span></li><li><a href="tema/10.html" data-topic="10" data-cards="8"><span class="n">10</span><span>Hypotesetesting</span><span class="dot"></span></a></li><li><span class="off" title="Kommer"><span class="n">11</span><span>Enkel lineær regresjon</span><span></span></span></li></ul><p class="grp">Mer</p><ul class="nav"><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/eksamenssett"><span class="n"></span><span>Tidligere eksamener ↗</span><span></span></a></li><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/matrise"><span class="n"></span><span>Emnematrisa ↗</span><span></span></a></li></ul><div class="husk"><label for="husk">Husk</label><textarea id="husk" placeholder="Noe du må huske? Skriv det her."></textarea></div></aside>
+<aside class="side" id="side" aria-label="Meny"><div class="brand"><a href="index.html">TMA4245</a><a class="find" href="index.html#sok" aria-label="Søk i temaene"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a></div><small>Statistikk</small><p class="grp">Temaer</p><ul class="nav"><li><span class="off" title="Kommer"><span class="n">1</span><span>Hendelser og sannsynlighet</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">2</span><span>Stokastiske variabler og fordelinger</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">3</span><span>Stokastisk simulering</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">4</span><span>Forventningsverdi og varians</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">5</span><span>Viktige diskrete fordelinger</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">6</span><span>Viktige kontinuerlige fordelinger</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">7</span><span>Funksjoner av stokastiske variabler</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">8</span><span>Parameterestimering</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">9</span><span>Konfidens- og prediksjonsintervall</span><span></span></span></li><li><a href="tema/10.html" data-topic="10" data-cards="16"><span class="n">10</span><span>Hypotesetesting</span><span class="dot"></span></a></li><li><span class="off" title="Kommer"><span class="n">11</span><span>Enkel lineær regresjon</span><span></span></span></li></ul><p class="grp">Mer</p><ul class="nav"><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/eksamenssett"><span class="n"></span><span>Tidligere eksamener ↗</span><span></span></a></li><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/matrise"><span class="n"></span><span>Emnematrisa ↗</span><span></span></a></li></ul><div class="husk"><label for="husk">Husk</label><textarea id="husk" placeholder="Noe du må huske? Skriv det her."></textarea></div></aside>
 <main class="page">
 <div class="hero">
 <div>
@@ -257,16 +272,25 @@ $$('.copycode').forEach(b=>b.addEventListener('click',()=>{
 }));
 
 /* flashcards: ett kort om gangen */
+const TYPES={teori:'Teori',forklaring:'Forklaring',formel:'Formel'};
 $$('.deck').forEach(deck=>{
-  const cards=[...deck.querySelectorAll('.fc')];
-  if(!cards.length)return;
-  let i=0;
+  const all=[...deck.querySelectorAll('.fc')];
+  if(!all.length)return;
+  let cards=all,i=0;
   const pos=deck.querySelector('.pos'),cnt=deck.querySelector('.cnt'),show=deck.querySelector('.show');
+  const fl=deck.previousElementSibling&&deck.previousElementSibling.classList.contains('filters')?deck.previousElementSibling:null;
+  if(fl){
+    fl.querySelectorAll('button').forEach(b=>{const f=b.dataset.f;const n=f==='alle'?all.length:all.filter(c=>c.dataset.type===f).length;b.textContent+=' ('+n+')';});
+    fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      const f=b.dataset.f;cards=f==='alle'?all:all.filter(c=>c.dataset.type===f);i=0;paint();});
+  }
   function paint(){
-    cards.forEach((c,j)=>{c.classList.toggle('cur',j===i);c.classList.toggle('known',!!known[c.dataset.id]);});
+    all.forEach(c=>{c.classList.toggle('cur',c===cards[i]);c.classList.toggle('known',!!known[c.dataset.id]);});
     deck.classList.remove('open');show.textContent='Vis svar';
-    pos.textContent='Kort '+(i+1)+' av '+cards.length;
-    cnt.textContent=cards.filter(c=>known[c.dataset.id]).length+' av '+cards.length+' kan du';
+    const ty=TYPES[cards[i].dataset.type]||'';
+    pos.innerHTML=(ty?'<span class="tag">'+ty+'</span> · ':'')+'kort '+(i+1)+' av '+cards.length;
+    cnt.textContent=all.filter(c=>known[c.dataset.id]).length+' av '+all.length+' kan du';
   }
   const step=d=>{i=(i+d+cards.length)%cards.length;paint();};
   deck.addEventListener('click',e=>{
