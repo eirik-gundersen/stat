@@ -4,9 +4,9 @@
 
 ## Struktur
 
+- `src/` – kilden: felles stil (`style.css`), felles skript (`app.js`) og innholdet på hver side (`pages/`).
+- `build.py` – bygger alle sidene. Kjør `python3 build.py` etter endringer i `src/`.
 - `site/` – ferdige HTML-sider. Det er denne mappen Cloudflare publiserer.
-- `site/index.html` – forsiden.
-- `site/tema/N.html` – én side per tema i emnematrisa.
 - `wrangler.jsonc` – forteller Cloudflare-Workeren `stat` at den skal servere `site/`.
 
 ## Publisering
