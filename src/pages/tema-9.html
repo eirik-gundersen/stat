@@ -1,0 +1,127 @@
+<p class="core">Et intervall som fanger den ukjente parameteren med kjent sannsynlighet, og et intervall som fanger en ny observasjon. Pivotmetoden gir dem begge.</p>
+<nav class="jump" aria-label="På denne siden"><a href="#se">Figur</a><a href="#forklaring">Forklaring</a><a href="#steg">Steg for steg</a><a href="#formler">Formler</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#pensum">Pensum</a></nav>
+
+<section id="se">
+<div class="figcard">
+<div>
+<div class="fig"><svg id="ci" role="img" aria-label="Førti konfidensintervaller fra simulerte datasett, med den sanne forventningen som loddrett linje"></svg></div>
+<div class="key"><span><i style="background:var(--ink)"></i>treffer $\mu$</span><span><i style="background:var(--acc)"></i>bommer</span></div>
+</div>
+<div>
+<div class="nums"><div><small>Treff</small><b id="hit">38</b></div><div><small>Av</small><b>40</b></div><div><small>Andel</small><b id="pct">95 %</b></div></div>
+<div class="ctl">
+<label for="cl">Konfidensnivå <output id="clO" for="cl">95 %</output></label>
+<input id="cl" type="range" min="0" max="2" step="1" value="1">
+<label for="ns">Observasjoner per datasett <output id="nsO" for="ns">10</output></label>
+<input id="ns" type="range" min="3" max="80" step="1" value="10">
+</div>
+<button class="btn" id="again">Nye datasett</button>
+<p class="key" style="margin-top:12px">Data fra $N(5, 2^2)$ med kjent $\sigma$. Hver linje er $\bar x \pm z_{\alpha/2}\,\sigma/\sqrt n$ fra et nytt datasett.</p>
+</div>
+</div>
+</section>
+
+<section id="forklaring" class="prose">
+<h2>Forklaring</h2>
+
+<h3>Hva et konfidensintervall er</h3>
+<p>Et punktestimat er nesten aldri helt riktig. Et konfidensintervall gir i stedet et område. Det er laget slik at det, før du ser dataene, har sannsynlighet $1 - \alpha$ for å fange den sanne parameteren. Parameteren er fast. Det er intervallet som er tilfeldig, fordi det regnes ut fra tilfeldige data.</p>
+<div class="real"><b>Analogi: ringkastet</b><p>Parameteren er en pinne som står stille. Hvert datasett er et kast med en ring. En metode med 95 % konfidens treffer pinnen i 95 % av kastene. Etter et kast vet du ikke om akkurat dette traff. Det er det figuren over viser.</p></div>
+<p class="hl">Et 95 % konfidensintervall betyr ikke at parameteren har 95 % sannsynlighet for å ligge i akkurat dette intervallet. Det betyr at metoden treffer i 95 % av tilfellene.</p>
+
+<h3>Pivotmetoden</h3>
+<p>En pivot er en funksjon av dataene og parameteren som har kjent fordeling, uavhengig av parameteren. Du finner tall $a$ og $b$ slik at pivoten ligger mellom dem med sannsynlighet $1 - \alpha$, og løser ulikhetene for parameteren. Parameteren skal stå alene i midten, og endepunktene skal bare inneholde data og kjente tall.</p>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 6b</b><p>$\bar X \sim N(\mu, \sigma^2/n)$, så $Z = \frac{\bar X - \mu}{\sigma/\sqrt n} \sim N(0, 1)$ er en pivot. Fra $-1{,}96 \le Z \le 1{,}96$ får du $\bar X - 1{,}96\,\sigma/\sqrt n \le \mu \le \bar X + 1{,}96\,\sigma/\sqrt n$. Med $\bar x = 5{,}26$, $\sigma = 2$ og $n = 10$ blir intervallet $(4{,}02;\ 6{,}50)$.</p></div>
+
+<h3>Standardsituasjonene</h3>
+<p>Er $\sigma$ kjent, bruker du $Z$. Er den ukjent og dataene normale, bytter du $\sigma$ med $S$ og $z$ med $t_{n-1}$. For variansen bruker du kjikvadrat. For en andel bruker du normaltilnærmingen. Tabellen under formlene samler dem.</p>
+
+<h3>Kjikvadrat-pivoten i den store oppgaven</h3>
+<p>Når dataene ikke er normale, må du finne en pivot selv, og eksamen leder deg dit. Ofte er hver observasjon transformert til $\chi^2_2$, og summen blir $\chi^2_{2n}$.</p>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 9d</b><p>$2n\hat\theta/\theta \sim \chi^2_{2n}$ er en pivot. Fra $\chi^2_{1-\alpha/2} \le 2n\hat\theta/\theta \le \chi^2_{\alpha/2}$ får du $\frac{2n\hat\theta}{\chi^2_{\alpha/2,\,2n}} \le \theta \le \frac{2n\hat\theta}{\chi^2_{1-\alpha/2,\,2n}}$. Når du løser for $\theta$, som står i nevneren, bytter kvantilene plass.</p></div>
+
+<h3>Intervall for en funksjon av parameteren</h3>
+<p>Har du et intervall $(L, U)$ for $\mu$ og vil ha et for $g(\mu)$, setter du endepunktene inn i $g$. Er $g$ voksende, blir intervallet $(g(L), g(U))$. Er den avtagende, bytter endepunktene plass.</p>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 6d</b><p>Sannsynligheten for at tre baller består er $p = \Phi\big((10 - \mu)/2\big)^3$, som synker når $\mu$ øker. Intervallet $(4{,}02;\ 6{,}50)$ for $\mu$ gir derfor $\big(\Phi(1{,}75)^3,\ \Phi(2{,}99)^3\big) \approx (0{,}884;\ 0{,}996)$.</p></div>
+
+<h3>Hvor mange observasjoner trengs?</h3>
+<p>Halve bredden er $z_{\alpha/2}\,\sigma/\sqrt n$. Vil du at den skal være høyst $e$, løser du for $n$: $n \ge (z_{\alpha/2}\,\sigma/e)^2$. Halv bredde krever fire ganger så mange observasjoner.</p>
+
+<h3>Prediksjonsintervall</h3>
+<p>Et prediksjonsintervall skal fange en ny observasjon $X_0$, ikke en parameter. Usikkerheten kommer fra to kilder: at $\bar X$ ikke er lik $\mu$, og at $X_0$ varierer rundt $\mu$. Derfor er det alltid bredere enn konfidensintervallet, og det krymper aldri til null, selv med uendelig mange data.</p>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 9e</b><p>Levetiden $X_0$ til en ny maskin. Størrelsen $V = \sum Y_i / Y_0$ har en fordeling uten $\theta$, så den fungerer som pivot. Kvantilene kan leses fra F-tabeller eller simuleres. $V$ er alltid positiv, så kvantilene er ikke $\pm v$ som for normalfordelingen.</p></div>
+</section>
+
+<section id="steg">
+<h2>Pivotmetoden steg for steg</h2>
+<ol class="walk">
+<li><div><b>Finn pivoten</b><p>En størrelse med både data og parameter, og med kjent fordeling som ikke avhenger av parameteren.</p></div></li>
+<li><div><b>Skriv sannsynlighetsutsagnet</b><p>$P(a \le \text{pivot} \le b) = 1 - \alpha$, der $a$ og $b$ er kvantiler.</p></div></li>
+<li><div><b>Løs for parameteren</b><p>Gjør én ulikhet om gangen. Ganger eller deler du med noe negativt, eller står parameteren i nevneren, snur ulikheten.</p></div></li>
+<li><div><b>Skriv intervallet</b><p>Endepunktene skal bare inneholde data og kjente tall, aldri parameteren.</p></div></li>
+<li><div><b>Sett inn tall og tolk</b><p>Ett intervall, med enhet, og en setning om hva det betyr.</p></div></li>
+</ol>
+</section>
+
+<section id="formler">
+<h2>Formler</h2>
+<ul class="fx">
+<li><small>$\mu$ med kjent $\sigma$</small>$$\bar x \pm z_{\alpha/2}\,\frac{\sigma}{\sqrt n}$$</li>
+<li><small>$\mu$ med ukjent $\sigma$, normale data</small>$$\bar x \pm t_{\alpha/2,\,n-1}\,\frac{s}{\sqrt n}$$</li>
+<li><small>$\sigma^2$, normale data</small>$$\left(\frac{(n-1)s^2}{\chi^2_{\alpha/2,\,n-1}},\ \frac{(n-1)s^2}{\chi^2_{1-\alpha/2,\,n-1}}\right)$$</li>
+<li><small>$\mu_1 - \mu_2$ med kjente varianser</small>$$\bar x_1 - \bar x_2 \pm z_{\alpha/2}\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}$$</li>
+<li><small>Andel $p$, stor $n$</small>$$\hat p \pm z_{\alpha/2}\sqrt{\frac{\hat p(1 - \hat p)}{n}}$$</li>
+<li><small>Prediksjonsintervall for ny observasjon, normale data</small>$$\bar x \pm t_{\alpha/2,\,n-1}\, s\sqrt{1 + \frac1n}$$</li>
+<li><small>Antall observasjoner for halv bredde $e$</small>$$n \ge \left(\frac{z_{\alpha/2}\,\sigma}{e}\right)^2$$</li>
+</ul>
+</section>
+
+<section id="fallgruver">
+<h2>Fallgruver</h2>
+<ul class="list">
+<li><b>$\sigma$ i stedet for $\sigma/\sqrt n$</b>Pivoten er $(\bar X - \mu)/(\sigma/\sqrt n)$. Uten $\sqrt n$ ble intervallet $(1{,}34;\ 9{,}18)$ i stedet for $(4{,}02;\ 6{,}50)$.<small>Konten august 2026, oppg. 6b</small></li>
+<li><b>Løste for estimatoren i stedet for parameteren</b>$[\theta - z\sigma/\sqrt n,\ \theta + z\sigma/\sqrt n]$ er ikke et konfidensintervall, for det inneholder den ukjente $\theta$.<small>Mai 2026, oppg. 9d</small></li>
+<li><b>Normalpivot uten grunnlag</b>Dataene var ikke normale, og hintet pekte på kjikvadrat. Bruk $2n\hat\theta/\theta \sim \chi^2_{2n}$.<small>Mai 2026, oppg. 9d</small></li>
+<li><b>Symmetriske kvantiler for en positiv størrelse</b>$V$ kan ikke være negativ, så nedre kvantil er $v_{1-\alpha/2}$, ikke $-v$.<small>Mai 2026, oppg. 9e</small></li>
+<li><b>Feil retning ved monoton transformasjon</b>Er funksjonen avtagende, bytter endepunktene plass.<small>Sensorveiledningen, august 2026</small></li>
+</ul>
+</section>
+
+<section id="eksamen">
+<h2>Slik spør eksamen</h2>
+<ul class="list exam">
+<li><time>Aug. 2026</time><span>Oppg. 6b–d: intervall for $\mu$, og for en avtagende funksjon av $\mu$</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug26l.pdf">LF</a></span></li>
+<li><time>Mai 2026</time><span>Oppg. 9d–e: kjikvadrat-pivot og prediksjonsintervall</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai26l.pdf">LF</a></span></li>
+<li><time>Des. 2025</time><span>Oppg. 5d–e: 95 %-intervall fra kjikvadrat, og for 100-årsflommen</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes25l.pdf">LF</a></span></li>
+<li><time>Aug. 2025</time><span>Oppg. 7b og 7d: tilnærmet og eksakt intervall, sammenlignet</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug25l.pdf">LF</a></span></li>
+<li><time>Mai 2025</time><span>Oppg. 7c–d: intervall for stigningstall og prediksjonsintervall</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai25l.pdf">LF</a></span></li>
+</ul>
+</section>
+
+<section id="kort">
+<h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
+<div class="deck">
+<div class="meta"><span class="pos"></span><span class="cnt"></span></div>
+<div class="fc" data-id="t9-1" data-type="teori"><div class="q">Hva er en pivotal størrelse?</div><div class="a">En funksjon av data og parameter som har kjent fordeling, uavhengig av parameteren.</div></div>
+<div class="fc" data-id="t9-2" data-type="teori"><div class="q">Hva betyr et 95 % konfidensintervall?</div><div class="a">Metoden fanger den sanne parameteren i 95 % av gjentatte utvalg. Parameteren er fast, intervallet er tilfeldig.<div class="an">Ringkast mot en pinne som står stille.</div></div></div>
+<div class="fc" data-id="t9-3" data-type="teori"><div class="q">Hva er forskjellen på konfidens- og prediksjonsintervall?</div><div class="a">Et konfidensintervall dekker en parameter. Et prediksjonsintervall dekker en ny observasjon, og er alltid bredere.</div></div>
+<div class="fc" data-id="t9-4" data-type="forklaring"><div class="q">Hvorfor krymper aldri prediksjonsintervallet til null?</div><div class="a">Selv om du kjente $\mu$ perfekt, ville den nye observasjonen fortsatt variere med $\sigma$. Faktoren $\sqrt{1 + 1/n}$ går mot 1, ikke 0.</div></div>
+<div class="fc" data-id="t9-5" data-type="forklaring"><div class="q">Hvorfor bytter kvantilene plass i kjikvadrat-intervallet for $\theta$?</div><div class="a">$\theta$ står i nevneren i pivoten $2n\hat\theta/\theta$. Når du løser for $\theta$, snur ulikhetene.</div></div>
+<div class="fc" data-id="t9-6" data-type="forklaring"><div class="q">Hvorfor bruker du t i stedet for z når $\sigma$ er ukjent?</div><div class="a">Med $S$ i stedet for $\sigma$ har pivoten ekstra usikkerhet. Den er t-fordelt med $n - 1$ frihetsgrader, og intervallet blir litt bredere.</div></div>
+<div class="fc" data-id="t9-7" data-type="forklaring"><div class="q">Hvordan lager du et intervall for $g(\mu)$ fra et intervall for $\mu$?</div><div class="a">Sett endepunktene inn i $g$. Er $g$ avtagende, bytter endepunktene plass.</div></div>
+<div class="fc" data-id="t9-8" data-type="formel"><div class="q">Konfidensintervall for $\mu$ når $\sigma$ er ukjent?</div><div class="a">$$\bar x \pm t_{\alpha/2,\,n-1}\,\frac{s}{\sqrt n}$$</div></div>
+<div class="fc" data-id="t9-9" data-type="formel"><div class="q">Konfidensintervall for $\sigma^2$?</div><div class="a">$$\left(\frac{(n-1)s^2}{\chi^2_{\alpha/2,\,n-1}},\ \frac{(n-1)s^2}{\chi^2_{1-\alpha/2,\,n-1}}\right)$$</div></div>
+<div class="fc" data-id="t9-10" data-type="formel"><div class="q">Prediksjonsintervall for en ny observasjon fra normalfordelingen?</div><div class="a">$$\bar x \pm t_{\alpha/2,\,n-1}\, s\sqrt{1 + \tfrac1n}$$</div></div>
+<div class="fc" data-id="t9-11" data-type="formel"><div class="q">Hvor stor $n$ trengs for halv bredde $e$?</div><div class="a">$$n \ge \left(\frac{z_{\alpha/2}\,\sigma}{e}\right)^2$$</div></div>
+<div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
+</div>
+</section>
+
+<section id="pensum">
+<h2>Pensum og videoer</h2>
+<ul class="list">
+<li><b>Walpole, 9. utg.</b>9.2–9.6, 9.10, 9.12, 9.8 fram til «Variances Unknown but Equal», og 8.5–8.6.</li>
+<li><b>Temavideoer</b>Konfidensintervall. Utgangspunkt for konfidensintervall i en del situasjoner. Konfidensintervall og stokastisk simulering. Konfidensintervall og valg av antall observasjoner. Prediksjonsintervall.<small><a href="https://wiki.math.ntnu.no/tma4245/2026v/temavideoer">Videoene på kurswikien</a> · <a href="https://tma4245.math.ntnu.no/konfidens-og-prediksjonsintervall">Temasiden</a></small></li>
+</ul>
+</section>

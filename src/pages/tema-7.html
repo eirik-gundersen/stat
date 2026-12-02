@@ -1,0 +1,119 @@
+<p class="core">Hva skjer med fordelingen når du regner med stokastiske variabler? Transformasjoner, feilforplantning, momentgenererende funksjoner og sentralgrenseteoremet.</p>
+<nav class="jump" aria-label="På denne siden"><a href="#se">Figur</a><a href="#forklaring">Forklaring</a><a href="#steg">Steg for steg</a><a href="#formler">Formler</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#pensum">Pensum</a></nav>
+
+<section id="se">
+<div class="figcard">
+<div>
+<div class="fig"><svg id="clt" role="img" aria-label="Histogram av gjennomsnitt av eksponentialfordelte observasjoner med normalkurve"></svg></div>
+<div class="key"><span><i style="background:color-mix(in srgb,var(--acc) 30%,transparent)"></i>4000 simulerte gjennomsnitt</span><span><i style="background:var(--ink)"></i>$N(1,\ 1/n)$</span></div>
+</div>
+<div>
+<div class="nums"><div><small>n</small><b id="nV">1</b></div><div><small>Snitt</small><b id="mV">1,00</b></div><div><small>Std.avvik</small><b id="sV">1,00</b></div></div>
+<div class="ctl">
+<label for="cn">Observasjoner i hvert gjennomsnitt <output id="cnO" for="cn">1</output></label>
+<input id="cn" type="range" min="1" max="50" step="1" value="1">
+</div>
+<button class="btn" id="cnew">Simuler på nytt</button>
+<p class="key" style="margin-top:12px">Hver observasjon er eksponentialfordelt med forventning 1, langt fra normal. Dra $n$ opp og se gjennomsnittene bli normalfordelte.</p>
+</div>
+</div>
+</section>
+
+<section id="forklaring" class="prose">
+<h2>Forklaring</h2>
+
+<h3>Transformasjoner med fordelingsfunksjonen</h3>
+<p>Er $Y = g(X)$ og du vil finne fordelingen til $Y$, starter du alltid med $F_Y(y) = P(Y \le y) = P(g(X) \le y)$. Skriv hendelsen om til en hendelse for $X$, og bruk $F_X$. Deriver til slutt for å få tettheten. Metoden virker for alle transformasjoner, også maksimum og minimum.</p>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 9b</b><p>$Y = 2zX^2/\theta$ med $X &gt; 0$. Da er $P(Y \le y) = P\big(X \le \sqrt{\theta y/(2z)}\big) = 1 - e^{-y/2}$. Det er fordelingsfunksjonen til $\chi^2_2$, og beviset er ferdig.</p></div>
+<div class="real"><b>Ekte eksempel: desember 2024, oppg. 2b</b><p>$Y$ er levetiden til den siste av tre uavhengige lyspærer. $Y \le y$ betyr at alle tre har sluttet innen $y$, så $P(Y \le y) = P(X_1 \le y)^3 = (1 - e^{-y})^3$.</p></div>
+
+<h3>Monotone transformasjoner</h3>
+<p>Er $g$ strengt monoton med invers $x = w(y)$, kan du hoppe rett til tettheten: $f_Y(y) = f_X(w(y))\,|w'(y)|$. Faktoren $|w'(y)|$ retter opp at transformasjonen strekker eller presser sammen aksen.</p>
+
+<h3>Feilforplantning</h3>
+<p>Er $g$ ikke lineær, finnes det sjelden en enkel formel for forventning og varians. Feilforplantningsformelen bruker en lineær tilnærming rundt forventningsverdiene: $E[g(X)] \approx g(\mu)$, og variansen bestemmes av hvor bratt $g$ er i hver retning.</p>
+<p class="hl">$\text{Var}\big(g(X_1, \dots, X_n)\big) \approx \sum \left(\dfrac{\partial g}{\partial x_i}\right)^2 \sigma_i^2$ for uavhengige $X_i$, med de deriverte regnet ut i forventningsverdiene.</p>
+<div class="real"><b>Ekte eksempel: mai 2024, oppg. 4</b><p>Trykkfallet i et rør følger Darcy–Weisbach, $\Delta P = f\frac{L}{D}\frac{\rho v^2}{2}$, med usikker hastighet $v$ og diameter $D$. Feilforplantningsformelen ga tilnærmet forventning og varians, og en Python-funksjon sjekket svaret ved simulering.</p></div>
+<div class="real"><b>Ekte eksempel: desember 2025, oppg. 6b</b><p>Halveringstiden til koffein ble uttrykt ved stigningstallet i en log-lineær regresjon. Standardfeilen til halveringstiden fant man med feilforplantningsformelen.</p></div>
+
+<h3>Momenter og momentgenererende funksjoner</h3>
+<p>Den momentgenererende funksjonen er $M_X(t) = E[e^{tX}]$. Deriverer du $k$ ganger og setter $t = 0$, får du $E[X^k]$. Det viktigste er likevel to egenskaper: for uavhengige variabler er $M_{X+Y}(t) = M_X(t)\,M_Y(t)$, og MGF-en bestemmer fordelingen entydig.</p>
+<div class="real"><b>Ekte eksempel: mai 2024, oppg. 5a</b><p>Hver Bernoulli-variabel har $M(t) = q + pe^t$. Summen av $n$ uavhengige har $M(t) = (q + pe^t)^n$, som er MGF-en til $\text{Bin}(n, p)$. Altså er summen binomisk. August 2025 oppg. 7c brukte samme grep for gamma og kjikvadrat.</p></div>
+
+<h3>Sentralgrenseteoremet</h3>
+<p>Gjennomsnittet av $n$ uavhengige og likt fordelte variabler med forventning $\mu$ og varians $\sigma^2$ er tilnærmet $N(\mu, \sigma^2/n)$ når $n$ er stor, uansett hvilken fordeling de kommer fra. Det er grunnen til at normalfordelingen er overalt, og det er det figuren øverst viser.</p>
+<div class="real"><b>Analogi: terningene</b><p>Én terning gir en flat fordeling. Summen av to gir en trekant. Summen av ti er nesten en perfekt klokke, fordi ekstreme summer krever at nesten alle terningene trekker samme vei.</p></div>
+
+<h3>Normaltilnærming til binomisk</h3>
+<p>En binomisk variabel er en sum av Bernoulli-variabler, så sentralgrenseteoremet gjelder. Når $np \ge 5$ og $nq \ge 5$, er $\text{Bin}(n, p) \approx N(np, npq)$. Bruk heltallskorreksjon: hver heltallsverdi $x$ tilsvarer intervallet fra $x - 0{,}5$ til $x + 0{,}5$.</p>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 4d</b><p>$X - Y$ med Poisson-mål har forventning 0,8 og varians 1,6. «A vinner» er $X - Y \ge 1$, som blir $X - Y &gt; 0{,}5$ med heltallskorreksjon. Da er $P \approx 1 - \Phi\big((0{,}5 - 0{,}8)/\sqrt{1{,}6}\big) \approx 0{,}594$.</p></div>
+</section>
+
+<section id="steg">
+<h2>Steg for steg: fordelingen til $Y = g(X)$</h2>
+<ol class="walk">
+<li><div><b>Skriv definisjonen</b><p>$F_Y(y) = P(Y \le y) = P(g(X) \le y)$.</p></div></li>
+<li><div><b>Løs ulikheten for $X$</b><p>Pass på fortegn og hvilke verdier $X$ kan ta. Er $g$ avtagende, snur ulikheten.</p></div></li>
+<li><div><b>Bruk $F_X$</b><p>For eksempel $P\big(X \le \sqrt{\theta y/(2z)}\big) = F_X\big(\sqrt{\theta y/(2z)}\big)$.</p></div></li>
+<li><div><b>Kjenn igjen eller deriver</b><p>Kjenner du igjen $F_Y$, er du ferdig. Ellers deriverer du for å få $f_Y$.</p></div></li>
+</ol>
+</section>
+
+<section id="formler">
+<h2>Formler</h2>
+<ul class="fx">
+<li><small>Monoton transformasjon, $x = w(y)$</small>$$f_Y(y) = f_X\big(w(y)\big)\,|w'(y)|$$</li>
+<li><small>Feilforplantning for uavhengige $X_i$</small>$$E[g(X)] \approx g(\mu),\qquad \text{Var}(g) \approx \sum_i \left(\frac{\partial g}{\partial x_i}\right)^2 \sigma_i^2$$</li>
+<li><small>Momentgenererende funksjon</small>$$M_X(t) = E[e^{tX}],\qquad E[X^k] = M_X^{(k)}(0),\qquad M_{X+Y} = M_X M_Y$$</li>
+<li><small>Sentralgrenseteoremet</small>$$\frac{\bar X - \mu}{\sigma/\sqrt n} \approx N(0, 1)\ \text{for stor } n$$</li>
+<li><small>Normaltilnærming med heltallskorreksjon</small>$$P(X \le x) \approx \Phi\!\left(\frac{x + 0{,}5 - np}{\sqrt{npq}}\right)$$</li>
+</ul>
+</section>
+
+<section id="fallgruver">
+<h2>Fallgruver</h2>
+<ul class="list">
+<li><b>Prøvde ikke transformasjonen</b>Start alltid med $F_Y(y) = P(Y \le y)$. Ofte er beviset ferdig etter tre linjer.<small>Mai 2026, oppg. 9b</small></li>
+<li><b>Glemt eller feil heltallskorreksjon</b>«Minst 1» blir $&gt; 0{,}5$, ikke $&gt; 1$ eller $&gt; 1{,}5$. Sensor trakk for begge feilene.<small>Sensorveiledningen, august 2026</small></li>
+<li><b>Varians og standardavvik blandet</b>I $\Phi\big((x - \mu)/\sigma\big)$ står standardavviket, $\sqrt{1{,}6}$, ikke variansen.<small>Sensorveiledningen, august 2026</small></li>
+</ul>
+</section>
+
+<section id="eksamen">
+<h2>Slik spør eksamen</h2>
+<ul class="list exam">
+<li><time>Aug. 2026</time><span>Oppg. 4d: normaltilnærming med heltallskorreksjon</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug26l.pdf">LF</a></span></li>
+<li><time>Mai 2026</time><span>Oppg. 8 og 9b: intervall fra sentralgrenseteoremet, og transformasjon til $\chi^2_2$</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai26l.pdf">LF</a></span></li>
+<li><time>Des. 2025</time><span>Oppg. 6b: halveringstid med feilforplantning</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes25l.pdf">LF</a></span></li>
+<li><time>Aug. 2025</time><span>Oppg. 7b–c og 8a: sentralgrenseteoremet, MGF og transformasjon av uniform</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug25l.pdf">LF</a></span></li>
+<li><time>Des. 2024</time><span>Oppg. 2b: maksimum av tre lyspærer</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes24l.pdf">LF</a></span></li>
+<li><time>Mai 2024</time><span>Oppg. 4 og 5a: feilforplantning, og MGF for binomisk</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai24l.pdf">LF</a></span></li>
+</ul>
+</section>
+
+<section id="kort">
+<h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
+<div class="deck">
+<div class="meta"><span class="pos"></span><span class="cnt"></span></div>
+<div class="fc" data-id="t7-1" data-type="teori"><div class="q">Hva sier sentralgrenseteoremet?</div><div class="a">Gjennomsnittet av mange uavhengige, likt fordelte variabler er tilnærmet $N(\mu, \sigma^2/n)$, uansett fordelingen de kommer fra.<div class="an">Én terning er flat, ti terninger gir en klokke.</div></div></div>
+<div class="fc" data-id="t7-2" data-type="teori"><div class="q">Hvilke to egenskaper ved MGF-en bruker du mest?</div><div class="a">For uavhengige variabler er $M_{X+Y} = M_X M_Y$, og MGF-en bestemmer fordelingen entydig.</div></div>
+<div class="fc" data-id="t7-3" data-type="teori"><div class="q">Hva er feilforplantningsformelen en tilnærming av?</div><div class="a">Variansen til en ikke-lineær funksjon, ved at funksjonen erstattes med sin tangent i forventningsverdiene.</div></div>
+<div class="fc" data-id="t7-4" data-type="forklaring"><div class="q">Hvorfor starter du med $F_Y(y) = P(g(X) \le y)$?</div><div class="a">Det gjør oppgaven om til en sannsynlighet for $X$, som du allerede kjenner. Metoden virker også når $g$ ikke er monoton, og for maksimum og minimum.</div></div>
+<div class="fc" data-id="t7-5" data-type="forklaring"><div class="q">Hvorfor er $P(\max \le y) = F(y)^n$ for $n$ uavhengige?</div><div class="a">Den største er under $y$ bare hvis alle er under $y$, og for uavhengige variabler ganger du sannsynlighetene.</div></div>
+<div class="fc" data-id="t7-6" data-type="forklaring"><div class="q">Hvorfor gjelder sentralgrenseteoremet for binomisk?</div><div class="a">En binomisk variabel er en sum av $n$ uavhengige Bernoulli-variabler.</div></div>
+<div class="fc" data-id="t7-7" data-type="formel"><div class="q">Tettheten etter en monoton transformasjon med invers $w$?</div><div class="a">$$f_Y(y) = f_X\big(w(y)\big)\,|w'(y)|$$</div></div>
+<div class="fc" data-id="t7-8" data-type="formel"><div class="q">Feilforplantningsformelen?</div><div class="a">$$\text{Var}(g) \approx \sum_i \left(\frac{\partial g}{\partial x_i}\right)^2 \sigma_i^2$$ med de deriverte regnet ut i $\mu$.</div></div>
+<div class="fc" data-id="t7-9" data-type="formel"><div class="q">Hvordan finner du $E[X^k]$ fra MGF-en?</div><div class="a">$$E[X^k] = M_X^{(k)}(0)$$</div></div>
+<div class="fc" data-id="t7-10" data-type="formel"><div class="q">Normaltilnærming til binomisk med heltallskorreksjon?</div><div class="a">$$P(X \le x) \approx \Phi\!\left(\frac{x + 0{,}5 - np}{\sqrt{npq}}\right)$$</div></div>
+<div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
+</div>
+</section>
+
+<section id="pensum">
+<h2>Pensum og videoer</h2>
+<ul class="list">
+<li><b>Walpole, 9. utg.</b>7.1, 7.2 og 7.3 (uten Teorem 7.2 og 7.4 med tilhørende eksempler), resten av 4.3 fra «What If the Function Is Nonlinear?», 8.4 og 6.5.</li>
+<li><b>Temavideoer</b>Transformasjon av stokastisk variabel. Feilforplantningsformelen. Momenter og momentgenererende funksjoner. Bruke MGF til å bevise egenskaper ved fordelinger. Sentralgrenseteoremet. Normalfordeling som tilnærming til binomisk fordeling.<small><a href="https://wiki.math.ntnu.no/tma4245/2026v/temavideoer">Videoene på kurswikien</a> · <a href="https://tma4245.math.ntnu.no/funksjoner-av-stokastiske-variabler">Temasiden</a></small></li>
+</ul>
+</section>

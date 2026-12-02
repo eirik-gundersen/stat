@@ -1,0 +1,113 @@
+<p class="core">Fra data til et anslag for en ukjent parameter. Hva som gjør en estimator god, og hvordan sannsynlighetsmaksimering (SME) finner den.</p>
+<nav class="jump" aria-label="På denne siden"><a href="#forklaring">Forklaring</a><a href="#steg">SME steg for steg</a><a href="#formler">Formler</a><a href="#python">Python</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#pensum">Pensum</a></nav>
+
+<section id="forklaring" class="prose">
+<h2>Forklaring</h2>
+
+<h3>Beskrive data</h3>
+<p>Før du modellerer, ser du på dataene. Gjennomsnittet og medianen sier hvor de ligger, og utvalgsvariansen $S^2 = \frac{1}{n-1}\sum(x_i - \bar x)^2$ sier hvor mye de sprer. Et histogram viser formen. Et boksplott viser median, kvartiler og uteliggere, og er godt egnet til å sammenligne grupper. Et normalfordelingsplott ligger på en rett linje hvis dataene er normalfordelte. Et spredningsplott viser sammenhengen mellom to variabler.</p>
+<div class="real"><b>Ekte eksempel: mai 2024, oppg. 7a</b><p>Boksplott av bilpriser for biler med 0, 1 og 2 kollisjonsputer. Oppgaven var å forklare boksen med median og kvartiler, og å sammenligne gruppene med høyst fem setninger.</p></div>
+
+<h3>Observator, estimator og estimat</h3>
+<p>En observator er en funksjon av dataene, for eksempel $\bar X$. Brukes den til å anslå en parameter, kalles den en estimator, $\hat\theta$. Den er en stokastisk variabel, fordi den avhenger av tilfeldige data. Tallet du får når du setter inn de observerte dataene, er estimatet.</p>
+
+<h3>Hva er en god estimator?</h3>
+<p>En god estimator treffer riktig i snitt og varierer lite. Den er forventningsrett hvis $E[\hat\theta] = \theta$. Av to forventningsrette estimatorer velger du den med lavest varians.</p>
+<p class="hl">Sammenlign alltid både forventning og varians. To estimatorer kan begge være forventningsrette, og da avgjør variansen.</p>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 9c</b><p>$\hat\theta = \frac1n\sum z_iX_i^2$ og $\theta^* = \sum z_i^2X_i^2 / \sum z_i$ er begge forventningsrette. Variansene er $\theta^2/n$ og $\theta^2 \sum z_i^2/(\sum z_i)^2$. Ved Cauchy–Schwarz er den siste minst like stor, så $\hat\theta$ er best.</p></div>
+
+<h3>Sannsynlighetsmaksimering</h3>
+<p>Idéen er enkel: velg den parameterverdien som gjør de observerte dataene mest sannsynlige. Rimelighetsfunksjonen $L(\theta) = \prod f(x_i; \theta)$ er simultantettheten til dataene, sett på som en funksjon av $\theta$. Produkter er tunge å derivere, så du tar logaritmen og får en sum. Deriver, sett lik null og løs.</p>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 6a</b><p>Vannopptaket i fotballer er $N(\mu, 2^2)$. Log-rimeligheten er $\ell(\mu) = \text{konstant} - \frac18 \sum (x_i - \mu)^2$, og $\ell'(\mu) = 0$ gir $\hat\mu = \bar x$. Med de ti målingene blir $\hat\mu \approx 5{,}26$.</p></div>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 4</b><p>$X \sim N(\mu, 4)$ og $Y \sim N(2\mu, 9)$. Derivasjon gir $\hat\mu = \frac{9X + 8Y}{25}$. Det gir mening: $Y/2$ er også et anslag for $\mu$, med varians $9/4$. SME vekter de to anslagene etter hvor presise de er, ikke likt.</p></div>
+<div class="real"><b>Ekte eksempel: mai 2025, oppg. 8</b><p>To uavhengige binomiske observasjoner $x$ og $y$ med felles $p$. SME blir den samlede andelen $\hat p = \frac{x + y}{n_1 + n_2}$: alle forsøkene slås sammen.</p></div>
+
+<h3>Estimering og simulering</h3>
+<p>Er forventningen eller variansen til en estimator vanskelig å regne ut, kan du simulere: lag mange datasett med kjent parameter, regn ut estimatoren hver gang, og se på snittet og spredningen av estimatene.</p>
+</section>
+
+<section id="steg">
+<h2>SME steg for steg</h2>
+<ol class="walk">
+<li><div><b>Rimelighetsfunksjonen</b><p>$L(\theta) = \prod_{i=1}^n f(x_i; \theta)$. Skriv den opp eksplisitt.</p></div></li>
+<li><div><b>Ta logaritmen</b><p>$\ell(\theta) = \sum \ln f(x_i; \theta)$. Ledd uten $\theta$ blir konstanter.</p></div></li>
+<li><div><b>Deriver og sett lik null</b><p>$\ell'(\theta) = 0$. Konstantene forsvinner.</p></div></li>
+<li><div><b>Løs for $\theta$</b><p>Skriv estimatoren med store bokstaver, $\hat\theta = g(X_1, \dots, X_n)$.</p></div></li>
+<li><div><b>Sett inn tall</b><p>Estimatet regnes ut med de observerte verdiene.</p></div></li>
+</ol>
+</section>
+
+<section id="formler">
+<h2>Formler</h2>
+<ul class="fx">
+<li><small>Gjennomsnitt og utvalgsvarians</small>$$\bar X = \frac1n\sum X_i,\qquad S^2 = \frac{1}{n-1}\sum (X_i - \bar X)^2$$</li>
+<li><small>Forventningsrett</small>$$E[\hat\theta] = \theta$$</li>
+<li><small>Rimelighet og log-rimelighet</small>$$L(\theta) = \prod_{i=1}^n f(x_i; \theta),\qquad \ell(\theta) = \sum_{i=1}^n \ln f(x_i; \theta)$$</li>
+<li><small>Kjente SME-er</small>$$\text{normal: } \hat\mu = \bar X,\quad \text{Poisson: } \hat\mu = \bar X,\quad \text{binomisk: } \hat p = X/n,\quad \text{eksponensial: } \hat\beta = \bar X$$</li>
+</ul>
+</section>
+
+<section id="python">
+<h2>Python</h2>
+<div class="codehd"><h3>Egenskaper til en estimator ved simulering</h3><button class="btn copycode" data-for="e1">Kopier</button></div>
+<pre id="e1"><code>import numpy as np
+
+rng = np.random.default_rng(1)
+mu, M = 3.0, 100_000
+X = rng.normal(mu, 2, size=M)          # X ~ N(mu, 4)
+Y = rng.normal(2 * mu, 3, size=M)      # Y ~ N(2mu, 9)
+
+sme = (9 * X + 8 * Y) / 25
+naiv = (X + Y / 2) / 2
+print(sme.mean(), sme.var())           # forventningsrett, varians 36/25 = 1.44
+print(naiv.mean(), naiv.var())         # forventningsrett, men større varians</code></pre>
+</section>
+
+<section id="fallgruver">
+<h2>Fallgruver</h2>
+<ul class="list">
+<li><b>Gjettet i stedet for å derivere</b>$\frac12(X + Y)$ har forventning $\frac32\mu$ og er ikke engang forventningsrett. Sett opp $\ell(\mu)$ og deriver.<small>Mai 2026, oppg. 4</small></li>
+<li><b>Forventning av en brøk ledd for ledd</b>For $\theta^*$ er nevneren $\sum z_i$ en konstant. $E[\theta^*] = \sum z_i^2 E[X_i^2] / \sum z_i = \theta$.<small>Mai 2026, oppg. 9c</small></li>
+<li><b>Sammenlignet bare forventning</b>Når begge er forventningsrette, avgjør variansen. Regn ut begge variansene.<small>Mai 2026, oppg. 9c</small></li>
+</ul>
+</section>
+
+<section id="eksamen">
+<h2>Slik spør eksamen</h2>
+<ul class="list exam">
+<li><time>Aug. 2026</time><span>Oppg. 6a: SME for forventningen i normalfordelingen</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug26l.pdf">LF</a></span></li>
+<li><time>Mai 2026</time><span>Oppg. 4 og 9c: SME fra to normalfordelinger, og valg av estimator</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai26l.pdf">LF</a></span></li>
+<li><time>Des. 2025</time><span>Oppg. 5c: SME for flomhøyde fra histogramdata</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes25l.pdf">LF</a></span></li>
+<li><time>Aug. 2025</time><span>Oppg. 7a: SME, forventningsretthet og varians</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug25l.pdf">LF</a></span></li>
+<li><time>Mai 2025</time><span>Oppg. 7b og 8: velg blant tre estimatorer, og SME fra to binomiske</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai25l.pdf">LF</a></span></li>
+<li><time>Des. 2024</time><span>Oppg. 1c: SME for null-trunkert Poisson med Taylortilnærming</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes24l.pdf">LF</a></span></li>
+<li><time>Mai 2024</time><span>Oppg. 5b og 7a: SME for felles $p$, og boksplott</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai24l.pdf">LF</a></span></li>
+</ul>
+</section>
+
+<section id="kort">
+<h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
+<div class="deck">
+<div class="meta"><span class="pos"></span><span class="cnt"></span></div>
+<div class="fc" data-id="t8-1" data-type="teori"><div class="q">Hva er forskjellen på estimator og estimat?</div><div class="a">Estimatoren $\hat\theta$ er en funksjon av de tilfeldige dataene og dermed en stokastisk variabel. Estimatet er tallet du får med de observerte dataene.</div></div>
+<div class="fc" data-id="t8-2" data-type="teori"><div class="q">Når er en estimator forventningsrett?</div><div class="a">Når $E[\hat\theta] = \theta$ for alle verdier av $\theta$.</div></div>
+<div class="fc" data-id="t8-3" data-type="teori"><div class="q">Hva viser et normalfordelingsplott?</div><div class="a">Dataene mot kvantilene i normalfordelingen. Ligger punktene på en rett linje, passer normalfordelingen.</div></div>
+<div class="fc" data-id="t8-4" data-type="forklaring"><div class="q">Hva er idéen bak sannsynlighetsmaksimering?</div><div class="a">Velg den parameterverdien som gjør de observerte dataene mest sannsynlige.<div class="an">Som en detektiv som velger forklaringen som passer best med sporene.</div></div></div>
+<div class="fc" data-id="t8-5" data-type="forklaring"><div class="q">Hvorfor tar du logaritmen av rimelighetsfunksjonen?</div><div class="a">Logaritmen gjør produktet til en sum, som er mye lettere å derivere. Den er voksende, så maksimum havner på samme sted.</div></div>
+<div class="fc" data-id="t8-6" data-type="forklaring"><div class="q">Hvorfor ble SME $(9X + 8Y)/25$ og ikke et vanlig snitt?</div><div class="a">$X$ og $Y/2$ er to anslag for $\mu$ med ulik presisjon, variansene er 4 og $9/4$. SME gir mest vekt til det mest presise anslaget.</div></div>
+<div class="fc" data-id="t8-7" data-type="forklaring"><div class="q">Hvordan velger du mellom to forventningsrette estimatorer?</div><div class="a">Du tar den med lavest varians, fordi den treffer nærmest i snitt.</div></div>
+<div class="fc" data-id="t8-8" data-type="formel"><div class="q">Rimelighets- og log-rimelighetsfunksjonen?</div><div class="a">$$L(\theta) = \prod f(x_i; \theta),\qquad \ell(\theta) = \sum \ln f(x_i; \theta)$$</div></div>
+<div class="fc" data-id="t8-9" data-type="formel"><div class="q">Utvalgsvariansen?</div><div class="a">$$S^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar X)^2$$</div></div>
+<div class="fc" data-id="t8-10" data-type="formel"><div class="q">SME for $\mu$ i normalfordelingen og for $p$ i binomisk?</div><div class="a">$$\hat\mu = \bar X,\qquad \hat p = \frac{X}{n}$$</div></div>
+<div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
+</div>
+</section>
+
+<section id="pensum">
+<h2>Pensum og videoer</h2>
+<ul class="list">
+<li><b>Walpole, 9. utg.</b>9.1–9.5, 1.1–1.7, 8.2–8.3, 8.8 og 9.14.</li>
+<li><b>Temavideoer</b>Introduksjon til parameterestimering. Histogram, boksplott, normalfordelingsplott og spredningsplott. Observator, estimator og evaluering av estimatorer. Estimering og stokastisk simulering. Rimelighetsfunksjonen og sannsynlighetsmaksimeringsestimatoren.<small><a href="https://wiki.math.ntnu.no/tma4245/2026v/temavideoer">Videoene på kurswikien</a> · <a href="https://tma4245.math.ntnu.no/parameterestimering">Temasiden</a></small></li>
+</ul>
+</section>

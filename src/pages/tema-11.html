@@ -1,0 +1,106 @@
+<p class="core">En rett linje gjennom punktene, men gjort statistisk: estimatorer med kjent fordeling, sjekk av antakelsene med residualplott, og intervaller for linja og for nye målinger.</p>
+<nav class="jump" aria-label="På denne siden"><a href="#se">Residualplott</a><a href="#forklaring">Forklaring</a><a href="#steg">Steg for steg</a><a href="#formler">Formler</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#pensum">Pensum</a></nav>
+
+<section id="se">
+<div class="mapbox"><!--include:_residual.svg--></div>
+<p class="key">Residualene $e_i = y_i - \hat\alpha - \hat\beta x_i$ langs y-aksen, mot $x_i$ langs x-aksen. Til venstre ser residualene ut som tilfeldig støy rundt null. I midten viser buen at sammenhengen ikke er lineær. Til høyre øker spredningen med $x$, så variansen er ikke konstant.</p>
+</section>
+
+<section id="forklaring" class="prose">
+<h2>Forklaring</h2>
+
+<h3>Modellen</h3>
+<p>Enkel lineær regresjon sier at hver måling $Y_i$ er en rett linje i $x_i$ pluss tilfeldig støy: $Y_i = \alpha + \beta x_i + \varepsilon_i$. Støyleddene antas uavhengige og $N(0, \sigma^2)$, med samme varians for alle $x$. $x_i$ er kjente tall, mens $\alpha$, $\beta$ og $\sigma^2$ er ukjente parametre.</p>
+<p class="hl">Fire antakelser: lineær sammenheng, uavhengige støyledd, konstant varians og normalfordelt støy. Residualplottet avslører brudd på linearitet og konstant varians.</p>
+
+<h3>Minste kvadraters metode</h3>
+<p>Linja velges slik at summen av kvadrerte vertikale avstander fra punktene til linja blir minst mulig. Det gir $\hat\beta = S_{xy}/S_{xx}$ og $\hat\alpha = \bar y - \hat\beta\bar x$. Linja går alltid gjennom tyngdepunktet $(\bar x, \bar y)$. Med normalfordelt støy er minste kvadraters estimatorer de samme som SME.</p>
+<div class="real"><b>Ekte eksempel: desember 2024, oppg. 4</b><p>Saltmålinger med $n = 20$, $\bar x = 28{,}0$, $\bar y = 29{,}6$, $S_{xx} = 64{,}6$ og $S_{xy} = 77{,}2$. Da er $\hat\beta = 77{,}2/64{,}6 \approx 1{,}195$ og $\hat\alpha = 29{,}6 - 1{,}195 \cdot 28{,}0 \approx -3{,}86$. Ved $x_0 = 30$ predikerer linja $\hat y_0 \approx 31{,}99$.</p></div>
+
+<h3>Egenskapene til estimatorene</h3>
+<p>$\hat\beta$ er en lineærkombinasjon av normalfordelte $Y_i$, og derfor normalfordelt. Den er forventningsrett, og variansen er $\sigma^2/S_{xx}$. Variansen blir liten når $x$-verdiene er spredt ut: et bredt underlag gir en stødig linje. $\sigma^2$ estimeres med $s^2 = \text{SSE}/(n - 2)$. Vi deler på $n - 2$ fordi to parametre er estimert.</p>
+
+<h3>Inferens for stigningstallet</h3>
+<p>Med $s$ i stedet for $\sigma$ blir $T = (\hat\beta - \beta)/(s/\sqrt{S_{xx}})$ t-fordelt med $n - 2$ frihetsgrader. Den gir både konfidensintervall og test, for eksempel av $H_0: \beta = 0$, altså ingen lineær sammenheng.</p>
+<div class="real"><b>Fortsettelse: desember 2024, oppg. 4</b><p>Med $s^2 = 0{,}482$ er standardfeilen $\sqrt{0{,}482/64{,}6} \approx 0{,}0864$. Et 90 %-intervall for stigningstallet er $1{,}195 \pm 1{,}734 \cdot 0{,}0864$, altså omtrent $(1{,}05;\ 1{,}34)$.</p></div>
+
+<h3>Konfidensintervall for linja og prediksjonsintervall</h3>
+<p>Ved en ny $x_0$ kan du spørre om to ting. Hvor ligger linja, altså forventet $Y$? Eller hvor havner en ny måling? Den nye målingen har i tillegg sin egen støy, så prediksjonsintervallet har et ekstra «1» under rottegnet og er alltid bredere. Begge er smalest når $x_0 = \bar x$ og blir bredere jo lenger ut du går.</p>
+<div class="real"><b>Fortsettelse: desember 2024, oppg. 4b</b><p>Usikkerheten i prediksjonen er minst ved $x_0 = \bar x = 28$. Ved $x_0 = 20$ er du langt fra $\bar x$, så intervallet blir bredere, og ligger punktet utenfor dataene, ekstrapolerer du.</p></div>
+
+<h3>Residualplott</h3>
+<p>Residualene er det modellen ikke forklarer. Plotter du dem mot $x$, skal de se ut som tilfeldig støy rundt null. En bue betyr at sammenhengen ikke er lineær. En trakt betyr at variansen ikke er konstant. Se figuren øverst.</p>
+<div class="real"><b>Ekte eksempel: mai 2025, oppg. 7a</b><p>Volumet til trær mot et mål på størrelsen: et tre med størrelse null har volum null, og store trær varierer mer. Derfor var en modell gjennom origo med varians som øker med $x$ mer naturlig enn standardmodellen.</p></div>
+</section>
+
+<section id="steg">
+<h2>Steg for steg på eksamen</h2>
+<ol class="walk">
+<li><div><b>Estimater</b><p>$\hat\beta = S_{xy}/S_{xx}$ og $\hat\alpha = \bar y - \hat\beta\bar x$. Skriv opp linja.</p></div></li>
+<li><div><b>Sjekk antakelsene</b><p>Se på spredningsplott og residualplott. Si hvilken antakelse som eventuelt brytes.</p></div></li>
+<li><div><b>Standardfeil</b><p>$s = \sqrt{\text{SSE}/(n-2)}$ og $\text{SE}(\hat\beta) = s/\sqrt{S_{xx}}$.</p></div></li>
+<li><div><b>Intervall eller test</b><p>Bruk $t_{n-2}$. Konfidens for linja, prediksjon for en ny måling.</p></div></li>
+<li><div><b>Tolk</b><p>Hva betyr stigningstallet i konteksten, med enhet?</p></div></li>
+</ol>
+</section>
+
+<section id="formler">
+<h2>Formler</h2>
+<ul class="fx">
+<li><small>Estimatorer</small>$$\hat\beta = \frac{S_{xy}}{S_{xx}} = \frac{\sum (x_i - \bar x)(y_i - \bar y)}{\sum (x_i - \bar x)^2},\qquad \hat\alpha = \bar y - \hat\beta\,\bar x$$</li>
+<li><small>Variansestimat</small>$$s^2 = \frac{\text{SSE}}{n-2} = \frac{\sum (y_i - \hat\alpha - \hat\beta x_i)^2}{n-2}$$</li>
+<li><small>Fordelingen til stigningstallet</small>$$\hat\beta \sim N\!\left(\beta,\ \frac{\sigma^2}{S_{xx}}\right),\qquad T = \frac{\hat\beta - \beta}{s/\sqrt{S_{xx}}} \sim t_{n-2}$$</li>
+<li><small>Konfidensintervall for $\beta$</small>$$\hat\beta \pm t_{\alpha/2,\,n-2}\,\frac{s}{\sqrt{S_{xx}}}$$</li>
+<li><small>Konfidensintervall for linja ved $x_0$</small>$$\hat y_0 \pm t_{\alpha/2,\,n-2}\, s\sqrt{\frac1n + \frac{(x_0 - \bar x)^2}{S_{xx}}}$$</li>
+<li><small>Prediksjonsintervall for ny måling ved $x_0$</small>$$\hat y_0 \pm t_{\alpha/2,\,n-2}\, s\sqrt{1 + \frac1n + \frac{(x_0 - \bar x)^2}{S_{xx}}}$$</li>
+</ul>
+</section>
+
+<section id="fallgruver">
+<h2>Fallgruver</h2>
+<ul class="list">
+<li><b>Tegnet spredningsplott i stedet for residualplott</b>Et residualplott har residualene $e_i$ på y-aksen og $x_i$ (eller $\hat y_i$) på x-aksen, med en vannrett linje ved null.<small>Mai 2026, oppg. 7</small></li>
+<li><b>Feil tolkning av mønstrene</b>Bue betyr ikke-lineær sammenheng, og trakt betyr ikke-konstant varians. Ingen struktur betyr at modellen passer.<small>Mai 2026, oppg. 7</small></li>
+<li><b>Konfidens- og prediksjonsintervall blandet</b>Prediksjonsintervallet har «$1 +$» under rottegnet. Spør oppgaven om en ny måling, er det prediksjon.</li>
+<li><b>Feil antall frihetsgrader</b>I regresjon er det $n - 2$, fordi både $\alpha$ og $\beta$ er estimert.</li>
+</ul>
+</section>
+
+<section id="eksamen">
+<h2>Slik spør eksamen</h2>
+<ul class="list exam">
+<li><time>Mai 2026</time><span>Oppg. 7: forklar residualplott med tre eksempler</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai26l.pdf">LF</a></span></li>
+<li><time>Des. 2025</time><span>Oppg. 6: log-lineær regresjon og halveringstid</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes25l.pdf">LF</a></span></li>
+<li><time>Aug. 2025</time><span>Oppg. 9: to modeller, skisse og brudd på antakelser</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug25l.pdf">LF</a></span></li>
+<li><time>Mai 2025</time><span>Oppg. 7: regresjon gjennom origo, valg av estimator og intervaller</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai25l.pdf">LF</a></span></li>
+<li><time>Des. 2024</time><span>Oppg. 4: estimater, intervall og prediksjon</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes24l.pdf">LF</a></span></li>
+<li><time>Mai 2024</time><span>Oppg. 7b: regresjon på gruppesnitt, prediksjon og antakelser</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai24l.pdf">LF</a></span></li>
+</ul>
+</section>
+
+<section id="kort">
+<h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
+<div class="deck">
+<div class="meta"><span class="pos"></span><span class="cnt"></span></div>
+<div class="fc" data-id="t11-1" data-type="teori"><div class="q">Hva er antakelsene i enkel lineær regresjon?</div><div class="a">$Y_i = \alpha + \beta x_i + \varepsilon_i$ med uavhengige $\varepsilon_i \sim N(0, \sigma^2)$: lineær sammenheng, uavhengighet, konstant varians og normalfordelt støy.</div></div>
+<div class="fc" data-id="t11-2" data-type="teori"><div class="q">Hva plotter du i et residualplott?</div><div class="a">Residualene $e_i = y_i - \hat\alpha - \hat\beta x_i$ på y-aksen mot $x_i$ på x-aksen.</div></div>
+<div class="fc" data-id="t11-3" data-type="teori"><div class="q">Hva betyr en bue og en trakt i residualplottet?</div><div class="a">Bue: sammenhengen er ikke lineær. Trakt: variansen er ikke konstant.</div></div>
+<div class="fc" data-id="t11-4" data-type="forklaring"><div class="q">Hvorfor deler du på $n - 2$ i $s^2$?</div><div class="a">To parametre, $\alpha$ og $\beta$, er estimert fra dataene. Det koster to frihetsgrader, og da blir $s^2$ forventningsrett.</div></div>
+<div class="fc" data-id="t11-5" data-type="forklaring"><div class="q">Hvorfor er prediksjonsintervallet bredere enn konfidensintervallet for linja?</div><div class="a">En ny måling har både usikkerheten i linja og sin egen støy $\sigma$. Det gir det ekstra «1» under rottegnet.</div></div>
+<div class="fc" data-id="t11-6" data-type="forklaring"><div class="q">Hvorfor er intervallene smalest ved $x_0 = \bar x$?</div><div class="a">Linja går alltid gjennom $(\bar x, \bar y)$. Usikkerheten i stigningstallet vipper linja rundt dette punktet, så den betyr mer jo lenger ut du går.</div></div>
+<div class="fc" data-id="t11-7" data-type="forklaring"><div class="q">Hvorfor gir spredte $x$-verdier et sikrere stigningstall?</div><div class="a">$\text{Var}(\hat\beta) = \sigma^2/S_{xx}$, og $S_{xx}$ vokser når $x$-verdiene er spredt.<div class="an">Et langt brett er lettere å legge vannrett enn et kort.</div></div></div>
+<div class="fc" data-id="t11-8" data-type="formel"><div class="q">Minste kvadraters estimater?</div><div class="a">$$\hat\beta = \frac{S_{xy}}{S_{xx}},\qquad \hat\alpha = \bar y - \hat\beta\bar x$$</div></div>
+<div class="fc" data-id="t11-9" data-type="formel"><div class="q">Konfidensintervall for $\beta$?</div><div class="a">$$\hat\beta \pm t_{\alpha/2,\,n-2}\,\frac{s}{\sqrt{S_{xx}}}$$</div></div>
+<div class="fc" data-id="t11-10" data-type="formel"><div class="q">Prediksjonsintervall for en ny måling ved $x_0$?</div><div class="a">$$\hat y_0 \pm t_{\alpha/2,\,n-2}\, s\sqrt{1 + \frac1n + \frac{(x_0 - \bar x)^2}{S_{xx}}}$$</div></div>
+<div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
+</div>
+</section>
+
+<section id="pensum">
+<h2>Pensum og videoer</h2>
+<ul class="list">
+<li><b>Walpole, 9. utg.</b>11.1–11.6, og 11.10 fra «Diagnostic Plots of Residuals».</li>
+<li><b>Temavideoer</b>Enkel lineær regresjon og minste kvadraters metode. Enkel lineær regresjon og SME. Egenskaper til estimatorene. Residualer og residualplott. Inferens i en enkel lineær regresjonsmodell. Prediksjon og prediksjonsintervall.<small><a href="https://wiki.math.ntnu.no/tma4245/2026v/temavideoer">Videoene på kurswikien</a> · <a href="https://tma4245.math.ntnu.no/enkel-lineær-regresjon">Temasiden</a></small></li>
+</ul>
+</section>
