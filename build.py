@@ -203,7 +203,7 @@ def build_index():
 <h2>Eksamensoppskriften</h2>
 <p class="chain">Fordelingsfunksjon <b>→</b> simulering <b>→</b> SME <b>→</b> kjikvadrat og pivot <b>→</b> konfidensintervall <b>→</b> prediksjonsintervall</p>
 </section>
-<a class="cta" id="fortsett" href="tema/10.html">Start med hypotesetesting</a>
+<a class="cta" id="fortsett" href="tema/1.html">Start med tema 1</a>
 <script type="text/plain" id="ctxText">{escape(chr(10).join(ctx_lines))}</script>"""
     return shell("TMA4245 Statistikk", main, 0, "index")
 
