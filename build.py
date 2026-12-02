@@ -267,17 +267,10 @@ def build_flashcards():
                     f'<button class="btn" data-go="{key}">Øv</button></li>')
     opts = "".join(f'<option value="{k}">{escape(t if k == "F" else k + ". " + t)}</option>' for k, t, src in groups if src)
     main = f"""<div class="read">
-<p class="kicker">Øving</p>
+<p class="kicker">Øving · {len(cards)} kort</p>
 <h1 class="title">Flashcards</h1>
-<p class="core">Alle kortene fra temasidene og fordelingssiden på ett sted. Fremgangen deles med temasidene og lagres i denne nettleseren.</p>
 </div>
-<section id="fremgang">
-<div class="total"><div><b id="tot">0</b><span id="totOf">av {len(cards)} kort</span></div><div class="bar big"><span id="totBar"></span></div></div>
-<div class="types"><div><small>Teori</small><b id="ty-teori">0/0</b></div><div><small>Forklaring</small><b id="ty-forklaring">0/0</b></div><div><small>Formel</small><b id="ty-formel">0/0</b></div></div>
-<ul class="prog">{"".join(rows)}</ul>
-</section>
-<section id="ov" class="read">
-<h2>Øv</h2>
+<section id="ov" class="read" style="padding-top:28px">
 <div class="ctrls">
 <label for="sel">Tema</label><select id="sel"><option value="alle">Alle temaer</option>{opts}</select>
 <label class="chk"><input type="checkbox" id="only"> Bare kort jeg ikke kan</label>
@@ -290,7 +283,13 @@ def build_flashcards():
 {chr(10).join(cards)}
 <div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
 </div>
-<p class="key" style="margin-top:12px">Mellomrom viser svaret, og piltastene blar.</p>
+<p class="keys"><span><kbd>Mellomrom</kbd> vis svar, så neste kort</span><span><kbd>K</kbd> kunne det</span><span><kbd>Ø</kbd> øv igjen</span><span><kbd>←</kbd> <kbd>→</kbd> bla</span></p>
+</section>
+<section id="fremgang">
+<h2>Fremgang</h2>
+<div class="total"><div><b id="tot">0</b><span id="totOf">av {len(cards)} kort</span></div><div class="bar big"><span id="totBar"></span></div></div>
+<div class="types"><div><small>Teori</small><b id="ty-teori">0/0</b></div><div><small>Forklaring</small><b id="ty-forklaring">0/0</b></div><div><small>Formel</small><b id="ty-formel">0/0</b></div></div>
+<ul class="prog">{"".join(rows)}</ul>
 <p style="margin-top:28px"><button class="btn" id="reset">Nullstill all fremgang</button></p>
 </section>"""
     js = open(os.path.join(SRC, "pages", "flashcards.js"), encoding="utf-8").read()

@@ -54,13 +54,20 @@ rs.addEventListener('click',()=>{
   known={};put(known);armed=false;rs.textContent='Nullstill all fremgang';progress();paint();
 });
 
+function act(a){deck.querySelector('[data-a="'+a+'"]').click();}
 document.addEventListener('keydown',e=>{
-  if(e.target.closest('input,select,textarea'))return;
-  if(e.key===' '&&e.target.closest('button'))return;
-  if(e.key===' '){e.preventDefault();deck.querySelector('.show').click();}
-  else if(e.key==='ArrowRight'){i++;paint();}
-  else if(e.key==='ArrowLeft'){i--;paint();}
+  if(e.target.closest('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toLowerCase();
+  if(k===' '){e.preventDefault();if(deck.classList.contains('open'))act('next');else act('show');}
+  else if(k==='arrowright'){e.preventDefault();act('next');}
+  else if(k==='arrowleft'){e.preventDefault();act('prev');}
+  else if(k==='k'){act('yes');}
+  else if(k==='ø'||k==='o'){act('no');}
 });
+/* fokus tilbake til siden, så tastene virker etter klikk */
+deck.addEventListener('click',e=>{if(e.target.closest('button'))e.target.closest('button').blur();});
+$('#sel').addEventListener('change',e=>e.target.blur());
+$('#only').addEventListener('change',e=>e.target.blur());
 
 const h=location.hash.match(/^#t(\w+)$/);
 if(h&&all.some(c=>c.dataset.topic===h[1])){topic=h[1];$('#sel').value=topic;}
