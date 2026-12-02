@@ -85,6 +85,8 @@ def sidebar(r, active):
             items.append(
                 f'<li><span class="off" title="Kommer"><span class="n">{n}</span><span>{escape(title)}</span><span></span></span></li>')
     more = []
+    cur = ' aria-current="page"' if active == "flashcards.html" else ""
+    more.append(f'<li><a href="{r}flashcards.html"{cur}><span class="n"></span><span>Flashcards</span><span></span></a></li>')
     for srcname, outname, label in EXTRA:
         if page_src(srcname):
             cur = ' aria-current="page"' if active == outname else ""
@@ -114,6 +116,11 @@ def shell(title, main, depth=0, active="", topic=None, js=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="icon" type="image/png" sizes="32x32" href="{r}favicon-32.png">
+<link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
+<link rel="manifest" href="{r}site.webmanifest">
+<meta name="theme-color" content="#c2410c">
+<meta name="apple-mobile-web-app-title" content="Statistikk">
 <style>
 {CSS}
 </style>
@@ -175,6 +182,7 @@ def build_index():
     for srcname, outname, label in EXTRA:
         if page_src(srcname):
             rows.append(f'<li data-k="{label} alle fordelinger sammenhenger binomisk poisson normal gamma kjikvadrat"><a href="{outname}"><small>Oversikt</small><b>{label}</b></a></li>')
+    rows.append('<li data-k="flashcards øving repetisjon alle kort fremgang"><a href="flashcards.html"><small>Øving</small><b>Flashcards</b></a></li>')
     ctx_lines = [
         "TMA4245 Statistikk, NTNU.",
         "Eksamen: skriftlig skoleeksamen, 4 timer. Hjelpemidler: «Tabeller og formler i statistikk» (Akademika) og enkel kalkulator. Første del er korte oppgaver med tallsvar i Inspera, deretter lengre oppgaver på papir.",
@@ -239,6 +247,59 @@ def build_extra(srcname, outname, label):
     return shell(f"{label} – TMA4245", src, 0, outname, js=js)
 
 
+def build_flashcards():
+    groups = [(str(n), t, topic_src(n)) for n, t, *_ in TOPICS] + [("F", "Fordelinger", page_src("fordelinger.html"))]
+    cards, rows = [], []
+    for key, title, src in groups:
+        lines = re.findall(r'^<div class="fc" .*$', src or "", re.M)
+        if not lines:
+            continue
+        for ln in lines:
+            cards.append(ln.replace('<div class="fc" ', f'<div class="fc" data-topic="{key}" data-tn="{escape(title)}" ', 1))
+        num = key if key != "F" else ""
+        rows.append(f'<li data-topic="{key}" data-n="{len(lines)}"><span class="n">{num}</span><span class="tn">{escape(title)}</span>'
+                    f'<span class="bar"><span></span></span><span class="cnt">0/{len(lines)}</span>'
+                    f'<button class="btn" data-go="{key}">Øv</button></li>')
+    opts = "".join(f'<option value="{k}">{escape(t if k == "F" else k + ". " + t)}</option>' for k, t, src in groups if src)
+    main = f"""<div class="read">
+<p class="kicker">Øving</p>
+<h1 class="title">Flashcards</h1>
+<p class="core">Alle kortene fra temasidene og fordelingssiden på ett sted. Fremgangen deles med temasidene og lagres i denne nettleseren.</p>
+</div>
+<section id="fremgang">
+<div class="total"><div><b id="tot">0</b><span id="totOf">av {len(cards)} kort</span></div><div class="bar big"><span id="totBar"></span></div></div>
+<div class="types"><div><small>Teori</small><b id="ty-teori">0/0</b></div><div><small>Forklaring</small><b id="ty-forklaring">0/0</b></div><div><small>Formel</small><b id="ty-formel">0/0</b></div></div>
+<ul class="prog">{"".join(rows)}</ul>
+</section>
+<section id="ov" class="read">
+<h2>Øv</h2>
+<div class="ctrls">
+<label for="sel">Tema</label><select id="sel"><option value="alle">Alle temaer</option>{opts}</select>
+<label class="chk"><input type="checkbox" id="only"> Bare kort jeg ikke kan</label>
+<button class="btn" id="shuf">Bland</button>
+</div>
+<div class="filters" id="tyf" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
+<div class="deck free">
+<div class="meta"><span class="pos"></span><span class="cnt2"></span></div>
+<p class="empty" hidden>Du kan alle kortene i dette utvalget. Velg et annet tema, eller slå av «Bare kort jeg ikke kan».</p>
+{chr(10).join(cards)}
+<div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
+</div>
+<p class="key" style="margin-top:12px">Mellomrom viser svaret, og piltastene blar.</p>
+<p style="margin-top:28px"><button class="btn" id="reset">Nullstill all fremgang</button></p>
+</section>"""
+    js = open(os.path.join(SRC, "pages", "flashcards.js"), encoding="utf-8").read()
+    return shell("Flashcards – TMA4245", main, 0, "flashcards.html", js=js)
+
+
+def copy_static():
+    import shutil
+    d = os.path.join(SRC, "static")
+    for f in os.listdir(d):
+        shutil.copy(os.path.join(d, f), os.path.join(OUT, f))
+        print("kopierte", f)
+
+
 def write(rel, html):
     p = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -255,3 +316,5 @@ if __name__ == "__main__":
     for srcname, outname, label in EXTRA:
         if page_src(srcname):
             write(outname, build_extra(srcname, outname, label))
+    write("flashcards.html", build_flashcards())
+    copy_static()

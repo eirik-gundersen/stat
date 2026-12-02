@@ -8,6 +8,7 @@ let known=get(KEY,{})||{};
 
 /* status-prikker i sidemenyen */
 function dots(){
+  known=get(KEY,{})||{};
   $$('.nav a[data-topic]').forEach(a=>{
     const t=a.dataset.topic,n=Number(a.dataset.cards||0),d=a.querySelector('.dot');
     if(!d||!n)return;
@@ -17,6 +18,7 @@ function dots(){
   });
 }
 dots();
+window.tmaDots=dots;
 
 /* husk-notat */
 const husk=$('#husk');
@@ -61,7 +63,7 @@ $$('.copycode').forEach(b=>b.addEventListener('click',()=>{
 
 /* flashcards: ett kort om gangen */
 const TYPES={teori:'Teori',forklaring:'Forklaring',formel:'Formel'};
-$$('.deck').forEach(deck=>{
+$$('.deck:not(.free)').forEach(deck=>{
   const all=[...deck.querySelectorAll('.fc')];
   if(!all.length)return;
   let cards=all,i=0;

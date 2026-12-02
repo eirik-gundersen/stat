@@ -8,6 +8,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#c2410c">
+<meta name="apple-mobile-web-app-title" content="Statistikk">
 <style>
 /* VOICE calm study notebook: plain explanations, real examples
    IDEA a tidy course binder: tab list on the left, one clean page on the right
@@ -157,6 +162,29 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 .map .ns{font:13px Inter,sans-serif;fill:var(--mute)}
 .map .el{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
 .map a:hover rect{stroke-width:3}
+.total{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-bottom:18px}
+.total b{font-family:Fraunces,Georgia,serif;font-size:clamp(48px,6vw,72px);line-height:1;font-variant-numeric:tabular-nums}
+.total span{display:block;color:var(--mute);font-size:15px}
+.bar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>span{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
+.bar.big{height:14px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.types div{padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.types small{display:block;color:var(--mute);font-size:14px}
+.types b{font-size:22px;font-variant-numeric:tabular-nums}
+.prog{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.prog li{display:grid;grid-template-columns:28px minmax(0,1.4fr) minmax(0,1fr) 4.2em auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.prog .n{color:var(--mute);font-size:14px}
+.prog .cnt{color:var(--mute);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.prog .btn{min-height:38px;padding:4px 14px}
+.prog li.done .bar>span{background:var(--ok)}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.ctrls select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;max-width:100%}
+.ctrls label{font-size:15px;font-weight:600}
+.ctrls .chk{display:flex;align-items:center;gap:8px;font-weight:500;min-height:44px}
+.ctrls .chk input{width:20px;height:20px;accent-color:var(--acc)}
+.deck .empty{margin:10px 0 0;color:var(--mute)}
+@media(max-width:600px){.prog li{grid-template-columns:24px minmax(0,1fr) 3.6em auto}.prog .bar{display:none}.total{grid-template-columns:1fr}}
 .which{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .which li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
 .which a{font-weight:600;white-space:nowrap;text-decoration:none}
@@ -182,7 +210,7 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 <body data-topic="1">
 <div class="top"><a href="../index.html">TMA4245</a><button class="btn" id="menuBtn" aria-expanded="false" aria-controls="side">Meny</button></div>
 <div class="shell">
-<aside class="side" id="side" aria-label="Meny"><div class="brand"><a href="../index.html">TMA4245</a><a class="find" href="../index.html#sok" aria-label="Søk i temaene"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a></div><small>Statistikk</small><p class="grp">Temaer</p><ul class="nav"><li><a href="../tema/1.html" data-topic="1" data-cards="12" aria-current="page"><span class="n">1</span><span>Hendelser og sannsynlighet</span><span class="dot"></span></a></li><li><a href="../tema/2.html" data-topic="2" data-cards="10"><span class="n">2</span><span>Stokastiske variabler og fordelinger</span><span class="dot"></span></a></li><li><a href="../tema/3.html" data-topic="3" data-cards="9"><span class="n">3</span><span>Stokastisk simulering</span><span class="dot"></span></a></li><li><a href="../tema/4.html" data-topic="4" data-cards="10"><span class="n">4</span><span>Forventningsverdi og varians</span><span class="dot"></span></a></li><li><a href="../tema/5.html" data-topic="5" data-cards="10"><span class="n">5</span><span>Viktige diskrete fordelinger</span><span class="dot"></span></a></li><li><a href="../tema/6.html" data-topic="6" data-cards="10"><span class="n">6</span><span>Viktige kontinuerlige fordelinger</span><span class="dot"></span></a></li><li><a href="../tema/7.html" data-topic="7" data-cards="10"><span class="n">7</span><span>Funksjoner av stokastiske variabler</span><span class="dot"></span></a></li><li><a href="../tema/8.html" data-topic="8" data-cards="10"><span class="n">8</span><span>Parameterestimering</span><span class="dot"></span></a></li><li><a href="../tema/9.html" data-topic="9" data-cards="11"><span class="n">9</span><span>Konfidens- og prediksjonsintervall</span><span class="dot"></span></a></li><li><a href="../tema/10.html" data-topic="10" data-cards="16"><span class="n">10</span><span>Hypotesetesting</span><span class="dot"></span></a></li><li><a href="../tema/11.html" data-topic="11" data-cards="10"><span class="n">11</span><span>Enkel lineær regresjon</span><span class="dot"></span></a></li></ul><p class="grp">Mer</p><ul class="nav"><li><a href="../fordelinger.html"><span class="n"></span><span>Fordelinger</span><span></span></a></li><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/eksamenssett"><span class="n"></span><span>Tidligere eksamener ↗</span><span></span></a></li><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/matrise"><span class="n"></span><span>Emnematrisa ↗</span><span></span></a></li></ul><div class="husk"><label for="husk">Husk</label><textarea id="husk" placeholder="Noe du må huske? Skriv det her."></textarea></div></aside>
+<aside class="side" id="side" aria-label="Meny"><div class="brand"><a href="../index.html">TMA4245</a><a class="find" href="../index.html#sok" aria-label="Søk i temaene"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a></div><small>Statistikk</small><p class="grp">Temaer</p><ul class="nav"><li><a href="../tema/1.html" data-topic="1" data-cards="12" aria-current="page"><span class="n">1</span><span>Hendelser og sannsynlighet</span><span class="dot"></span></a></li><li><a href="../tema/2.html" data-topic="2" data-cards="10"><span class="n">2</span><span>Stokastiske variabler og fordelinger</span><span class="dot"></span></a></li><li><a href="../tema/3.html" data-topic="3" data-cards="9"><span class="n">3</span><span>Stokastisk simulering</span><span class="dot"></span></a></li><li><a href="../tema/4.html" data-topic="4" data-cards="10"><span class="n">4</span><span>Forventningsverdi og varians</span><span class="dot"></span></a></li><li><a href="../tema/5.html" data-topic="5" data-cards="10"><span class="n">5</span><span>Viktige diskrete fordelinger</span><span class="dot"></span></a></li><li><a href="../tema/6.html" data-topic="6" data-cards="10"><span class="n">6</span><span>Viktige kontinuerlige fordelinger</span><span class="dot"></span></a></li><li><a href="../tema/7.html" data-topic="7" data-cards="10"><span class="n">7</span><span>Funksjoner av stokastiske variabler</span><span class="dot"></span></a></li><li><a href="../tema/8.html" data-topic="8" data-cards="10"><span class="n">8</span><span>Parameterestimering</span><span class="dot"></span></a></li><li><a href="../tema/9.html" data-topic="9" data-cards="11"><span class="n">9</span><span>Konfidens- og prediksjonsintervall</span><span class="dot"></span></a></li><li><a href="../tema/10.html" data-topic="10" data-cards="16"><span class="n">10</span><span>Hypotesetesting</span><span class="dot"></span></a></li><li><a href="../tema/11.html" data-topic="11" data-cards="10"><span class="n">11</span><span>Enkel lineær regresjon</span><span class="dot"></span></a></li></ul><p class="grp">Mer</p><ul class="nav"><li><a href="../flashcards.html"><span class="n"></span><span>Flashcards</span><span></span></a></li><li><a href="../fordelinger.html"><span class="n"></span><span>Fordelinger</span><span></span></a></li><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/eksamenssett"><span class="n"></span><span>Tidligere eksamener ↗</span><span></span></a></li><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/matrise"><span class="n"></span><span>Emnematrisa ↗</span><span></span></a></li></ul><div class="husk"><label for="husk">Husk</label><textarea id="husk" placeholder="Noe du må huske? Skriv det her."></textarea></div></aside>
 <main class="page">
 <div class="read"><p class="kicker">Tema 1 · Uke 2–3</p><h1 class="title">Hendelser og sannsynlighet</h1><p class="core">Hvordan vi regner med usikkerhet: hendelser, telling av utfall, betinget sannsynlighet og Bayes' regel.</p>
 <nav class="jump" aria-label="På denne siden"><a href="#forklaring">Forklaring</a><a href="#formler">Formler</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#pensum">Pensum</a></nav>
@@ -292,6 +320,7 @@ let known=get(KEY,{})||{};
 
 /* status-prikker i sidemenyen */
 function dots(){
+  known=get(KEY,{})||{};
   $$('.nav a[data-topic]').forEach(a=>{
     const t=a.dataset.topic,n=Number(a.dataset.cards||0),d=a.querySelector('.dot');
     if(!d||!n)return;
@@ -301,6 +330,7 @@ function dots(){
   });
 }
 dots();
+window.tmaDots=dots;
 
 /* husk-notat */
 const husk=$('#husk');
@@ -345,7 +375,7 @@ $$('.copycode').forEach(b=>b.addEventListener('click',()=>{
 
 /* flashcards: ett kort om gangen */
 const TYPES={teori:'Teori',forklaring:'Forklaring',formel:'Formel'};
-$$('.deck').forEach(deck=>{
+$$('.deck:not(.free)').forEach(deck=>{
   const all=[...deck.querySelectorAll('.fc')];
   if(!all.length)return;
   let cards=all,i=0;
