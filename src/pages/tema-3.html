@@ -1,0 +1,126 @@
+<p class="core">Når noe er vanskelig å regne ut for hånd, lar vi datamaskinen gjenta forsøket mange ganger og teller. Simulering kommer på hver eksamen.</p>
+<nav class="jump" aria-label="På denne siden"><a href="#forklaring">Forklaring</a><a href="#steg">Steg for steg</a><a href="#python">Python</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#pensum">Pensum</a></nav>
+
+<section id="forklaring" class="prose">
+<h2>Forklaring</h2>
+
+<h3>Hvorfor simulere?</h3>
+<p>Mange sannsynligheter har ikke noe enkelt uttrykk. Da gjentar vi forsøket på datamaskinen mange ganger og ser hvor ofte hendelsen skjer. Store talls lov sier at andelen nærmer seg den sanne sannsynligheten når antallet gjentakelser $N$ vokser.</p>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 4</b><p>Antall mål for lag A og B er $\text{Poisson}(1{,}2)$ og $\text{Poisson}(0{,}4)$. Sannsynligheten for at A vinner er en uendelig dobbeltsum uten lukket form. Simuler 1000 kamper og tell hvor mange A vinner. Tabellen i oppgaven ga 549 seire, altså et estimat på 0,549. Den eksakte verdien er omtrent 0,566, og avviket er innenfor det man må vente med 1000 kamper.</p></div>
+
+<h3>Pseudo-tilfeldige tall</h3>
+<p>Datamaskinen lager tall med en fast algoritme som starter fra et frø (seed). Tallene er ikke virkelig tilfeldige, men de oppfører seg som uavhengige trekninger fra $U(0, 1)$. Samme frø gir samme tall, så resultatet kan gjentas.</p>
+
+<h3>Invers transformasjon</h3>
+<p>Alt begynner med $U \sim U(0, 1)$. Kjenner du fordelingsfunksjonen $F$ til $X$, kan du løse $u = F(x)$ for $x$ og sette $X = F^{-1}(U)$. Da har $X$ akkurat fordelingen $F$, fordi $P(F^{-1}(U) \le x) = P(U \le F(x)) = F(x)$.</p>
+<div class="real"><b>Ekte eksempel: august 2025, oppg. 8a</b><p>Finn fordelingsfunksjonen til en gitt tetthet, vis at en transformasjon av $U$ har samme fordeling, og skriv en Python-funksjon <code>simX</code> som simulerer $n$ verdier. For eksponentialfordelingen gir $u = 1 - e^{-x/\beta}$ at $X = -\beta \ln(1 - U)$.</p></div>
+
+<h3>Estimere en sannsynlighet</h3>
+<p>La $Y_i = 1$ hvis hendelsen skjer i forsøk $i$, ellers 0. Estimatet $\hat p = \frac{1}{N}\sum Y_i$ er forventningsrett, og standardfeilen er $\sqrt{\hat p(1 - \hat p)/N}$. Firedobler du $N$, halveres usikkerheten.</p>
+<p class="hl">Oppskriften er alltid den samme: simuler nye data fra modellen med parameteren holdt fast, sjekk hendelsen, gjenta og ta andelen.</p>
+
+<h3>Dekningsgrad, p-verdier og kvantiler</h3>
+<p>Samme idé gir mer enn sannsynligheter. Vil du vite hvor ofte et konfidensintervall treffer, simulerer du nye datasett med kjent parameter, lager intervallet hver gang og teller treffene. En eksakt p-verdi finner du ved å simulere testobservatoren under $H_0$ og telle hvor ofte den er minst like ekstrem. Kvantiler finner du ved å sortere mange simulerte verdier og lese av.</p>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 8</b><p>Et tilnærmet 95 %-intervall for $\beta$ i en gammafordeling bygger på sentralgrenseteoremet. Oppgaven var å estimere den eksakte dekningsgraden: velg en verdi for $\beta$, simuler $n$ observasjoner, lag intervallet, sjekk om $\beta$ ligger inni, og gjenta. Andelen treff er estimatet.</p></div>
+</section>
+
+<section id="steg">
+<h2>Steg for steg på eksamen</h2>
+<ol class="walk">
+<li><div><b>Si hva du estimerer</b><p>«Vi vil estimere $p = P(X &gt; Y)$.»</p></div></li>
+<li><div><b>Beskriv ett forsøk</b><p>«Trekk $X \sim \text{Poisson}(1{,}2)$ og $Y \sim \text{Poisson}(0{,}4)$ uavhengig. Sett $I = 1$ hvis $X &gt; Y$.»</p></div></li>
+<li><div><b>Gjenta og ta andelen</b><p>«Gjenta $N$ ganger og bruk $\hat p = \frac1N \sum I_j$, som er forventningsrett.»</p></div></li>
+<li><div><b>Skriv koden</b><p>En løkke eller vektorisert numpy, med en teller eller <code>np.mean</code>.</p></div></li>
+<li><div><b>Regn ut svaret</b><p>Får du en tabell med simuleringer, tell opp og del på $N$.</p></div></li>
+</ol>
+</section>
+
+<section id="python">
+<h2>Python</h2>
+<div class="codehd"><h3>Invers transformasjon</h3><button class="btn copycode" data-for="p1">Kopier</button></div>
+<pre id="p1"><code>import numpy as np
+
+def simX(n, beta, seed=1):
+    rng = np.random.default_rng(seed)
+    u = rng.uniform(size=n)
+    return -beta * np.log(1 - u)      # X = F^{-1}(U) for eksponentialfordelingen</code></pre>
+<div class="codehd"><h3>Estimere en sannsynlighet</h3><button class="btn copycode" data-for="p2">Kopier</button></div>
+<pre id="p2"><code>import numpy as np
+
+rng = np.random.default_rng(1)
+N = 100_000
+X = rng.poisson(1.2, size=N)
+Y = rng.poisson(0.4, size=N)
+p_hat = np.mean(X &gt; Y)
+se = np.sqrt(p_hat * (1 - p_hat) / N)
+print(p_hat, se)                      # omtrent 0.566</code></pre>
+<div class="codehd"><h3>Dekningsgrad for et konfidensintervall</h3><button class="btn copycode" data-for="p3">Kopier</button></div>
+<pre id="p3"><code>import numpy as np
+
+def dekning(mu, sigma, n, M=10_000, seed=1):
+    rng = np.random.default_rng(seed)
+    treff = 0
+    for _ in range(M):
+        x = rng.normal(mu, sigma, size=n)   # nye data, parameteren holdes fast
+        halv = 1.96 * sigma / np.sqrt(n)
+        if x.mean() - halv &lt;= mu &lt;= x.mean() + halv:
+            treff += 1
+    return treff / M                        # nær 0.95</code></pre>
+<div class="codehd"><h3>Kvantiler ved simulering</h3><button class="btn copycode" data-for="p4">Kopier</button></div>
+<pre id="p4"><code>import numpy as np
+
+rng = np.random.default_rng(1)
+M = 400_000
+v = np.sort(rng.chisquare(2, size=M))  # simuler størrelsen du trenger kvantiler for
+nedre = v[int(0.025 * M)]
+ovre = v[int(0.975 * M)]</code></pre>
+</section>
+
+<section id="fallgruver">
+<h2>Fallgruver</h2>
+<ul class="list">
+<li><b>Simulerte parameteren i stedet for dataene</b>Parameteren er fast. Det er dataene du trekker på nytt hver gang.<small>Mai 2026, oppg. 8</small></li>
+<li><b>Strøk over et riktig svar</b>Idéen om å telle andelen der $X &gt; Y$ var riktig. Skriv den heller ferdig enn å stryke den.<small>Konten august 2026, oppg. 4c</small></li>
+<li><b>Glemte å regne ut estimatet</b>Når oppgaven gir en tabell med simuleringer, skal du telle opp. Summen der $x &gt; y$ var 549 av 1000.<small>Konten august 2026, oppg. 4c</small></li>
+<li><b>Hendelse byttet med punktsannsynlighet</b>$\{X &gt; Y\}$ handler om verdiene, ikke om at $P(X = x) &gt; P(Y = y)$.<small>Konten august 2026, oppg. 4b</small></li>
+</ul>
+</section>
+
+<section id="eksamen">
+<h2>Slik spør eksamen</h2>
+<ul class="list exam">
+<li><time>Aug. 2026</time><span>Oppg. 4c: estimer $P(X &gt; Y)$ ved simulering og fra en tabell</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug26l.pdf">LF</a></span></li>
+<li><time>Mai 2026</time><span>Oppg. 8 og 9e: dekningsgrad i Python, og kvantiler ved simulering</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai26l.pdf">LF</a></span></li>
+<li><time>Des. 2025</time><span>Oppg. 5b: algoritme for å simulere flomhøyde</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes25l.pdf">LF</a></span></li>
+<li><time>Aug. 2025</time><span>Oppg. 8a: invers transformasjon og <code>simX</code></span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug25l.pdf">LF</a></span></li>
+<li><time>Mai 2025</time><span>Oppg. 5 og 9b: riktig kode for binomisk, og simulert eksakt p-verdi</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai25l.pdf">LF</a></span></li>
+<li><time>Des. 2024</time><span>Oppg. 2c: forklar en Monte Carlo-simulering i Python</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes24l.pdf">LF</a></span></li>
+<li><time>Mai 2024</time><span>Oppg. 4: fyll inn en Monte Carlo-funksjon for feilforplantning</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai24l.pdf">LF</a></span></li>
+</ul>
+</section>
+
+<section id="kort">
+<h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
+<div class="deck">
+<div class="meta"><span class="pos"></span><span class="cnt"></span></div>
+<div class="fc" data-id="t3-1" data-type="teori"><div class="q">Hva er invers transformasjon?</div><div class="a">Trekk $U \sim U(0, 1)$ og sett $X = F^{-1}(U)$. Da har $X$ fordelingsfunksjonen $F$.</div></div>
+<div class="fc" data-id="t3-2" data-type="teori"><div class="q">Hvordan estimerer du en sannsynlighet ved simulering?</div><div class="a">Gjenta forsøket $N$ ganger, tell hvor ofte hendelsen skjer, og del på $N$. Estimatet er forventningsrett.<div class="an">Som å kaste en mynt tusen ganger for å se om den er skjev.</div></div></div>
+<div class="fc" data-id="t3-3" data-type="teori"><div class="q">Hva er et frø (seed)?</div><div class="a">Startverdien til algoritmen som lager pseudo-tilfeldige tall. Samme frø gir samme tallrekke.</div></div>
+<div class="fc" data-id="t3-4" data-type="forklaring"><div class="q">Hvorfor virker invers transformasjon?</div><div class="a">$P(F^{-1}(U) \le x) = P(U \le F(x)) = F(x)$, fordi $P(U \le u) = u$ for uniform $U$.</div></div>
+<div class="fc" data-id="t3-5" data-type="forklaring"><div class="q">Hvorfor holder du parameteren fast når du simulerer dekningsgrad?</div><div class="a">Dekningsgraden er sannsynligheten for at intervallet treffer den ene, faste sanne verdien. Det er dataene, og dermed intervallet, som varierer.</div></div>
+<div class="fc" data-id="t3-6" data-type="forklaring"><div class="q">Hvorfor blir estimatet bedre med større $N$?</div><div class="a">Standardfeilen er $\sqrt{p(1-p)/N}$, så den krymper med $\sqrt N$. Firedobler du $N$, halveres usikkerheten.</div></div>
+<div class="fc" data-id="t3-7" data-type="formel"><div class="q">Simuleringsestimat og standardfeil for en sannsynlighet?</div><div class="a">$$\hat p = \frac{1}{N}\sum_{j=1}^{N} I_j,\qquad \text{SE} = \sqrt{\frac{\hat p(1 - \hat p)}{N}}$$</div></div>
+<div class="fc" data-id="t3-8" data-type="formel"><div class="q">Hvordan simulerer du fra eksponentialfordelingen med forventning $\beta$?</div><div class="a">$$X = -\beta \ln(1 - U),\quad U \sim U(0, 1)$$</div></div>
+<div class="fc" data-id="t3-9" data-type="formel"><div class="q">Hvilken numpy-kode gir andelen der $X &gt; Y$?</div><div class="a"><code>np.mean(X &gt; Y)</code>, der <code>X</code> og <code>Y</code> er arrays med simulerte verdier.</div></div>
+<div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
+</div>
+</section>
+
+<section id="pensum">
+<h2>Pensum og videoer</h2>
+<ul class="list">
+<li><b>Evans og Rosenthal (2009)</b>Kapittel 2.10 og 4.5.</li>
+<li><b>Temavideoer</b>Stokastisk simulering og pseudo-tilfeldige tall. Simulering fra diskrete og kontinuerlige fordelinger.<small><a href="https://wiki.math.ntnu.no/tma4245/2026v/temavideoer">Videoene på kurswikien</a></small></li>
+</ul>
+</section>

@@ -1,0 +1,90 @@
+<p class="core">En stokastisk variabel gjør utfallet om til et tall. Fordelingen forteller hvor sannsynlig hver verdi er, og fordelingsfunksjonen samler det opp.</p>
+<nav class="jump" aria-label="På denne siden"><a href="#forklaring">Forklaring</a><a href="#steg">Steg for steg</a><a href="#formler">Formler</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#pensum">Pensum</a></nav>
+
+<section id="forklaring" class="prose">
+<h2>Forklaring</h2>
+
+<h3>Stokastiske variabler</h3>
+<p>En stokastisk variabel $X$ gir hvert utfall et tall: antall mål i en kamp, levetiden til en lyspære. Er verdiene tellbare, er $X$ diskret. Kan den ta alle verdier i et intervall, er den kontinuerlig.</p>
+
+<h3>Punktsannsynlighet og tetthet</h3>
+<p>For en diskret variabel er punktsannsynligheten $f(x) = P(X = x)$, og summen over alle $x$ er 1. For en kontinuerlig variabel er $P(X = x) = 0$ for hver enkelt verdi. Der beskriver tettheten $f(x)$ hvor tett sannsynligheten ligger, og sannsynligheter er arealer under kurven.</p>
+<p class="hl">For kontinuerlige variabler er $P(a \le X \le b) = \int_a^b f(x)\,dx$, og $\int_{-\infty}^{\infty} f(x)\,dx = 1$. Tettheten kan være større enn 1, men aldri negativ.</p>
+
+<h3>Fordelingsfunksjonen og kvantiler</h3>
+<p>Fordelingsfunksjonen $F(x) = P(X \le x)$ samler opp sannsynligheten fra venstre. Den starter på 0, slutter på 1 og synker aldri. For kontinuerlige variabler er $f(x) = F'(x)$, og $P(a &lt; X \le b) = F(b) - F(a)$. Medianen er verdien der $F(m) = 0{,}5$, og en $p$-kvantil er verdien der $F(x_p) = p$.</p>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 9a</b><p>Levetiden til en maskin har tetthet $f(x) = \frac{2zx}{\theta}e^{-zx^2/\theta}$ for $x &gt; 0$. Integrerer du, får du $F(x) = 1 - e^{-zx^2/\theta}$. Sjekk: $F(0) = 0$ og $F(x) \to 1$. Med $\theta = 12$ og $z = 1{,}5$ blir $P(X \le 4 \mid X \ge 2) = \frac{F(4) - F(2)}{1 - F(2)} = 1 - e^{-1{,}5} \approx 0{,}777$.</p></div>
+
+<h3>Simultanfordeling, marginaler og betinget fordeling</h3>
+<p>Når du har to variabler, beskriver simultanfordelingen $f(x, y)$ dem sammen. Marginalfordelingen til $X$ får du ved å summere eller integrere bort $y$. Den betingede fordelingen $f(x \mid y) = f(x, y)/f_Y(y)$ er fordelingen til $X$ når du vet $Y = y$, akkurat som betinget sannsynlighet. $X$ og $Y$ er uavhengige når $f(x, y) = f_X(x)\,f_Y(y)$ for alle $x$ og $y$.</p>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 2</b><p>$f(x, y) = \frac{4}{5}(1 + xy)$ på enhetskvadratet, med $f_Y(y) = \frac{2}{5}(2 + y)$. Da er $P(Y \le \frac12) = 0{,}45$ og $P(X \le \frac12, Y \le \frac12) = \frac45\big(\frac14 + \frac1{64}\big) = 0{,}2125$. Den betingede sannsynligheten blir $0{,}2125/0{,}45 \approx 0{,}472$. $X$ og $Y$ er avhengige, siden $f(x, y) \ne f_X(x) f_Y(y)$.</p></div>
+</section>
+
+<section id="steg">
+<h2>Steg for steg: fra tetthet til sannsynlighet</h2>
+<ol class="walk">
+<li><div><b>Finn området</b><p>Hvor er $f(x) &gt; 0$? Skriv det opp. Utenfor er både $f$ og arealet null.</p></div></li>
+<li><div><b>Integrer til $F$</b><p>$F(x) = \int_{-\infty}^{x} f(t)\,dt$. Bruk substitusjon og husk den indre deriverte.</p></div></li>
+<li><div><b>Sjekk svaret</b><p>$F$ skal starte på 0 og gå mot 1. Gjør den ikke det, har du gjort en regnefeil.</p></div></li>
+<li><div><b>Regn sannsynligheter med $F$</b><p>$P(a &lt; X \le b) = F(b) - F(a)$. Er den betinget, deler du på sannsynligheten til betingelsen.</p></div></li>
+</ol>
+</section>
+
+<section id="formler">
+<h2>Formler</h2>
+<ul class="fx">
+<li><small>Fordelingsfunksjonen</small>$$F(x) = P(X \le x) = \sum_{t \le x} f(t) \quad\text{eller}\quad \int_{-\infty}^{x} f(t)\,dt,\qquad f(x) = F'(x)$$</li>
+<li><small>Sannsynlighet for et intervall</small>$$P(a &lt; X \le b) = F(b) - F(a)$$</li>
+<li><small>Marginalfordeling</small>$$f_X(x) = \int_{-\infty}^{\infty} f(x, y)\,dy \quad\text{eller}\quad \sum_y f(x, y)$$</li>
+<li><small>Betinget fordeling</small>$$f(x \mid y) = \frac{f(x, y)}{f_Y(y)}$$</li>
+<li><small>Uavhengighet</small>$$f(x, y) = f_X(x)\,f_Y(y)\ \text{for alle } x, y$$</li>
+</ul>
+</section>
+
+<section id="fallgruver">
+<h2>Fallgruver</h2>
+<ul class="list">
+<li><b>Glemt indre derivert</b>$\int x e^{-zx^2/\theta}dx = -\frac{\theta}{2z}e^{-zx^2/\theta}$. Uten faktoren $\frac{\theta}{2z}$ blir $F(\infty) \ne 1$.<small>Mai 2026, oppg. 9a</small></li>
+<li><b>Feil støtte i skissen</b>Er $f(x) &gt; 0$ bare for $x &gt; 0$, er både $f$ og $F$ null til venstre for 0. $F$ stiger fra 0 mot 1.<small>Mai 2026, oppg. 9a</small></li>
+<li><b>Betinget sannsynlighet uten nevner</b>$P(X \le 4 \mid X \ge 2)$ er $\frac{F(4) - F(2)}{1 - F(2)}$, ikke bare telleren.<small>Mai 2026, oppg. 9a</small></li>
+<li><b>Betinget fra simultantetthet</b>Regn først snittet med dobbeltintegralet, del så på marginalsannsynligheten.<small>Mai 2026, oppg. 2</small></li>
+</ul>
+</section>
+
+<section id="eksamen">
+<h2>Slik spør eksamen</h2>
+<ul class="list exam">
+<li><time>Mai 2026</time><span>Oppg. 2 og 9a: simultantetthet, og fordelingsfunksjon med skisse</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai26l.pdf">LF</a></span></li>
+<li><time>Des. 2025</time><span>Oppg. 3: konstant i tetthet, sannsynligheter og median</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes25l.pdf">LF</a></span></li>
+<li><time>Aug. 2025</time><span>Oppg. 4: sannsynligheter fra en tetthet</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug25l.pdf">LF</a></span></li>
+<li><time>Mai 2025</time><span>Oppg. 3: simultanfordeling i tabell</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai25l.pdf">LF</a></span></li>
+<li><time>Mai 2024</time><span>Oppg. 2: simultanfordeling i tabell</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai24l.pdf">LF</a></span></li>
+</ul>
+</section>
+
+<section id="kort">
+<h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
+<div class="deck">
+<div class="meta"><span class="pos"></span><span class="cnt"></span></div>
+<div class="fc" data-id="t2-1" data-type="teori"><div class="q">Hva er en kumulativ fordelingsfunksjon?</div><div class="a">$F(x) = P(X \le x)$. Den starter på 0, slutter på 1 og synker aldri.</div></div>
+<div class="fc" data-id="t2-2" data-type="teori"><div class="q">Hva er en $p$-kvantil?</div><div class="a">Verdien $x_p$ der $F(x_p) = p$. Medianen er 0,5-kvantilen.</div></div>
+<div class="fc" data-id="t2-3" data-type="teori"><div class="q">Når er $X$ og $Y$ uavhengige?</div><div class="a">Når simultanfordelingen er produktet av marginalene: $f(x, y) = f_X(x)\,f_Y(y)$ for alle $x$ og $y$.</div></div>
+<div class="fc" data-id="t2-4" data-type="forklaring"><div class="q">Hvorfor er $P(X = x) = 0$ for en kontinuerlig variabel?</div><div class="a">Et enkelt punkt har ingen bredde, så arealet under tettheten over punktet er null. Sannsynlighet finnes bare over intervaller.</div></div>
+<div class="fc" data-id="t2-5" data-type="forklaring"><div class="q">Hvorfor kan en tetthet være større enn 1?</div><div class="a">Tettheten er ikke en sannsynlighet, men sannsynlighet per lengdeenhet. Bare arealet må være høyst 1.<div class="an">Som befolkningstetthet: den kan være høy selv om området er lite.</div></div></div>
+<div class="fc" data-id="t2-6" data-type="forklaring"><div class="q">Hvordan sjekker du at en utregnet $F(x)$ er riktig?</div><div class="a">Den skal være 0 helt til venstre og gå mot 1 helt til høyre, og den skal aldri synke. Deriverer du den, skal du få tettheten tilbake.</div></div>
+<div class="fc" data-id="t2-7" data-type="formel"><div class="q">Sammenhengen mellom $f$ og $F$ for kontinuerlige variabler?</div><div class="a">$$F(x) = \int_{-\infty}^{x} f(t)\,dt,\qquad f(x) = F'(x)$$</div></div>
+<div class="fc" data-id="t2-8" data-type="formel"><div class="q">Hvordan finner du marginalen $f_X$?</div><div class="a">$$f_X(x) = \int f(x, y)\,dy \quad\text{eller}\quad \sum_y f(x, y)$$</div></div>
+<div class="fc" data-id="t2-9" data-type="formel"><div class="q">Betinget fordeling?</div><div class="a">$$f(x \mid y) = \frac{f(x, y)}{f_Y(y)}$$</div></div>
+<div class="fc" data-id="t2-10" data-type="formel"><div class="q">$P(a &lt; X \le b)$ uttrykt med $F$?</div><div class="a">$$F(b) - F(a)$$</div></div>
+<div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
+</div>
+</section>
+
+<section id="pensum">
+<h2>Pensum og videoer</h2>
+<ul class="list">
+<li><b>Walpole, 9. utg.</b>Hele kapittel 3.</li>
+<li><b>Temavideoer</b>Stokastiske variabler, punktsannsynlighet og sannsynlighetstetthet. Kumulativ fordeling og kvantiler. Simultanfordeling, betinget fordeling og uavhengige stokastiske variabler.<small><a href="https://wiki.math.ntnu.no/tma4245/2026v/temavideoer">Videoene på kurswikien</a> · <a href="https://tma4245.math.ntnu.no/stokastiske-variabler-og-fordelinger">Temasiden</a></small></li>
+</ul>
+</section>

@@ -1,0 +1,94 @@
+<p class="core">Hvordan vi regner med usikkerhet: hendelser, telling av utfall, betinget sannsynlighet og Bayes' regel.</p>
+<nav class="jump" aria-label="På denne siden"><a href="#forklaring">Forklaring</a><a href="#formler">Formler</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#pensum">Pensum</a></nav>
+
+<section id="forklaring" class="prose">
+<h2>Forklaring</h2>
+
+<h3>Utfallsrom og hendelser</h3>
+<p>Et stokastisk forsøk er noe med usikkert utfall, som et terningkast eller en fotballkamp. Utfallsrommet $S$ er alle mulige utfall, og en hendelse er en delmengde av $S$. Med hendelser regner vi som med mengder: $A \cup B$ er «A eller B», $A \cap B$ er «både A og B», og $A^c$ er «ikke A». Et venndiagram er den raskeste måten å holde oversikt på.</p>
+
+<h3>Sannsynlighet og addisjonsregelen</h3>
+<p>Sannsynligheten $P(A)$ er et tall mellom 0 og 1, der $P(S) = 1$. Er alle utfall like sannsynlige, er $P(A)$ antall gunstige delt på antall mulige. Når du legger sammen $P(A)$ og $P(B)$, telles snittet to ganger, så det må trekkes fra én gang.</p>
+<p class="hl">$P(A \cup B) = P(A) + P(B) - P(A \cap B)$. Komplementet $P(A^c) = 1 - P(A)$ er ofte den enkleste veien, særlig for «minst én».</p>
+
+<h3>Kombinatorikk</h3>
+<p>Når alle utfall er like sannsynlige, handler sannsynlighet om å telle. Spør deg selv om rekkefølgen betyr noe. Uten rekkefølge velger du $k$ av $n$ på $\binom{n}{k}$ måter. Består et valg av flere uavhengige delvalg, ganger du antallene sammen: multiplikasjonsprinsippet.</p>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 1</b><p>Norges VM-tropp hadde 3 keepere, 9 forsvarere, 11 midtbanespillere og 3 angripere. Et 4-4-2-oppsett velges på $\binom{3}{1}\binom{9}{4}\binom{11}{4}\binom{3}{2} = 374\,220$ måter. Tar du 11 tilfeldige spillere av 26, er sannsynligheten for at de kan spille 4-4-2 lik $374\,220 / \binom{26}{11} \approx 0{,}048$.</p></div>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 3</b><p>Tress i poker: velg verdien til trippelen (13), to andre verdier ($\binom{12}{2}$), sorter til trippelen ($\binom{4}{3}$) og én sort til hvert av de to enkeltkortene ($4 \cdot 4$). Det gir $13 \cdot 66 \cdot 4 \cdot 4 \cdot 4 = 54\,912$ hender. Enkeltkortene kan godt ha samme sort.</p></div>
+
+<h3>Betinget sannsynlighet</h3>
+<p>$P(A \mid B)$ er sannsynligheten for $A$ når du vet at $B$ har skjedd. Du zoomer inn slik at $B$ blir hele verden, og ser hvor stor del av $B$ som også er $A$. Derfor deler du på $P(B)$.</p>
+<p class="hl">$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$. Snudd rundt gir det produktregelen $P(A \cap B) = P(A \mid B)\,P(B)$.</p>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 3</b><p>Per 1. juli ga Norsk Regnesentral Norge 39,4 % sjanse for kvartfinale ($A$) og 18,3 % for semifinale ($B$). Semifinale krever kvartfinale, så $B \subset A$ og $A \cap B = B$. Da er $P(B \mid A) = 0{,}183 / 0{,}394 \approx 0{,}464$ og $P(A \mid B) = 1$.</p></div>
+
+<h3>Uavhengighet</h3>
+<p>$A$ og $B$ er uavhengige hvis det å vite at den ene skjedde, ikke endrer sannsynligheten for den andre: $P(A \mid B) = P(A)$. Bare da kan du gange: $P(A \cap B) = P(A)\,P(B)$.</p>
+<p class="hl">Disjunkt og uavhengig er to forskjellige ting. Disjunkte hendelser med positiv sannsynlighet er alltid avhengige: skjer den ene, vet du at den andre ikke skjedde.</p>
+
+<h3>Total sannsynlighet og Bayes' regel</h3>
+<p>Deler du verden i biter $B_1, \dots, B_k$ som ikke overlapper, finner du $P(A)$ ved å summere over bitene: $P(A) = \sum P(A \mid B_i)\,P(B_i)$. Bayes' regel snur betingelsen. Du kjenner $P(A \mid B)$ og vil ha $P(B \mid A)$.</p>
+<div class="real"><b>Eksempel: medisinsk test (samme type som desember 2025, oppg. 1)</b><p>La 1 % ha sykdommen, testen finne 95 % av de syke, og gi negativt svar for 98 % av de friske. Da er $P(\text{positiv}) = 0{,}01 \cdot 0{,}95 + 0{,}99 \cdot 0{,}02 = 0{,}0293$, og $P(\text{syk} \mid \text{positiv}) = 0{,}0095 / 0{,}0293 \approx 0{,}32$. To av tre positive er friske, fordi det er så mange flere friske å ta feil på. Tallene er valgt for illustrasjon.</p></div>
+</section>
+
+<section id="formler">
+<h2>Formler</h2>
+<ul class="fx">
+<li><small>Addisjonsregelen og komplement</small>$$P(A \cup B) = P(A) + P(B) - P(A \cap B),\qquad P(A^c) = 1 - P(A)$$</li>
+<li><small>Uten rekkefølge og med rekkefølge</small>$$\binom{n}{k} = \frac{n!}{k!\,(n-k)!},\qquad {}_nP_k = \frac{n!}{(n-k)!}$$</li>
+<li><small>Betinget sannsynlighet og produktregelen</small>$$P(A \mid B) = \frac{P(A \cap B)}{P(B)},\qquad P(A \cap B) = P(A \mid B)\,P(B)$$</li>
+<li><small>Uavhengighet</small>$$P(A \cap B) = P(A)\,P(B)$$</li>
+<li><small>Total sannsynlighet og Bayes</small>$$P(A) = \sum_i P(A \mid B_i)\,P(B_i),\qquad P(B_j \mid A) = \frac{P(A \mid B_j)\,P(B_j)}{\sum_i P(A \mid B_i)\,P(B_i)}$$</li>
+</ul>
+</section>
+
+<section id="fallgruver">
+<h2>Fallgruver</h2>
+<ul class="list">
+<li><b>Glemt å dele på betingelsen</b>$P(B \mid A)$ er ikke $P(B)$. Svaret 0,183 skulle vært $0{,}183/0{,}394 \approx 0{,}464$.<small>Konten august 2026, oppg. 3b</small></li>
+<li><b>Ganget uten uavhengighet</b>$P(A \cap B) = P(A)P(B)$ gjelder bare for uavhengige hendelser. Her var $B \subset A$, så $P(A \cap B) = P(B)$.<small>Konten august 2026, oppg. 3c</small></li>
+<li><b>«Minst én» uten komplement</b>Sannsynligheten for at minst én av 200 ikke ror er $1 - 0{,}99^{200} \approx 0{,}866$, ikke $0{,}01$.<small>Konten august 2026, oppg. 2a</small></li>
+<li><b>Krevde ulike sorter i tress</b>Sortene til de to enkeltkortene velges fritt: $4 \cdot 4$, ikke $4 \cdot 3$.<small>Mai 2026, oppg. 3</small></li>
+<li><b>Betinget sannsynlighet uten nevner</b>$P(X \le 4 \mid X \ge 2) = P(2 \le X \le 4)/P(X \ge 2)$, ikke bare telleren.<small>Mai 2026, oppg. 9a</small></li>
+</ul>
+</section>
+
+<section id="eksamen">
+<h2>Slik spør eksamen</h2>
+<ul class="list exam">
+<li><time>Aug. 2026</time><span>Oppg. 1 og 3: laguttak, og betinget sannsynlighet fra VM-tabellen</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug26l.pdf">LF</a></span></li>
+<li><time>Mai 2026</time><span>Oppg. 3: kortstokk og tress</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai26l.pdf">LF</a></span></li>
+<li><time>Des. 2025</time><span>Oppg. 1 og 2: covid-test med Bayes, og fullt hus</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes25l.pdf">LF</a></span></li>
+<li><time>Aug. 2025</time><span>Oppg. 5 og 6: disjunkt eller uavhengig, og laguttak</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug25l.pdf">LF</a></span></li>
+<li><time>Mai 2025</time><span>Oppg. 4 og 6: regneregler for hendelser, og trekning av kuler</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai25l.pdf">LF</a></span></li>
+<li><time>Mai 2024</time><span>Oppg. 1: venndiagram og regneregler</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai24l.pdf">LF</a></span></li>
+</ul>
+</section>
+
+<section id="kort">
+<h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
+<div class="deck">
+<div class="meta"><span class="pos"></span><span class="cnt"></span></div>
+<div class="fc" data-id="t1-1" data-type="teori"><div class="q">Hva betyr $P(A \mid B)$?</div><div class="a">Sannsynligheten for $A$ når du vet at $B$ har skjedd.<div class="an">Zoom inn så $B$ blir hele verden, og se hvor stor del av den som også er $A$.</div></div></div>
+<div class="fc" data-id="t1-2" data-type="teori"><div class="q">Når er $A$ og $B$ uavhengige?</div><div class="a">Når $P(A \cap B) = P(A)\,P(B)$, eller tilsvarende $P(A \mid B) = P(A)$.</div></div>
+<div class="fc" data-id="t1-3" data-type="teori"><div class="q">Hva er forskjellen på disjunkte og uavhengige hendelser?</div><div class="a">Disjunkte kan ikke skje samtidig: $A \cap B = \emptyset$. Uavhengige påvirker ikke hverandres sannsynlighet. Disjunkte hendelser med positiv sannsynlighet er alltid avhengige.</div></div>
+<div class="fc" data-id="t1-4" data-type="teori"><div class="q">Når bruker du $\binom{n}{k}$?</div><div class="a">Når du velger $k$ av $n$ uten tilbakelegging og rekkefølgen ikke betyr noe.</div></div>
+<div class="fc" data-id="t1-5" data-type="forklaring"><div class="q">Hvorfor deler du på $P(B)$ i betinget sannsynlighet?</div><div class="a">Når $B$ har skjedd, er $B$ hele utfallsrommet. Å dele på $P(B)$ skalerer opp slik at den nye verdenen har sannsynlighet 1.</div></div>
+<div class="fc" data-id="t1-6" data-type="forklaring"><div class="q">Hvorfor er de fleste positive tester feil når sykdommen er sjelden?</div><div class="a">Det er så mange flere friske enn syke at selv en liten andel falske positive blir mange personer. Bayes' regel veier testens nøyaktighet mot hvor vanlig sykdommen er.</div></div>
+<div class="fc" data-id="t1-7" data-type="forklaring"><div class="q">Hvorfor regner du «minst én» via komplementet?</div><div class="a">«Minst én» består av mange tilfeller (én, to, tre …), mens komplementet «ingen» er ett tilfelle: $1 - P(\text{ingen})$.</div></div>
+<div class="fc" data-id="t1-8" data-type="formel"><div class="q">Addisjonsregelen?</div><div class="a">$$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$</div></div>
+<div class="fc" data-id="t1-9" data-type="formel"><div class="q">Betinget sannsynlighet og produktregelen?</div><div class="a">$$P(A \mid B) = \frac{P(A \cap B)}{P(B)},\qquad P(A \cap B) = P(A \mid B)\,P(B)$$</div></div>
+<div class="fc" data-id="t1-10" data-type="formel"><div class="q">Total sannsynlighet?</div><div class="a">$$P(A) = \sum_i P(A \mid B_i)\,P(B_i)$$ der $B_1, \dots, B_k$ deler utfallsrommet uten overlapp.</div></div>
+<div class="fc" data-id="t1-11" data-type="formel"><div class="q">Bayes' regel?</div><div class="a">$$P(B \mid A) = \frac{P(A \mid B)\,P(B)}{P(A)}$$</div></div>
+<div class="fc" data-id="t1-12" data-type="formel"><div class="q">Antall pokerhender med tress?</div><div class="a">$$13 \cdot \binom{12}{2} \cdot \binom{4}{3} \cdot 4 \cdot 4 = 54\,912$$</div></div>
+<div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
+</div>
+</section>
+
+<section id="pensum">
+<h2>Pensum og videoer</h2>
+<ul class="list">
+<li><b>Walpole, 9. utg.</b>Kapittel 2.1–2.8.</li>
+<li><b>Temavideoer</b>Stokastisk forsøk, hendelser og venndiagram. Sannsynlighet. Uniform sannsynlighetsmodell. Kombinatorikk. Sannsynlighet for union av hendelser. Betinget sannsynlighet og uavhengige hendelser. Total sannsynlighet og Bayes' regel.<small><a href="https://wiki.math.ntnu.no/tma4245/2026v/temavideoer">Videoene på kurswikien</a> · <a href="https://tma4245.math.ntnu.no/hendelser-og-sannsynlighet">Temasiden</a></small></li>
+</ul>
+</section>
