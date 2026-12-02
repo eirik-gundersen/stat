@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMA4245 Øv</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study hub, calm
+   IDEA the course matrix as a revision binder's table of contents
+   PICTURE the matrix itself: numbered topic tiles in course order, two blocks
+   COLOUR white ground, ballpoint blue band, index-card red for the exam recipe
+   TYPE Schibsted Grotesk titles, Inter text
+   LAYOUT blue band with title and exam facts, then tiles per block, recipe band, links; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#15181e,#eceef3);--mute:light-dark(#55606f,#a5adba);--line:light-dark(#dde1e8,#2b3039);--card:light-dark(#ffffff,#1a1d23);--soft:light-dark(#eef2fd,#1b2335);--blue:light-dark(#1f49c9,#8eaaff);--deep:light-dark(#173aa6,#16255c);--red:light-dark(#c3372e,#ff8077);--redsoft:light-dark(#fdeeec,#3a1f1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Schibsted Grotesk",Inter,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.site{border-bottom:1px solid var(--line)}
+.site .in{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;min-height:56px}
+.site b{font-family:"Schibsted Grotesk",sans-serif;font-size:19px;margin-right:auto}
+.site a{color:var(--mute);text-decoration:none;font-size:15px}
+.hero{background:var(--deep);color:#fff;padding:clamp(28px,5vw,56px) 0}
+.hero h1{font-size:clamp(36px,5.5vw,56px);max-width:14ch}
+.hero p{max-width:60ch;color:#e3e9ff;font-size:18px;margin:14px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.facts span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:14px}
+section{padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:3px;min-height:150px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none}
+a.tile:hover{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font-size:14px;font-weight:600;margin-bottom:6px}
+.tile b{font-size:17px;line-height:1.25}
+.tile small{color:var(--mute);font-size:14px}
+.tile .st{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--blue)}
+.tile.wait{background:transparent}
+.tile.wait .num{border-color:var(--line);color:var(--mute)}
+.tile.wait .st{color:var(--mute);font-weight:500}
+.recipe{padding:22px;border-radius:14px;background:var(--redsoft)}
+.recipe p{margin:6px 0 16px;color:var(--mute)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps li+li::before{content:"→";color:var(--red);font-weight:700}
+.steps span{padding:8px 12px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
+.steps small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.links a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
+.links small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+@media(max-width:600px){.steps{flex-direction:column;align-items:flex-start}.steps li+li::before{content:"↓"}}
+</style>
+</head>
+<body>
+<header class="site"><div class="in"><b>TMA4245 Øv</b><a href="https://wiki.math.ntnu.no/tma4245/2026v/matrise">Emnematrisa</a><a href="https://wiki.math.ntnu.no/tma4245/2026v/eksamenssett">Tidligere eksamener</a></div></header>
+
+<div class="hero"><div class="in">
+<h1>Statistikk, tema for tema</h1>
+<p>Fagstoff, flashcards og eksamensoppgaver i samme rekkefølge som emnematrisa. Hvert tema har sine egne fallgruver hentet fra ekte eksamensbesvarelser.</p>
+<div class="facts"><span>Skriftlig eksamen, 4 timer</span><span>Hjelpemidler: formelheftet og enkel kalkulator</span><span>Korte tallsvar i Inspera, lange oppgaver på papir</span></div>
+</div></div>
+
+<main>
+<section><div class="in">
+<h2>Blokk 1: Sannsynlighet</h2>
+<div class="tiles">
+<div class="tile wait"><span class="num">1</span><small>Uke 2–3</small><b>Hendelser og sannsynlighet</b><small>WMMY 2.1–2.8</small><span class="st">Kommer</span></div>
+<div class="tile wait"><span class="num">2</span><small>Uke 3</small><b>Stokastiske variabler og fordelinger</b><small>WMMY kap. 3</small><span class="st">Kommer</span></div>
+<div class="tile wait"><span class="num">3</span><small>Uke 4</small><b>Stokastisk simulering</b><small>Evans og Rosenthal 2.10, 4.5</small><span class="st">Kommer</span></div>
+<div class="tile wait"><span class="num">4</span><small>Uke 4–5</small><b>Forventningsverdi og varians</b><small>WMMY 4.1–4.3</small><span class="st">Kommer</span></div>
+<div class="tile wait"><span class="num">5</span><small>Uke 5–6</small><b>Viktige diskrete fordelinger</b><small>WMMY 5.1–5.2, 5.4–5.6</small><span class="st">Kommer</span></div>
+<div class="tile wait"><span class="num">6</span><small>Uke 6–7</small><b>Viktige kontinuerlige fordelinger</b><small>WMMY 6.1–6.4, 6.6–6.7</small><span class="st">Kommer</span></div>
+<div class="tile wait"><span class="num">7</span><small>Uke 7–8</small><b>Funksjoner av stokastiske variabler</b><small>WMMY 7.1–7.3, 8.4, 6.5</small><span class="st">Kommer</span></div>
+</div>
+</div></section>
+
+<section><div class="in">
+<h2>Blokk 2: Statistisk inferens</h2>
+<div class="tiles">
+<div class="tile wait"><span class="num">8</span><small>Uke 9</small><b>Parameterestimering</b><small>WMMY 9.1–9.5, 1.1–1.7, 8.2–8.3, 8.8, 9.14</small><span class="st">Kommer</span></div>
+<div class="tile wait"><span class="num">9</span><small>Uke 10</small><b>Konfidens- og prediksjonsintervall</b><small>WMMY 9.2–9.6, 9.8, 8.5–8.6</small><span class="st">Kommer</span></div>
+<a class="tile" href="tema/10.html"><span class="num">10</span><small>Uke 11–12</small><b>Hypotesetesting</b><small>WMMY kap. 10 og 16.1, Ernst</small><span class="st">Åpne temaet →</span></a>
+<div class="tile wait"><span class="num">11</span><small>Uke 13 og 16</small><b>Enkel lineær regresjon</b><small>WMMY 11.1–11.6, 11.10</small><span class="st">Kommer</span></div>
+<div class="tile wait"><span class="num">12</span><small>Uke 17</small><b>Repetisjon</b><small>Hele pensum</small><span class="st">Kommer</span></div>
+</div>
+</div></section>
+
+<section><div class="in">
+<div class="recipe">
+<h2>Eksamensoppskriften</h2>
+<p>Den store papiroppgaven følger nesten alltid denne kjeden. Den kom i mai 2026 (oppgave 9), desember 2025 (oppgave 5) og august 2025 (oppgave 7).</p>
+<ol class="steps">
+<li><span>Fordelingsfunksjon<small>Tema 2</small></span></li>
+<li><span>Simulering<small>Tema 3</small></span></li>
+<li><span>SME<small>Tema 8</small></span></li>
+<li><span>Kjikvadrat og pivot<small>Tema 6 og 9</small></span></li>
+<li><span>Konfidensintervall<small>Tema 9</small></span></li>
+<li><span>Prediksjonsintervall<small>Tema 9</small></span></li>
+</ol>
+</div>
+</div></section>
+
+<section><div class="in">
+<h2>Nyttige lenker</h2>
+<ul class="links">
+<li><a href="https://wiki.math.ntnu.no/tma4245/2026v/matrise">Emnematrisa<small>Ukeplan, pensum og introvideoer</small></a></li>
+<li><a href="https://wiki.math.ntnu.no/tma4245/2026v/pensum">Pensum<small>Kapitler i Walpole og andre kilder</small></a></li>
+<li><a href="https://wiki.math.ntnu.no/tma4245/2026v/eksamenssett">Tidligere eksamenssett<small>Oppgaver og løsningsforslag</small></a></li>
+<li><a href="https://tma4245.math.ntnu.no/">Temasidene til emnet<small>NTNUs egne temasider</small></a></li>
+</ul>
+</div></section>
+</main>
+<footer><div class="in">Laget for å øve til eksamen i TMA4245. Sjekk alltid pensum og formelheftet mot emnesidene.</div></footer>
+</body>
+</html>

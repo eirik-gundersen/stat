@@ -1,0 +1,9 @@
+{
+  // Workeren "stat" serverer bare statiske filer fra mappen site/
+  "name": "stat",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}
