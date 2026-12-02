@@ -114,11 +114,12 @@ def shell(title, main, depth=0, active="", topic=None, js=""):
 <title>{escape(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="icon" type="image/png" sizes="32x32" href="{r}favicon-32.png">
-<link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
-<link rel="manifest" href="{r}site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#c2410c">
 <meta name="apple-mobile-web-app-title" content="Statistikk">
 <style>
@@ -197,8 +198,7 @@ def build_index():
     main = f"""<div class="hero">
 <div>
 <button class="copy" id="ctx"><i>{ICON_COPY}</i><span>Kopier TMA4245-kontekst til KI</span></button>
-<p class="kicker">TMA4245</p>
-<h1 class="display">Statistikk</h1>
+<h1 class="display"><span class="code">TMA4245</span> Statistikk</h1>
 <input class="search" id="sok" type="search" placeholder="Søk i temaene" aria-label="Søk i temaene">
 </div>
 <div class="plot" aria-hidden="true">{plot_svg()}</div>
@@ -347,5 +347,4 @@ if __name__ == "__main__":
         if page_src(srcname):
             write(outname, build_extra(srcname, outname, label))
     write("flashcards.html", build_flashcards())
-    write("fonter.html", build_fonts())
     copy_static()

@@ -6,11 +6,12 @@
 <title>Fordelinger – TMA4245</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#c2410c">
 <meta name="apple-mobile-web-app-title" content="Statistikk">
 <style>
@@ -18,7 +19,7 @@
    IDEA a tidy course binder: tab list on the left, one clean page on the right
    PICTURE index: a small plotted density in an outlined card; topic pages: the live figure for the topic
    COLOUR white page, darker grey sidebar, navy ink, orange only for small accents
-   TYPE Fraunces for big titles, Inter for everything else
+   TYPE Inter Tight for titles, Inter for everything else
    LAYOUT fixed sidebar + reading column; below 900px the sidebar slides in from a menu button */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#131419);--side:light-dark(#e9ebf0,#0f1014);--soft:light-dark(#f5f6f8,#1a1b20);--sel:light-dark(#d9dde6,#262833);--ink:light-dark(#252a3a,#ececf1);--mute:light-dark(#5f6577,#a3a7b6);--line:light-dark(#e4e6ec,#2c2e36);--acc:light-dark(#c2410c,#ff9b5e);--accsoft:light-dark(#fff3eb,#2c1f17);--card:light-dark(#ffffff,#1c1d23);--ok:light-dark(#2f7a55,#86d9ad);--code:light-dark(#f7f8fa,#18191e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -56,8 +57,9 @@ p{margin:0 0 12px}
 .page{padding:clamp(28px,5vw,72px) clamp(16px,5vw,80px) 64px;max-width:1180px}
 .read{max-width:760px}
 .kicker{color:var(--acc);font-weight:700;font-size:15px;margin:0 0 8px}
-.display{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(52px,8vw,104px);line-height:.95;letter-spacing:-.025em}
-.title{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.02em}
+.display{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(48px,7vw,92px);line-height:.98;letter-spacing:-.04em}
+.display .code{display:block;color:var(--acc);font-weight:600}
+.title{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(38px,5.5vw,60px);line-height:1.02;letter-spacing:-.035em}
 .core{font-size:19px;color:var(--ink);margin:18px 0 0;max-width:60ch}
 .jump{display:flex;flex-wrap:wrap;gap:4px 18px;margin:22px 0 0;padding:12px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
 .jump a{color:var(--mute);text-decoration:none;font-size:15px}
@@ -163,7 +165,7 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 .map .el{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
 .map a:hover rect{stroke-width:3}
 .total{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-bottom:18px}
-.total b{font-family:Fraunces,Georgia,serif;font-size:clamp(48px,6vw,72px);line-height:1;font-variant-numeric:tabular-nums}
+.total b{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(48px,6vw,72px);line-height:1;font-variant-numeric:tabular-nums}
 .total span{display:block;color:var(--mute);font-size:15px}
 .bar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar>span{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}

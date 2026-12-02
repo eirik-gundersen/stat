@@ -6,11 +6,12 @@
 <title>TMA4245 Statistikk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#c2410c">
 <meta name="apple-mobile-web-app-title" content="Statistikk">
 <style>
@@ -18,7 +19,7 @@
    IDEA a tidy course binder: tab list on the left, one clean page on the right
    PICTURE index: a small plotted density in an outlined card; topic pages: the live figure for the topic
    COLOUR white page, darker grey sidebar, navy ink, orange only for small accents
-   TYPE Fraunces for big titles, Inter for everything else
+   TYPE Inter Tight for titles, Inter for everything else
    LAYOUT fixed sidebar + reading column; below 900px the sidebar slides in from a menu button */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#131419);--side:light-dark(#e9ebf0,#0f1014);--soft:light-dark(#f5f6f8,#1a1b20);--sel:light-dark(#d9dde6,#262833);--ink:light-dark(#252a3a,#ececf1);--mute:light-dark(#5f6577,#a3a7b6);--line:light-dark(#e4e6ec,#2c2e36);--acc:light-dark(#c2410c,#ff9b5e);--accsoft:light-dark(#fff3eb,#2c1f17);--card:light-dark(#ffffff,#1c1d23);--ok:light-dark(#2f7a55,#86d9ad);--code:light-dark(#f7f8fa,#18191e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -56,8 +57,9 @@ p{margin:0 0 12px}
 .page{padding:clamp(28px,5vw,72px) clamp(16px,5vw,80px) 64px;max-width:1180px}
 .read{max-width:760px}
 .kicker{color:var(--acc);font-weight:700;font-size:15px;margin:0 0 8px}
-.display{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(52px,8vw,104px);line-height:.95;letter-spacing:-.025em}
-.title{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.02em}
+.display{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(48px,7vw,92px);line-height:.98;letter-spacing:-.04em}
+.display .code{display:block;color:var(--acc);font-weight:600}
+.title{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(38px,5.5vw,60px);line-height:1.02;letter-spacing:-.035em}
 .core{font-size:19px;color:var(--ink);margin:18px 0 0;max-width:60ch}
 .jump{display:flex;flex-wrap:wrap;gap:4px 18px;margin:22px 0 0;padding:12px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
 .jump a{color:var(--mute);text-decoration:none;font-size:15px}
@@ -163,7 +165,7 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 .map .el{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
 .map a:hover rect{stroke-width:3}
 .total{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-bottom:18px}
-.total b{font-family:Fraunces,Georgia,serif;font-size:clamp(48px,6vw,72px);line-height:1;font-variant-numeric:tabular-nums}
+.total b{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(48px,6vw,72px);line-height:1;font-variant-numeric:tabular-nums}
 .total span{display:block;color:var(--mute);font-size:15px}
 .bar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar>span{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
@@ -225,8 +227,7 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 <div class="hero">
 <div>
 <button class="copy" id="ctx"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></i><span>Kopier TMA4245-kontekst til KI</span></button>
-<p class="kicker">TMA4245</p>
-<h1 class="display">Statistikk</h1>
+<h1 class="display"><span class="code">TMA4245</span> Statistikk</h1>
 <input class="search" id="sok" type="search" placeholder="Søk i temaene" aria-label="Søk i temaene">
 </div>
 <div class="plot" aria-hidden="true"><svg viewBox="0 0 400 290" role="img" aria-label="Histogram med normalkurve"><line x1="96" x2="96" y1="30" y2="250" stroke="var(--line)"/><line x1="156" x2="156" y1="30" y2="250" stroke="var(--line)"/><line x1="216" x2="216" y1="30" y2="250" stroke="var(--line)"/><line x1="276" x2="276" y1="30" y2="250" stroke="var(--line)"/><line x1="336" x2="336" y1="30" y2="250" stroke="var(--line)"/><line x1="46" x2="380" y1="70" y2="70" stroke="var(--line)"/><line x1="46" x2="380" y1="130" y2="130" stroke="var(--line)"/><line x1="46" x2="380" y1="190" y2="190" stroke="var(--line)"/><rect x="56" y="245.8" width="30" height="4.2" rx="3" fill="var(--acc)" opacity=".13"/><rect x="90" y="220.3" width="30" height="29.7" rx="3" fill="var(--acc)" opacity=".13"/><rect x="124" y="148.6" width="30" height="101.4" rx="3" fill="var(--acc)" opacity=".13"/><rect x="158" y="86.7" width="30" height="163.3" rx="3" fill="var(--acc)" opacity=".13"/><rect x="192" y="31.8" width="30" height="218.2" rx="3" fill="var(--acc)" opacity=".13"/><rect x="226" y="107.9" width="30" height="142.1" rx="3" fill="var(--acc)" opacity=".13"/><rect x="260" y="155.0" width="30" height="95.0" rx="3" fill="var(--acc)" opacity=".13"/><rect x="294" y="230.1" width="30" height="19.9" rx="3" fill="var(--acc)" opacity=".13"/><rect x="328" y="246.9" width="30" height="3.1" rx="3" fill="var(--acc)" opacity=".13"/><path d="M300,250 L300,210.4 L304,215.7 L308,220.5 L312,224.7 L316,228.5 L320,231.8 L324,234.7 L328,237.2 L332,239.4 L336,241.2 L340,242.8 L344,244.1 L348,245.2 L352,246.1 L356,246.9 L360,247.5 L364,248.0 L368,248.5 L372,248.8 L372,250 Z" fill="var(--acc)" opacity=".28"/><line x1="40" x2="384" y1="250" y2="250" stroke="var(--mute)" opacity=".6"/><line x1="46" x2="46" y1="24" y2="262" stroke="var(--mute)" opacity=".6"/><polyline points="46,248.0 50,247.5 54,246.9 58,246.1 62,245.2 66,244.1 70,242.8 74,241.2 78,239.4 82,237.2 86,234.7 90,231.8 94,228.5 98,224.7 102,220.5 106,215.7 110,210.4 114,204.6 118,198.2 122,191.3 126,183.8 130,175.8 134,167.3 138,158.4 142,149.2 146,139.7 150,130.0 154,120.2 158,110.4 162,100.8 166,91.5 170,82.6 174,74.2 178,66.5 182,59.6 186,53.6 190,48.6 194,44.6 198,41.9 202,40.3 206,40.0 210,41.0 214,43.1 218,46.5 222,50.9 226,56.4 230,62.9 234,70.2 238,78.3 242,87.0 246,96.1 250,105.6 254,115.3 258,125.1 262,134.8 266,144.5 270,153.9 274,162.9 278,171.6 282,179.8 286,187.6 290,194.8 294,201.5 298,207.6 302,213.1 306,218.2 310,222.7 314,226.7 318,230.2 322,233.3 326,236.0 330,238.3 334,240.3 338,242.0 342,243.5 346,244.7 350,245.7 354,246.5 358,247.2 362,247.8 366,248.3 370,248.6 374,248.9" fill="none" stroke="var(--acc)" stroke-width="3.5" stroke-linecap="round"/><circle cx="205" cy="40.0" r="7" fill="var(--acc)"/><circle cx="300" cy="210.4" r="7" fill="var(--acc)"/><text x="24" y="34" font-family="Georgia,serif" font-style="italic" font-size="20" fill="var(--mute)">f</text><text x="372" y="280" font-family="Georgia,serif" font-style="italic" font-size="20" fill="var(--mute)">x</text></svg></div>
