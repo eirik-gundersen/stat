@@ -52,7 +52,12 @@ APP = open(os.path.join(SRC, "app.js"), encoding="utf-8").read()
 
 def page_src(name):
     p = os.path.join(SRC, "pages", name)
-    return open(p, encoding="utf-8").read() if os.path.exists(p) else None
+    if not os.path.exists(p):
+        return None
+    html = open(p, encoding="utf-8").read()
+    # <!--include:fil--> settes inn fra src/pages/fil
+    return re.sub(r"<!--include:([\w.\-]+)-->",
+                  lambda m: open(os.path.join(SRC, "pages", m.group(1)), encoding="utf-8").read(), html)
 
 
 def topic_src(n):

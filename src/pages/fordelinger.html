@@ -1,0 +1,210 @@
+<div class="read">
+<p class="kicker">Oversikt · tema 5, 6 og 7</p>
+<h1 class="title">Fordelinger</h1>
+<p class="core">Alle fordelingene i pensum, hvordan de henger sammen, og hvordan du kjenner igjen hvilken du trenger.</p>
+<nav class="jump" aria-label="På denne siden"><a href="#kart">Kart</a><a href="#hvilken">Hvilken fordeling?</a><a href="#diskrete">Diskrete</a><a href="#kontinuerlige">Kontinuerlige</a><a href="#utvalg">Kjikvadrat og t</a><a href="#sammenhenger">Summer og tilnærminger</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a></nav>
+</div>
+
+<section id="kart">
+<h2>Kartet</h2>
+<div class="mapbox"><!--include:_kart.svg--></div>
+<p class="key">Pilene viser hvordan én fordeling oppstår fra en annen. Trykk på en fordeling for å hoppe til den. Grå bokser er diskrete, oransje er kontinuerlige.</p>
+</section>
+
+<div class="read">
+<section id="hvilken">
+<h2>Hvilken fordeling?</h2>
+<ul class="which">
+<li><span>Antall suksesser i $n$ uavhengige forsøk med samme sannsynlighet</span><a href="#d-binom">Binomisk</a></li>
+<li><span>Antall forsøk til første suksess</span><a href="#d-geom">Geometrisk</a></li>
+<li><span>Antall forsøk til $k$-te suksess</span><a href="#d-nbin">Negativ binomisk</a></li>
+<li><span>Antall av hver type når hvert forsøk har flere enn to utfall</span><a href="#d-multi">Multinomisk</a></li>
+<li><span>Antall hendelser i et tidsrom, med konstant rate</span><a href="#d-pois">Poisson</a></li>
+<li><span>Ventetid til neste hendelse</span><a href="#d-exp">Eksponensial</a></li>
+<li><span>Ventetid til $k$-te hendelse, eller sum av eksponensialer</span><a href="#d-gam">Gamma</a></li>
+<li><span>Alle verdier i et intervall er like sannsynlige</span><a href="#d-unif">Uniform</a></li>
+<li><span>Målinger med symmetrisk støy, eller summer og gjennomsnitt av mange</span><a href="#d-norm">Normal</a></li>
+<li><span>Sum av kvadrerte standardnormaler, eller utvalgsvariansen</span><a href="#d-chi">Kjikvadrat</a></li>
+<li><span>Standardisert gjennomsnitt der $\sigma$ er erstattet med $S$</span><a href="#d-t">t</a></li>
+</ul>
+</section>
+
+<section id="diskrete" class="prose">
+<h2>Diskrete fordelinger</h2>
+
+<article class="dist" id="d-bern">
+<h3>Bernoulli</h3>
+<p>Ett forsøk med to utfall: suksess (1) med sannsynlighet $p$, ellers 0. Ett straffespark, mål eller ikke. Den er byggesteinen for binomisk og geometrisk.</p>
+$$f(x; p) = p^x q^{1-x},\quad x \in \{0, 1\},\quad q = 1-p$$
+<table class="mom"><tr><th>Forventning</th><td>$p$</td></tr><tr><th>Varians</th><td>$pq$</td></tr><tr><th>MGF</th><td>$q + pe^t$</td></tr></table>
+</article>
+
+<article class="dist" id="d-binom">
+<h3>Binomisk</h3>
+<p>Teller antall suksesser i $n$ forsøk. Fire krav må holde: fast antall forsøk, to utfall i hvert, samme $p$ hver gang, og uavhengige forsøk. Er ett av dem brutt, er det ikke binomisk.</p>
+$$b(x; n, p) = \binom{n}{x} p^x q^{n-x},\quad x = 0, 1, \dots, n$$
+<table class="mom"><tr><th>Forventning</th><td>$np$</td></tr><tr><th>Varians</th><td>$npq$</td></tr><tr><th>MGF</th><td>$(q + pe^t)^n$</td></tr></table>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 2</b><p>200 supportere ror hver med sannsynlighet 0,99, uavhengig av hverandre. Antallet som ikke ror er $X \sim \text{Bin}(200;\ 0{,}01)$, med $E[X] = 2$. Sannsynligheten for at minst én ikke ror er $1 - P(X = 0) = 1 - 0{,}99^{200} \approx 0{,}866$.</p></div>
+<p class="hl">«Minst én» løser du nesten alltid med komplementet: $1 - P(\text{ingen})$.</p>
+</article>
+
+<article class="dist" id="d-geom">
+<h3>Geometrisk</h3>
+<p>Teller antall forsøk til og med første suksess. Den er hukommelsesløs: har du bommet ti ganger, er sjansen for suksess i neste forsøk fortsatt $p$.</p>
+$$g(x; p) = p\,q^{x-1},\quad x = 1, 2, \dots,\qquad P(X &gt; x) = q^x$$
+<table class="mom"><tr><th>Forventning</th><td>$1/p$</td></tr><tr><th>Varians</th><td>$q/p^2$</td></tr><tr><th>MGF</th><td>$\dfrac{pe^t}{1 - qe^t}$</td></tr></table>
+<div class="real"><b>Eksempel: terningkast</b><p>Du kaster til du får en sekser, så $p = 1/6$ og du venter i snitt 6 kast. Sannsynligheten for at det tar mer enn 10 kast er $(5/6)^{10} \approx 0{,}16$.</p></div>
+</article>
+
+<article class="dist" id="d-nbin">
+<h3>Negativ binomisk</h3>
+<p>Teller antall forsøk til og med $k$-te suksess. Den er summen av $k$ uavhengige geometriske variabler, så forventning og varians er $k$ ganger de geometriske.</p>
+$$b^*(x; k, p) = \binom{x-1}{k-1} p^k q^{x-k},\quad x = k, k+1, \dots$$
+<table class="mom"><tr><th>Forventning</th><td>$k/p$</td></tr><tr><th>Varians</th><td>$kq/p^2$</td></tr><tr><th>MGF</th><td>$\left(\dfrac{pe^t}{1 - qe^t}\right)^k$</td></tr></table>
+<div class="real"><b>Eksempel: terningkast</b><p>Antall kast til tredje sekser har forventning $3 \cdot 6 = 18$.</p></div>
+</article>
+
+<article class="dist" id="d-multi">
+<h3>Multinomisk</h3>
+<p>Som binomisk, men hvert forsøk har $k$ mulige utfall. Hver enkelt $X_i$ er binomisk med $n$ og $p_i$.</p>
+$$f(x_1, \dots, x_k) = \frac{n!}{x_1! \cdots x_k!}\, p_1^{x_1} \cdots p_k^{x_k},\quad \sum x_i = n$$
+<table class="mom"><tr><th>Forventning</th><td>$E[X_i] = np_i$</td></tr><tr><th>Varians</th><td>$np_i(1-p_i)$</td></tr></table>
+</article>
+
+<article class="dist" id="d-pois">
+<h3>Poisson</h3>
+<p>Teller hendelser som skjer tilfeldig med konstant rate $\lambda$, der antallene i tidsrom som ikke overlapper er uavhengige. Det kalles en Poissonprosess. Antallet i et tidsrom av lengde $t$ er Poisson med $\mu = \lambda t$. Forventning og varians er like, og det er en nyttig sjekk mot data.</p>
+$$p(x; \mu) = e^{-\mu} \frac{\mu^x}{x!},\quad x = 0, 1, 2, \dots$$
+<table class="mom"><tr><th>Forventning</th><td>$\mu$</td></tr><tr><th>Varians</th><td>$\mu$</td></tr><tr><th>MGF</th><td>$e^{\mu(e^t - 1)}$</td></tr></table>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 4</b><p>Norsk Regnesentrals VM-modell antar at målene til hvert lag er Poisson. Med forventet 1,2 mål for lag A og 0,4 for lag B er sannsynligheten for 2–1 lik $e^{-1{,}2}\frac{1{,}2^2}{2!} \cdot e^{-0{,}4}\,0{,}4 \approx 0{,}058$.</p></div>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 2</b><p>Supporterne fra binomisk-eksempelet: $n = 200$ er stor og $p = 0{,}01$ er liten, så $\text{Poisson}(2)$ gir $1 - e^{-2} \approx 0{,}865$, nesten det samme som det eksakte $0{,}866$.</p></div>
+</article>
+</section>
+
+<section id="kontinuerlige" class="prose">
+<h2>Kontinuerlige fordelinger</h2>
+
+<article class="dist" id="d-unif">
+<h3>Uniform</h3>
+<p>Alle verdier i intervallet $[A, B]$ er like sannsynlige. $U(0, 1)$ er utgangspunktet for all simulering: med invers transformasjon gir $X = F^{-1}(U)$ hvilken som helst fordeling.</p>
+$$f(x; A, B) = \frac{1}{B - A},\quad A \le x \le B$$
+<table class="mom"><tr><th>Forventning</th><td>$(A+B)/2$</td></tr><tr><th>Varians</th><td>$(B-A)^2/12$</td></tr></table>
+<div class="real"><b>Eksempel: bussen</b><p>Kommer du på et tilfeldig tidspunkt til en buss som går hvert tiende minutt, er ventetiden $U(0, 10)$ med forventning 5 minutter.</p></div>
+</article>
+
+<article class="dist" id="d-norm">
+<h3>Normal</h3>
+<p>Klokkeformen. Den dukker opp overalt fordi summer og gjennomsnitt av mange uavhengige bidrag blir tilnærmet normalfordelt. Det er sentralgrenseteoremet. Alle sannsynligheter regner du ut ved å standardisere til $Z \sim N(0,1)$ og slå opp $\Phi$.</p>
+$$n(x; \mu, \sigma) = \frac{1}{\sqrt{2\pi}\,\sigma}\, e^{-\frac{(x-\mu)^2}{2\sigma^2}},\qquad P(X \le x) = \Phi\!\left(\frac{x - \mu}{\sigma}\right)$$
+<table class="mom"><tr><th>Forventning</th><td>$\mu$</td></tr><tr><th>Varians</th><td>$\sigma^2$</td></tr><tr><th>MGF</th><td>$e^{\mu t + \sigma^2 t^2/2}$</td></tr></table>
+<p class="hl">Lineærkombinasjoner av uavhengige normaler er normale: $aX + bY \sim N(a\mu_X + b\mu_Y,\ a^2\sigma_X^2 + b^2\sigma_Y^2)$. Variansene legges sammen, også for $X - Y$.</p>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 1</b><p>$X \sim N(2, 9)$ og $Y \sim N(-1, 16)$ er uavhengige. $X - Y$ har forventning $2 - (-1) = 3$ og varians $9 + 16 = 25$. Da er $P(X - Y &lt; 6) = \Phi\big((6 - 3)/5\big) = \Phi(0{,}6) \approx 0{,}726$.</p></div>
+</article>
+
+<article class="dist" id="d-exp">
+<h3>Eksponensial</h3>
+<p>Ventetiden til neste hendelse i en Poissonprosess. Den er hukommelsesløs: en lyspære som har virket i 100 timer, er like god som en ny. Walpole bruker forventningen $\beta$ som parameter. Mange skriver raten $\lambda = 1/\beta$ i stedet, så sjekk hva oppgaven bruker.</p>
+$$f(x; \beta) = \frac{1}{\beta} e^{-x/\beta},\qquad F(x) = 1 - e^{-x/\beta},\quad x &gt; 0$$
+<table class="mom"><tr><th>Forventning</th><td>$\beta$</td></tr><tr><th>Varians</th><td>$\beta^2$</td></tr><tr><th>MGF</th><td>$(1 - \beta t)^{-1}$</td></tr></table>
+<div class="real"><b>Ekte eksempel: desember 2024, oppg. 2</b><p>Levetiden til en lyspære er eksponensial med forventning 1. Da er $P(X &lt; 3) = 1 - e^{-3} \approx 0{,}950$, og medianen er $\ln 2 \approx 0{,}693$. Den siste av tre pærer slutter innen $y$ bare hvis alle tre gjør det, så $P(Y \le y) = (1 - e^{-y})^3$.</p></div>
+</article>
+
+<article class="dist" id="d-gam">
+<h3>Gamma</h3>
+<p>Ventetiden til $\alpha$-te hendelse i en Poissonprosess, eller summen av $\alpha$ uavhengige eksponensialer med samme $\beta$. $\alpha$ styrer formen og $\beta$ skalaen. $\Gamma(n) = (n-1)!$ for heltall.</p>
+$$f(x; \alpha, \beta) = \frac{x^{\alpha-1} e^{-x/\beta}}{\beta^\alpha\, \Gamma(\alpha)},\quad x &gt; 0$$
+<table class="mom"><tr><th>Forventning</th><td>$\alpha\beta$</td></tr><tr><th>Varians</th><td>$\alpha\beta^2$</td></tr><tr><th>MGF</th><td>$(1 - \beta t)^{-\alpha}$</td></tr></table>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 8</b><p>Et utvalg fra en gammafordeling med $\alpha = 4$ og ukjent $\beta$. Et tilnærmet konfidensintervall bygger på sentralgrenseteoremet, og oppgaven var å estimere den eksakte dekningsgraden ved simulering.</p></div>
+</article>
+</section>
+
+<section id="utvalg" class="prose">
+<h2>Kjikvadrat og t</h2>
+
+<article class="dist" id="d-chi">
+<h3>Kjikvadrat</h3>
+<p>Summen av $\nu$ uavhengige kvadrerte standardnormaler. Den er en gammafordeling med $\alpha = \nu/2$ og $\beta = 2$. Med 2 frihetsgrader er den eksponentialfordelt med forventning 2, og det er nøkkelen til den store eksamensoppgaven.</p>
+$$f(x; \nu) = \frac{x^{\nu/2 - 1} e^{-x/2}}{2^{\nu/2}\, \Gamma(\nu/2)},\quad x &gt; 0$$
+<table class="mom"><tr><th>Forventning</th><td>$\nu$</td></tr><tr><th>Varians</th><td>$2\nu$</td></tr><tr><th>MGF</th><td>$(1 - 2t)^{-\nu/2}$</td></tr></table>
+<p class="hl">For normalfordelte data er $\dfrac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$.</p>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 9b</b><p>Med $F_X(x) = 1 - e^{-zx^2/\theta}$ og $Y = 2zX^2/\theta$ blir $F_Y(y) = P(Y \le y) = 1 - e^{-y/2}$. Det er fordelingsfunksjonen til $\chi^2_2$. Summen av $n$ slike er $\chi^2_{2n}$ og gir en pivot for $\theta$. Desember 2025 oppg. 5 og august 2025 oppg. 7 brukte samme grep.</p></div>
+</article>
+
+<article class="dist" id="d-t">
+<h3>t</h3>
+<p>Hvis $Z \sim N(0,1)$ og $V \sim \chi^2_\nu$ er uavhengige, er $T = Z/\sqrt{V/\nu}$ t-fordelt med $\nu$ frihetsgrader. Den brukes når $\sigma$ er ukjent og byttes ut med $S$. Siden $S$ også er tilfeldig, har $T$ tyngre haler enn normalfordelingen. Når $\nu$ vokser, nærmer den seg $N(0,1)$.</p>
+<table class="mom"><tr><th>Forventning</th><td>$0$ for $\nu &gt; 1$</td></tr><tr><th>Varians</th><td>$\nu/(\nu - 2)$ for $\nu &gt; 2$</td></tr><tr><th>MGF</th><td>Finnes ikke</td></tr></table>
+<p class="hl">For normalfordelte data er $\dfrac{\bar X - \mu}{S/\sqrt n} \sim t_{n-1}$.</p>
+<div class="real"><b>Fra eksamen</b><p>Desember 2024 oppg. 3 og mai 2024 oppg. 6: t-test for forventningen når $\sigma$ er ukjent.</p></div>
+</article>
+</section>
+
+<section id="sammenhenger" class="prose">
+<h2>Summer og tilnærminger</h2>
+<h3>Summer av uavhengige variabler</h3>
+<div class="scroll"><table>
+<thead><tr><th>Hvis du summerer</th><th>får du</th></tr></thead>
+<tbody>
+<tr><td>$n$ uavhengige $\text{Bernoulli}(p)$</td><td>$\text{Bin}(n, p)$</td></tr>
+<tr><td>$\text{Bin}(n_1, p) + \text{Bin}(n_2, p)$</td><td>$\text{Bin}(n_1 + n_2, p)$</td></tr>
+<tr><td>$\text{Poisson}(\mu_1) + \text{Poisson}(\mu_2)$</td><td>$\text{Poisson}(\mu_1 + \mu_2)$</td></tr>
+<tr><td>$k$ uavhengige geometriske med samme $p$</td><td>Negativ binomisk$(k, p)$</td></tr>
+<tr><td>$\alpha$ uavhengige eksponensialer med samme $\beta$</td><td>$\text{Gamma}(\alpha, \beta)$</td></tr>
+<tr><td>$\text{Gamma}(\alpha_1, \beta) + \text{Gamma}(\alpha_2, \beta)$</td><td>$\text{Gamma}(\alpha_1 + \alpha_2, \beta)$</td></tr>
+<tr><td>$\chi^2_{\nu_1} + \chi^2_{\nu_2}$</td><td>$\chi^2_{\nu_1 + \nu_2}$</td></tr>
+<tr><td>$N(\mu_1, \sigma_1^2) + N(\mu_2, \sigma_2^2)$</td><td>$N(\mu_1 + \mu_2,\ \sigma_1^2 + \sigma_2^2)$</td></tr>
+</tbody></table></div>
+<p>Alle disse kan du vise med momentgenererende funksjoner. For uavhengige $X$ og $Y$ er $M_{X+Y}(t) = M_X(t)\,M_Y(t)$. Kjenner du igjen produktet som MGF-en til en kjent fordeling, er du ferdig, fordi MGF-en bestemmer fordelingen entydig.</p>
+<div class="real"><b>Ekte eksempel: mai 2024, oppg. 5a</b><p>Produktet av $n$ Bernoulli-MGF-er er $(q + pe^t)^n$, som er MGF-en til $\text{Bin}(n, p)$. August 2025 oppg. 7c brukte samme metode til å vise gamma og kjikvadrat.</p></div>
+
+<h3>Tilnærminger</h3>
+<div class="scroll"><table>
+<thead><tr><th>Fra</th><th>Til</th><th>Når</th></tr></thead>
+<tbody>
+<tr><td>$\text{Bin}(n, p)$</td><td>$\text{Poisson}(np)$</td><td>$n$ stor, $p$ liten</td></tr>
+<tr><td>$\text{Bin}(n, p)$</td><td>$N(np,\ npq)$</td><td>$np \ge 5$ og $nq \ge 5$</td></tr>
+<tr><td>$\text{Poisson}(\mu)$</td><td>$N(\mu, \mu)$</td><td>$\mu$ stor</td></tr>
+<tr><td>$\bar X$ fra en vilkårlig fordeling</td><td>$N(\mu,\ \sigma^2/n)$</td><td>$n$ stor</td></tr>
+<tr><td>$t_\nu$</td><td>$N(0, 1)$</td><td>$\nu$ stor</td></tr>
+</tbody></table></div>
+<p>Når en diskret variabel tilnærmes med en kontinuerlig, dekker hver heltallsverdi $x$ intervallet fra $x - 0{,}5$ til $x + 0{,}5$. Det er heltallskorreksjonen: $P(X \le x) \approx \Phi\big((x + 0{,}5 - np)/\sqrt{npq}\big)$.</p>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 4d</b><p>Med Poisson-mål har $X - Y$ forventning $1{,}2 - 0{,}4 = 0{,}8$ og varians $1{,}2 + 0{,}4 = 1{,}6$. «A vinner» betyr $X - Y \ge 1$, som med heltallskorreksjon blir $X - Y &gt; 0{,}5$. Da er $P \approx 1 - \Phi\big((0{,}5 - 0{,}8)/\sqrt{1{,}6}\big) \approx 0{,}594$.</p></div>
+</section>
+
+<section id="eksamen">
+<h2>Slik spør eksamen</h2>
+<ul class="list exam">
+<li><time>Aug. 2026</time><span>Oppg. 2 og 4: binomisk, Poisson-tilnærming, Poisson-mål og normaltilnærming</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug26l.pdf">LF</a></span></li>
+<li><time>Mai 2026</time><span>Oppg. 1 og 9b: normal, $X - Y$, og kjikvadrat med 2 frihetsgrader</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai26l.pdf">LF</a></span></li>
+<li><time>Des. 2025</time><span>Oppg. 5d: kjikvadrat som pivot</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes25l.pdf">LF</a></span></li>
+<li><time>Aug. 2025</time><span>Oppg. 7c: MGF, gamma og kjikvadrat</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug25l.pdf">LF</a></span></li>
+<li><time>Des. 2024</time><span>Oppg. 2: eksponensial, median og maksimum av tre</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes24l.pdf">LF</a></span></li>
+<li><time>Mai 2024</time><span>Oppg. 3 og 5a: sum av Poisson, MGF for binomisk</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai24l.pdf">LF</a></span></li>
+</ul>
+</section>
+
+<section id="kort">
+<h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
+<div class="deck">
+<div class="meta"><span class="pos"></span><span class="cnt"></span></div>
+<div class="fc" data-id="fo-1" data-type="teori"><div class="q">Hvilke fire krav gjør en situasjon binomisk?</div><div class="a">Fast antall forsøk $n$, to utfall i hvert forsøk, samme $p$ hver gang, og uavhengige forsøk.</div></div>
+<div class="fc" data-id="fo-2" data-type="teori"><div class="q">Hva er en Poissonprosess?</div><div class="a">Hendelser som skjer med konstant rate $\lambda$, der antallene i tidsrom som ikke overlapper er uavhengige. Antallet i tid $t$ er $\text{Poisson}(\lambda t)$, og ventetiden mellom hendelser er eksponensial.<div class="an">Som regndråper på et tak: antallet på ett minutt er Poisson, tiden til neste dråpe er eksponensial.</div></div></div>
+<div class="fc" data-id="fo-3" data-type="teori"><div class="q">Hva betyr hukommelsesløs, og hvilke fordelinger er det?</div><div class="a">$P(X &gt; s + t \mid X &gt; s) = P(X &gt; t)$: det du har ventet så langt, påvirker ikke resten. Eksponensial og geometrisk.</div></div>
+<div class="fc" data-id="fo-4" data-type="teori"><div class="q">Hvordan er kjikvadratfordelingen definert?</div><div class="a">Som summen av $\nu$ uavhengige kvadrerte standardnormaler. Den er $\text{Gamma}(\nu/2,\ 2)$.</div></div>
+<div class="fc" data-id="fo-5" data-type="teori"><div class="q">Hvordan er t-fordelingen definert?</div><div class="a">$T = Z/\sqrt{V/\nu}$ der $Z \sim N(0,1)$ og $V \sim \chi^2_\nu$ er uavhengige.</div></div>
+<div class="fc" data-id="fo-6" data-type="forklaring"><div class="q">Hvorfor er $\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y)$ for uavhengige variabler?</div><div class="a">$\text{Var}(aX + bY) = a^2\text{Var}(X) + b^2\text{Var}(Y)$, og med $b = -1$ blir $b^2 = 1$. Usikkerheten i to tall legges alltid sammen, enten du legger dem sammen eller trekker dem fra hverandre.</div></div>
+<div class="fc" data-id="fo-7" data-type="forklaring"><div class="q">Hvorfor tilnærmer Poisson binomisk når $n$ er stor og $p$ liten?</div><div class="a">Det er mange sjanser, men hver er svært sjelden. Da er det bare forventet antall $np$ som betyr noe, og det er akkurat parameteren i Poisson.</div></div>
+<div class="fc" data-id="fo-8" data-type="forklaring"><div class="q">Hvorfor blir summen av mange uavhengige variabler normalfordelt?</div><div class="a">Det er sentralgrenseteoremet. Ekstreme summer krever at nesten alle bidragene trekker samme vei, og det er svært sjeldent. Derfor samler summene seg rundt midten.<div class="an">Én terning er flat, men summen av ti terninger er klokkeformet.</div></div></div>
+<div class="fc" data-id="fo-9" data-type="forklaring"><div class="q">Hvorfor bruker du t i stedet for normal når $\sigma$ er ukjent?</div><div class="a">Du erstatter $\sigma$ med $S$, som også er tilfeldig. Den ekstra usikkerheten gir tyngre haler, og t-fordelingen tar høyde for det.</div></div>
+<div class="fc" data-id="fo-10" data-type="forklaring"><div class="q">Hvorfor trengs heltallskorreksjon?</div><div class="a">En diskret verdi $x$ tilsvarer intervallet fra $x - 0{,}5$ til $x + 0{,}5$ under den kontinuerlige kurven. Uten korreksjonen mister du halve søylen.</div></div>
+<div class="fc" data-id="fo-11" data-type="formel"><div class="q">Binomisk: punktsannsynlighet, forventning og varians?</div><div class="a">$$b(x; n, p) = \binom{n}{x} p^x q^{n-x},\quad E = np,\quad \text{Var} = npq$$</div></div>
+<div class="fc" data-id="fo-12" data-type="formel"><div class="q">Poisson: punktsannsynlighet, forventning og varians?</div><div class="a">$$p(x; \mu) = e^{-\mu}\frac{\mu^x}{x!},\quad E = \text{Var} = \mu$$</div></div>
+<div class="fc" data-id="fo-13" data-type="formel"><div class="q">Hvordan regner du $P(X \le x)$ for $X \sim N(\mu, \sigma^2)$?</div><div class="a">$$P(X \le x) = \Phi\!\left(\frac{x - \mu}{\sigma}\right)$$</div></div>
+<div class="fc" data-id="fo-14" data-type="formel"><div class="q">Eksponensial: tetthet, fordelingsfunksjon og forventning?</div><div class="a">$$f(x) = \frac{1}{\beta}e^{-x/\beta},\quad F(x) = 1 - e^{-x/\beta},\quad E = \beta,\ \text{Var} = \beta^2$$</div></div>
+<div class="fc" data-id="fo-15" data-type="formel"><div class="q">Gamma: tetthet, forventning og varians?</div><div class="a">$$f(x) = \frac{x^{\alpha-1}e^{-x/\beta}}{\beta^\alpha\Gamma(\alpha)},\quad E = \alpha\beta,\quad \text{Var} = \alpha\beta^2$$</div></div>
+<div class="fc" data-id="fo-16" data-type="formel"><div class="q">MGF-en til en sum av uavhengige variabler?</div><div class="a">$$M_{X+Y}(t) = M_X(t)\,M_Y(t)$$ Kjenner du igjen produktet, kjenner du fordelingen.</div></div>
+<div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
+</div>
+</section>
+</div>
