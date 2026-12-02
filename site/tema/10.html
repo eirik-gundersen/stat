@@ -119,7 +119,8 @@ th{font-weight:600;color:var(--mute);font-size:14px}
 .prose h3:first-child{margin-top:0}
 .prose p{max-width:68ch}
 .prose ul{padding-left:20px;margin:0 0 12px}
-.real{margin:14px 0 18px;padding:16px 18px;border-left:3px solid var(--acc);background:var(--soft);border-radius:0 12px 12px 0}
+.real{margin:14px 0 18px;padding:16px 18px;border-left:3px solid var(--acc);background:var(--accsoft);border-radius:0 12px 12px 0}
+.hl{padding:12px 16px;border-radius:10px;background:var(--accsoft);font-weight:500}
 .real>b:first-child{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
 .real p:last-child{margin-bottom:0}
 .walk{counter-reset:s;list-style:none;padding:0;margin:0}
@@ -218,12 +219,12 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 
 <h3>p-verdien</h3>
 <p>p-verdien måler hvor overraskende det du faktisk så er, dersom $H_0$ er sann. Den er sannsynligheten for et utfall minst like ekstremt i retning $H_1$. En liten p-verdi betyr at dataene passer dårlig med $H_0$. Forkast når $p \le \alpha$, som alltid gir samme svar som forkastningsområdet.</p>
-<p>p-verdien er ikke sannsynligheten for at $H_0$ er sann. Den er regnet ut under antakelsen om at $H_0$ er sann.</p>
+<p class="hl">p-verdien er ikke sannsynligheten for at $H_0$ er sann. Den er regnet ut under antakelsen om at $H_0$ er sann.</p>
 <div class="real"><b>Straffespark</b><p>Med 11 seire er p-verdien $P(X \ge 11 \mid p = 1/2) = 0{,}105$. Den er større enn 0,05, så vi beholder $H_0$: dataene gir ikke grunnlag for å si at det er en fordel å skyte først. Det betyr ikke at fordelen ikke finnes, bare at 16 kamper er for få til å avsløre den.</p></div>
 
 <h3>To typer feil og teststyrke</h3>
 <p>En test kan gå galt på to måter. Type I-feil er falsk alarm: du forkaster en sann $H_0$, og det skjer med sannsynlighet $\alpha$. Type II-feil er å overse en ekte effekt: du beholder $H_0$ selv om $H_1$ er sann, og det skjer med sannsynlighet $\beta$. Teststyrken $1-\beta$ er sjansen for å oppdage effekten når den finnes, og den avhenger av hvor stor effekten er.</p>
-<p>Feilene trekker hver sin vei. Gjør du $\alpha$ mindre, flyttes grensen lenger fra $H_0$, og $\beta$ vokser. Det ser du i figuren øverst. Bare flere observasjoner, eller mindre støy, kan redusere begge.</p>
+<p class="hl">Feilene trekker hver sin vei. Gjør du $\alpha$ mindre, flyttes grensen lenger fra $H_0$, og $\beta$ vokser. Det ser du i figuren øverst. Bare flere observasjoner, eller mindre støy, kan redusere begge.</p>
 <div class="real"><b>Straffespark</b><p>Anta at laget som skyter først faktisk vinner 60 % av konkurransene. Da er styrken $P(X \ge 12 \mid p = 0{,}6) = 0{,}167$, så testen ville oversett fordelen fem av seks ganger. Først når $p = 0{,}8$ blir styrken omtrent 0,8.</p></div>
 
 <h3>Når du ikke kan anta normalfordeling</h3>
