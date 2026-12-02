@@ -1,0 +1,96 @@
+<p class="core">Normal, eksponensial, gamma, kjikvadrat og t. Normalfordelingen regner du med via standardisering. De andre henger sammen gjennom Poissonprosessen og summer av kvadrater.</p>
+<nav class="jump" aria-label="På denne siden"><a href="#forklaring">Forklaring</a><a href="#steg">Steg for steg</a><a href="#formler">Formler</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#pensum">Pensum</a></nav>
+
+<section id="forklaring" class="prose">
+<h2>Forklaring</h2>
+<p>Tettheter, forventninger og MGF-er står på <a href="../fordelinger.html">fordelingssiden</a>. Her ser vi på hvordan du regner med fordelingene og kjenner dem igjen.</p>
+
+<h3>Normalfordelingen og standardisering</h3>
+<p>Alle normalfordelinger er samme kurve, bare flyttet og strukket. Trekker du fra $\mu$ og deler på $\sigma$, får du standardnormalen $Z \sim N(0, 1)$. Den er tabulert som $\Phi(z) = P(Z \le z)$, så alle sannsynligheter går via $\Phi$.</p>
+<p class="hl">$P(X \le x) = \Phi\big((x - \mu)/\sigma\big)$. Kurven er symmetrisk, så $\Phi(-z) = 1 - \Phi(z)$.</p>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 1a</b><p>$X \sim N(2, 9)$, så $\sigma = 3$. Da er $P(X &gt; 5) = 1 - \Phi\big((5 - 2)/3\big) = 1 - \Phi(1) \approx 0{,}159$. Husk at $N(2, 9)$ oppgir variansen, ikke standardavviket.</p></div>
+
+<h3>Kvantiler</h3>
+<p>Spør oppgaven etter en grense $c$, går du baklengs: finn $z$ i tabellen og regn $c = \mu + z\sigma$. I Walpole og formelheftet er $z_\alpha$ den øvre $\alpha$-kvantilen, altså $P(Z &gt; z_\alpha) = \alpha$. For eksempel er $z_{0{,}025} = 1{,}96$ og $z_{0{,}01} = 2{,}326$.</p>
+<div class="real"><b>Ekte eksempel: desember 2024, oppg. 3a</b><p>En skitur tar $X \sim N(10;\ 0{,}5^2)$ minutter. $P(X &lt; 9) = \Phi(-2) \approx 0{,}023$. Grensen $c$ med $P(X &gt; c) = 0{,}99$ ligger langt nede til venstre: $c = 10 - 2{,}326 \cdot 0{,}5 \approx 8{,}84$.</p></div>
+
+<h3>Eksponensial: ventetid uten hukommelse</h3>
+<p>Ventetiden til neste hendelse i en Poissonprosess er eksponensial. Den er hukommelsesløs: har du ventet en stund, er resten av ventetiden fordelt akkurat som fra start. Fordelingsfunksjonen $F(x) = 1 - e^{-x/\beta}$ er så enkel at du nesten alltid kan regne direkte med den.</p>
+<div class="real"><b>Ekte eksempel: desember 2024, oppg. 2</b><p>Levetiden til en lyspære er eksponensial med forventning 1. $P(X &lt; 3) = 1 - e^{-3} \approx 0{,}950$. Medianen løser $1 - e^{-m} = 0{,}5$, så $m = \ln 2 \approx 0{,}693$, lavere enn forventningen fordi fordelingen har lang hale mot høyre.</p></div>
+
+<h3>Gamma og kjikvadrat</h3>
+<p>Gamma er ventetiden til den $\alpha$-te hendelsen, eller summen av $\alpha$ eksponensialer. Kjikvadrat med $\nu$ frihetsgrader er en gammafordeling med $\alpha = \nu/2$ og $\beta = 2$. Den oppstår som summen av $\nu$ kvadrerte standardnormaler, og som $(n-1)S^2/\sigma^2$ for normalfordelte data.</p>
+<p class="hl">$\chi^2_2$ har tetthet $\frac12 e^{-y/2}$ og fordelingsfunksjon $1 - e^{-y/2}$. Ser du $1 - e^{-y/2}$ i en oppgave, har du funnet en $\chi^2_2$.</p>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 9b</b><p>Med $F_X(x) = 1 - e^{-zx^2/\theta}$ og $Y = 2zX^2/\theta$ blir $F_Y(y) = P\big(X \le \sqrt{\theta y/(2z)}\big) = 1 - e^{-y/2}$. Altså er $Y \sim \chi^2_2$, og da er $E[Y] = 2$, som gir $E[X^2] = \theta/z$.</p></div>
+
+<h3>t-fordelingen</h3>
+<p>Når du standardiserer et gjennomsnitt med $S$ i stedet for $\sigma$, blir resultatet t-fordelt med $n - 1$ frihetsgrader. Den er symmetrisk som normalfordelingen, men har tyngre haler fordi $S$ også varierer. Med mange frihetsgrader er den nesten lik $N(0, 1)$.</p>
+</section>
+
+<section id="steg">
+<h2>Steg for steg: en normalsannsynlighet</h2>
+<ol class="walk">
+<li><div><b>Finn $\mu$ og $\sigma$</b><p>Er variansen oppgitt, ta kvadratroten. Er det en sum eller differanse, regn ut forventning og varians først.</p></div></li>
+<li><div><b>Standardiser</b><p>$z = (x - \mu)/\sigma$.</p></div></li>
+<li><div><b>Skriv om til $\Phi$</b><p>$P(X \le x) = \Phi(z)$, $P(X &gt; x) = 1 - \Phi(z)$, og $P(a &lt; X &lt; b) = \Phi(z_b) - \Phi(z_a)$.</p></div></li>
+<li><div><b>Slå opp</b><p>Bruk symmetrien $\Phi(-z) = 1 - \Phi(z)$ hvis tabellen bare har positive verdier.</p></div></li>
+</ol>
+</section>
+
+<section id="formler">
+<h2>Formler</h2>
+<ul class="fx">
+<li><small>Standardisering</small>$$Z = \frac{X - \mu}{\sigma} \sim N(0, 1),\qquad P(X \le x) = \Phi\!\left(\frac{x - \mu}{\sigma}\right)$$</li>
+<li><small>Eksponensial</small>$$F(x) = 1 - e^{-x/\beta},\quad E = \beta,\quad \text{median} = \beta\ln 2$$</li>
+<li><small>Gamma og kjikvadrat</small>$$\text{Gamma}(\alpha, \beta):\ E = \alpha\beta,\ \text{Var} = \alpha\beta^2,\qquad \chi^2_\nu = \text{Gamma}(\nu/2,\ 2)$$</li>
+<li><small>Utvalgsfordelinger for normalfordelte data</small>$$\frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1},\qquad \frac{\bar X - \mu}{S/\sqrt n} \sim t_{n-1}$$</li>
+</ul>
+</section>
+
+<section id="fallgruver">
+<h2>Fallgruver</h2>
+<ul class="list">
+<li><b>Varians tolket som standardavvik</b>$N(2, 9)$ betyr $\sigma^2 = 9$ og $\sigma = 3$.</li>
+<li><b>Feil forventning for $X - Y$</b>$E[X - Y] = 2 - (-1) = 3$, og $\text{Var}(X - Y) = 9 + 16 = 25$, så $P(X - Y &lt; 6) = \Phi(0{,}6) \approx 0{,}726$.<small>Mai 2026, oppg. 1b</small></li>
+<li><b>Hoppet over transformasjonen</b>For å vise at $Y$ er $\chi^2_2$, regn ut $F_Y(y) = P(Y \le y)$ ved å skrive hendelsen om til en hendelse for $X$.<small>Mai 2026, oppg. 9b</small></li>
+<li><b>Feil eksponent i kjikvadrattettheten</b>$f(y) = \frac{y^{\nu/2 - 1}e^{-y/2}}{2^{\nu/2}\Gamma(\nu/2)}$. Med $\nu = 2$ blir det $\frac12 e^{-y/2}$.<small>Mai 2026, oppg. 9b</small></li>
+</ul>
+</section>
+
+<section id="eksamen">
+<h2>Slik spør eksamen</h2>
+<ul class="list exam">
+<li><time>Mai 2026</time><span>Oppg. 1 og 9b: normalsannsynligheter, og vis at $Y$ er $\chi^2_2$</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai26l.pdf">LF</a></span></li>
+<li><time>Des. 2025</time><span>Oppg. 5d: vis kjikvadrat med 2 frihetsgrader</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes25l.pdf">LF</a></span></li>
+<li><time>Aug. 2025</time><span>Oppg. 1 og 7c: normalfordelte variabler, og gamma til kjikvadrat med MGF</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug25l.pdf">LF</a></span></li>
+<li><time>Mai 2025</time><span>Oppg. 1 og 2: normalsannsynligheter</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai25l.pdf">LF</a></span></li>
+<li><time>Des. 2024</time><span>Oppg. 2 og 3a: eksponensial, og normalkvantil</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes24l.pdf">LF</a></span></li>
+</ul>
+</section>
+
+<section id="kort">
+<h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
+<div class="deck">
+<div class="meta"><span class="pos"></span><span class="cnt"></span></div>
+<div class="fc" data-id="t6-1" data-type="teori"><div class="q">Hva betyr $z_\alpha$ i Walpole og formelheftet?</div><div class="a">Den øvre $\alpha$-kvantilen: $P(Z &gt; z_\alpha) = \alpha$. For eksempel er $z_{0{,}025} = 1{,}96$.</div></div>
+<div class="fc" data-id="t6-2" data-type="teori"><div class="q">Hva er sammenhengen mellom gamma og kjikvadrat?</div><div class="a">$\chi^2_\nu$ er $\text{Gamma}(\alpha = \nu/2,\ \beta = 2)$.</div></div>
+<div class="fc" data-id="t6-3" data-type="teori"><div class="q">Hva er eksponentialfordelingen en modell for?</div><div class="a">Ventetiden til neste hendelse i en Poissonprosess, for eksempel levetiden til en komponent uten slitasje.</div></div>
+<div class="fc" data-id="t6-4" data-type="forklaring"><div class="q">Hvorfor holder det med én tabell for alle normalfordelinger?</div><div class="a">Alle normalfordelinger er samme kurve flyttet og strukket. Standardisering fører dem tilbake til $N(0, 1)$.</div></div>
+<div class="fc" data-id="t6-5" data-type="forklaring"><div class="q">Hvorfor er medianen i eksponentialfordelingen lavere enn forventningen?</div><div class="a">Fordelingen har lang hale mot høyre. De få lange ventetidene drar forventningen opp, men påvirker ikke medianen.</div></div>
+<div class="fc" data-id="t6-6" data-type="forklaring"><div class="q">Hvordan kjenner du igjen $\chi^2_2$ i en oppgave?</div><div class="a">Fordelingsfunksjonen blir $1 - e^{-y/2}$, eller tettheten $\frac12 e^{-y/2}$. Det er en eksponentialfordeling med forventning 2.</div></div>
+<div class="fc" data-id="t6-7" data-type="forklaring"><div class="q">Hvorfor har t-fordelingen tyngre haler enn normalfordelingen?</div><div class="a">$S$ er også tilfeldig. Når $S$ tilfeldigvis blir liten, blir brøken stor, og det gir flere ekstreme verdier.</div></div>
+<div class="fc" data-id="t6-8" data-type="formel"><div class="q">$P(X \le x)$ når $X \sim N(\mu, \sigma^2)$?</div><div class="a">$$\Phi\!\left(\frac{x - \mu}{\sigma}\right)$$</div></div>
+<div class="fc" data-id="t6-9" data-type="formel"><div class="q">Tettheten til $\chi^2_\nu$?</div><div class="a">$$f(y) = \frac{y^{\nu/2 - 1}e^{-y/2}}{2^{\nu/2}\,\Gamma(\nu/2)},\quad y &gt; 0$$</div></div>
+<div class="fc" data-id="t6-10" data-type="formel"><div class="q">Fordelingen til $(n-1)S^2/\sigma^2$ for normalfordelte data?</div><div class="a">$$\chi^2_{n-1}$$</div></div>
+<div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
+</div>
+</section>
+
+<section id="pensum">
+<h2>Pensum og videoer</h2>
+<ul class="list">
+<li><b>Walpole, 9. utg.</b>6.1–6.4 og 6.6–6.7. Avsnitt 6.5 (normaltilnærming til binomisk) hører til tema 7.</li>
+<li><b>Temavideoer</b>Normalfordeling. Eksponensialfordeling. Gamma- og kjikvadratfordeling. Student t-fordeling.<small><a href="https://wiki.math.ntnu.no/tma4245/2026v/temavideoer">Videoene på kurswikien</a> · <a href="https://tma4245.math.ntnu.no/viktige-kontinuerlige-fordelinger">Temasiden</a></small></li>
+</ul>
+</section>

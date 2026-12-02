@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viktige kontinuerlige fordelinger – TMA4245</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE calm study notebook: plain explanations, real examples
+   IDEA a tidy course binder: tab list on the left, one clean page on the right
+   PICTURE index: a small plotted density in an outlined card; topic pages: the live figure for the topic
+   COLOUR white page, darker grey sidebar, navy ink, orange only for small accents
+   TYPE Fraunces for big titles, Inter for everything else
+   LAYOUT fixed sidebar + reading column; below 900px the sidebar slides in from a menu button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131419);--side:light-dark(#e9ebf0,#0f1014);--soft:light-dark(#f5f6f8,#1a1b20);--sel:light-dark(#d9dde6,#262833);--ink:light-dark(#252a3a,#ececf1);--mute:light-dark(#5f6577,#a3a7b6);--line:light-dark(#e4e6ec,#2c2e36);--acc:light-dark(#c2410c,#ff9b5e);--accsoft:light-dark(#fff3eb,#2c1f17);--card:light-dark(#ffffff,#1c1d23);--ok:light-dark(#2f7a55,#86d9ad);--code:light-dark(#f7f8fa,#18191e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3{margin:0;color:var(--ink)}
+p{margin:0 0 12px}
+
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);border-right:1px solid var(--line);padding:36px 14px 16px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand a{color:var(--ink);text-decoration:none;font-weight:700;font-size:20px}
+.brand .find{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;color:var(--mute)}
+.brand .find:hover{background:var(--sel);color:var(--ink)}
+.brand+small{display:block;padding:0 8px;color:var(--mute);font-size:15px;margin-bottom:26px}
+.grp{font-size:13px;color:var(--mute);padding:14px 8px 6px;font-weight:600}
+.nav{list-style:none;margin:0;padding:0}
+.nav a,.nav span.off{display:grid;grid-template-columns:30px 1fr 14px;align-items:center;gap:8px;padding:9px 8px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.3}
+.nav a:hover{background:var(--sel)}
+.nav a[aria-current=page]{background:var(--sel);color:var(--ink);font-weight:700}
+.nav .n{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.nav span.off{color:var(--mute)}
+.dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);justify-self:end}
+.dot.half{border-color:var(--acc);background:linear-gradient(90deg,var(--acc) 50%,transparent 50%)}
+.dot.full{border-color:var(--acc);background:var(--acc)}
+.husk{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.husk label{display:block;font-weight:700;color:var(--ink);font-size:14px;margin-bottom:4px}
+.husk textarea{width:100%;min-height:64px;border:0;background:transparent;color:var(--ink);font:italic 15px/1.5 Inter,sans-serif;resize:vertical;padding:0}
+.top{display:none}
+
+.page{padding:clamp(28px,5vw,72px) clamp(16px,5vw,80px) 64px;max-width:1180px}
+.read{max-width:760px}
+.kicker{color:var(--acc);font-weight:700;font-size:15px;margin:0 0 8px}
+.display{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(52px,8vw,104px);line-height:.95;letter-spacing:-.025em}
+.title{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.02em}
+.core{font-size:19px;color:var(--ink);margin:18px 0 0;max-width:60ch}
+.jump{display:flex;flex-wrap:wrap;gap:4px 18px;margin:22px 0 0;padding:12px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.jump a{color:var(--mute);text-decoration:none;font-size:15px}
+.jump a:hover{color:var(--acc)}
+section{padding-top:48px}
+section h2{font-size:24px;font-weight:700;margin-bottom:14px}
+section h3{font-size:18px;font-weight:700;margin:22px 0 6px}
+
+/* index */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.copy{display:flex;align-items:center;gap:14px;width:fit-content;max-width:100%;padding:16px 0;margin-bottom:34px;border:0;border-top:1.5px dashed var(--line);border-bottom:1.5px dashed var(--line);background:none;font-weight:700;font-size:18px;text-align:left}
+.copy i{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:var(--accsoft);color:var(--acc)}
+.search{display:block;width:min(100%,520px);margin-top:30px;padding:10px 2px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px}
+.search::placeholder{color:var(--mute)}
+.plot{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px;aspect-ratio:4/3}
+.plot svg{width:100%;height:100%;display:block}
+.rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;border-top:1px solid var(--line)}
+.rows li{border-bottom:1px solid var(--line)}
+.rows a,.rows span.off{display:grid;grid-template-columns:7.5em 1fr;gap:12px;align-items:baseline;padding:18px 4px;text-decoration:none;color:var(--ink)}
+.rows small{color:var(--mute);font-size:15px;white-space:nowrap}
+.rows b{font-size:19px;line-height:1.3}
+.rows a:hover b{color:var(--acc)}
+.rows span.off b{color:var(--mute);font-weight:600}
+.rows li[hidden]{display:none}
+.chain{margin:0;color:var(--ink);font-size:17px}
+.chain b{color:var(--acc);font-weight:600}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:12px 24px;margin-top:36px;border-radius:12px;background:var(--acc);color:light-dark(#fff,#15142a);font-weight:600;text-decoration:none}
+
+/* topic pages */
+.figcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,2.5vw,24px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.fig{position:relative;height:clamp(260px,28vw,340px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.nums small{display:block;color:var(--mute);font-size:13px}
+.nums b{font-size:26px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.ctl output{font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl input{width:100%;accent-color:var(--acc);margin:4px 0 12px;height:28px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#15142a)}
+ol.parts{padding-left:22px;margin:0}
+ol.parts li{margin-bottom:12px}
+ol.parts li::marker{color:var(--acc);font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.list li b{display:block}
+.list li small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.list.exam li{display:grid;grid-template-columns:8em 1fr auto;gap:4px 16px;align-items:baseline}
+.list.exam time{color:var(--mute);font-size:15px;white-space:nowrap}
+.list.exam span:last-child{white-space:nowrap;font-size:15px}
+.ana dt{font-weight:700;margin-top:10px}
+.ana dd{margin:0}
+.fx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.fx li{padding:6px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.fx small{display:block;color:var(--mute);font-size:14px;padding-top:8px}
+.prose h3{font-size:19px;margin:30px 0 8px}
+.prose h3:first-child{margin-top:0}
+.prose p{max-width:68ch}
+.prose ul{padding-left:20px;margin:0 0 12px}
+.real{margin:14px 0 18px;padding:16px 18px;border-left:3px solid var(--acc);background:var(--accsoft);border-radius:0 12px 12px 0}
+.hl{padding:12px 16px;border-radius:10px;background:var(--accsoft);font-weight:500}
+.real>b:first-child{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.real p:last-child{margin-bottom:0}
+.walk{counter-reset:s;list-style:none;padding:0;margin:0}
+.walk>li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.walk>li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px}
+.walk>li p{margin:4px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filters button{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.deck{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--card)}
+.deck .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:14px}
+.deck .tag{color:var(--acc);font-weight:600}
+.deck .fc{display:none;min-height:150px}
+.deck .fc.cur{display:block}
+.deck .q{font-size:22px;font-weight:600;line-height:1.35}
+.deck .a{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.deck.open .a{display:block}
+.deck .an{margin-top:10px;color:var(--mute);font-style:italic}
+.deck .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.deck .acts .sp{flex:1}
+.deck .fc.known .q::after{content:" ✓";color:var(--ok)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0}
+.codehd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 8px}
+.codehd h3{margin:0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
+.pager a,.pager span{text-decoration:none;color:var(--ink);font-weight:600}
+.pager small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.pager :last-child{text-align:right}
+.pager span{color:var(--mute)}
+.katex{font-size:1.05em}
+.mapbox{border:1px solid var(--line);border-radius:24px;padding:16px;overflow-x:auto;margin-top:8px}
+.map{display:block;width:100%;min-width:720px;height:auto}
+.map .nt{font:600 16px Inter,sans-serif;fill:var(--ink)}
+.map .ns{font:13px Inter,sans-serif;fill:var(--mute)}
+.map .el{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.map a:hover rect{stroke-width:3}
+.which{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.which li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.which a{font-weight:600;white-space:nowrap;text-decoration:none}
+.dist{padding-top:36px}
+.dist h3{font-size:22px;margin:0 0 8px}
+.mom{width:auto;margin:6px 0 12px}
+.mom th{padding-right:24px;white-space:nowrap}
+
+@media(max-width:1100px){.hero{grid-template-columns:1fr}.plot{max-width:440px}.figcard{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .top{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;padding:10px 16px;background:var(--side);border-bottom:1px solid var(--line)}
+  .top a{color:var(--ink);text-decoration:none;font-weight:700}
+  .side{position:fixed;inset:0 auto 0 0;width:min(86vw,320px);z-index:30;transform:translateX(-105%);transition:transform .25s ease;box-shadow:0 0 0 100vmax transparent}
+  body.menu .side{transform:none;box-shadow:0 0 0 100vmax rgba(10,10,20,.35)}
+  .rows{grid-template-columns:1fr}
+}
+@media(max-width:600px){.list.exam li{grid-template-columns:1fr auto}.list.exam li span:nth-child(2){grid-column:1/-1}.rows a,.rows span.off{grid-template-columns:6em 1fr}}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
+
+</style>
+</head>
+<body data-topic="6">
+<div class="top"><a href="../index.html">TMA4245</a><button class="btn" id="menuBtn" aria-expanded="false" aria-controls="side">Meny</button></div>
+<div class="shell">
+<aside class="side" id="side" aria-label="Meny"><div class="brand"><a href="../index.html">TMA4245</a><a class="find" href="../index.html#sok" aria-label="Søk i temaene"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a></div><small>Statistikk</small><p class="grp">Temaer</p><ul class="nav"><li><a href="../tema/1.html" data-topic="1" data-cards="12"><span class="n">1</span><span>Hendelser og sannsynlighet</span><span class="dot"></span></a></li><li><a href="../tema/2.html" data-topic="2" data-cards="10"><span class="n">2</span><span>Stokastiske variabler og fordelinger</span><span class="dot"></span></a></li><li><a href="../tema/3.html" data-topic="3" data-cards="9"><span class="n">3</span><span>Stokastisk simulering</span><span class="dot"></span></a></li><li><a href="../tema/4.html" data-topic="4" data-cards="10"><span class="n">4</span><span>Forventningsverdi og varians</span><span class="dot"></span></a></li><li><a href="../tema/5.html" data-topic="5" data-cards="10"><span class="n">5</span><span>Viktige diskrete fordelinger</span><span class="dot"></span></a></li><li><a href="../tema/6.html" data-topic="6" data-cards="10" aria-current="page"><span class="n">6</span><span>Viktige kontinuerlige fordelinger</span><span class="dot"></span></a></li><li><span class="off" title="Kommer"><span class="n">7</span><span>Funksjoner av stokastiske variabler</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">8</span><span>Parameterestimering</span><span></span></span></li><li><span class="off" title="Kommer"><span class="n">9</span><span>Konfidens- og prediksjonsintervall</span><span></span></span></li><li><a href="../tema/10.html" data-topic="10" data-cards="16"><span class="n">10</span><span>Hypotesetesting</span><span class="dot"></span></a></li><li><span class="off" title="Kommer"><span class="n">11</span><span>Enkel lineær regresjon</span><span></span></span></li></ul><p class="grp">Mer</p><ul class="nav"><li><a href="../fordelinger.html"><span class="n"></span><span>Fordelinger</span><span></span></a></li><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/eksamenssett"><span class="n"></span><span>Tidligere eksamener ↗</span><span></span></a></li><li><a href="https://wiki.math.ntnu.no/tma4245/2026v/matrise"><span class="n"></span><span>Emnematrisa ↗</span><span></span></a></li></ul><div class="husk"><label for="husk">Husk</label><textarea id="husk" placeholder="Noe du må huske? Skriv det her."></textarea></div></aside>
+<main class="page">
+<div class="read"><p class="kicker">Tema 6 · Uke 6–7</p><h1 class="title">Viktige kontinuerlige fordelinger</h1><p class="core">Normal, eksponensial, gamma, kjikvadrat og t. Normalfordelingen regner du med via standardisering. De andre henger sammen gjennom Poissonprosessen og summer av kvadrater.</p>
+<nav class="jump" aria-label="På denne siden"><a href="#forklaring">Forklaring</a><a href="#steg">Steg for steg</a><a href="#formler">Formler</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#pensum">Pensum</a></nav>
+
+<section id="forklaring" class="prose">
+<h2>Forklaring</h2>
+<p>Tettheter, forventninger og MGF-er står på <a href="../fordelinger.html">fordelingssiden</a>. Her ser vi på hvordan du regner med fordelingene og kjenner dem igjen.</p>
+
+<h3>Normalfordelingen og standardisering</h3>
+<p>Alle normalfordelinger er samme kurve, bare flyttet og strukket. Trekker du fra $\mu$ og deler på $\sigma$, får du standardnormalen $Z \sim N(0, 1)$. Den er tabulert som $\Phi(z) = P(Z \le z)$, så alle sannsynligheter går via $\Phi$.</p>
+<p class="hl">$P(X \le x) = \Phi\big((x - \mu)/\sigma\big)$. Kurven er symmetrisk, så $\Phi(-z) = 1 - \Phi(z)$.</p>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 1a</b><p>$X \sim N(2, 9)$, så $\sigma = 3$. Da er $P(X &gt; 5) = 1 - \Phi\big((5 - 2)/3\big) = 1 - \Phi(1) \approx 0{,}159$. Husk at $N(2, 9)$ oppgir variansen, ikke standardavviket.</p></div>
+
+<h3>Kvantiler</h3>
+<p>Spør oppgaven etter en grense $c$, går du baklengs: finn $z$ i tabellen og regn $c = \mu + z\sigma$. I Walpole og formelheftet er $z_\alpha$ den øvre $\alpha$-kvantilen, altså $P(Z &gt; z_\alpha) = \alpha$. For eksempel er $z_{0{,}025} = 1{,}96$ og $z_{0{,}01} = 2{,}326$.</p>
+<div class="real"><b>Ekte eksempel: desember 2024, oppg. 3a</b><p>En skitur tar $X \sim N(10;\ 0{,}5^2)$ minutter. $P(X &lt; 9) = \Phi(-2) \approx 0{,}023$. Grensen $c$ med $P(X &gt; c) = 0{,}99$ ligger langt nede til venstre: $c = 10 - 2{,}326 \cdot 0{,}5 \approx 8{,}84$.</p></div>
+
+<h3>Eksponensial: ventetid uten hukommelse</h3>
+<p>Ventetiden til neste hendelse i en Poissonprosess er eksponensial. Den er hukommelsesløs: har du ventet en stund, er resten av ventetiden fordelt akkurat som fra start. Fordelingsfunksjonen $F(x) = 1 - e^{-x/\beta}$ er så enkel at du nesten alltid kan regne direkte med den.</p>
+<div class="real"><b>Ekte eksempel: desember 2024, oppg. 2</b><p>Levetiden til en lyspære er eksponensial med forventning 1. $P(X &lt; 3) = 1 - e^{-3} \approx 0{,}950$. Medianen løser $1 - e^{-m} = 0{,}5$, så $m = \ln 2 \approx 0{,}693$, lavere enn forventningen fordi fordelingen har lang hale mot høyre.</p></div>
+
+<h3>Gamma og kjikvadrat</h3>
+<p>Gamma er ventetiden til den $\alpha$-te hendelsen, eller summen av $\alpha$ eksponensialer. Kjikvadrat med $\nu$ frihetsgrader er en gammafordeling med $\alpha = \nu/2$ og $\beta = 2$. Den oppstår som summen av $\nu$ kvadrerte standardnormaler, og som $(n-1)S^2/\sigma^2$ for normalfordelte data.</p>
+<p class="hl">$\chi^2_2$ har tetthet $\frac12 e^{-y/2}$ og fordelingsfunksjon $1 - e^{-y/2}$. Ser du $1 - e^{-y/2}$ i en oppgave, har du funnet en $\chi^2_2$.</p>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 9b</b><p>Med $F_X(x) = 1 - e^{-zx^2/\theta}$ og $Y = 2zX^2/\theta$ blir $F_Y(y) = P\big(X \le \sqrt{\theta y/(2z)}\big) = 1 - e^{-y/2}$. Altså er $Y \sim \chi^2_2$, og da er $E[Y] = 2$, som gir $E[X^2] = \theta/z$.</p></div>
+
+<h3>t-fordelingen</h3>
+<p>Når du standardiserer et gjennomsnitt med $S$ i stedet for $\sigma$, blir resultatet t-fordelt med $n - 1$ frihetsgrader. Den er symmetrisk som normalfordelingen, men har tyngre haler fordi $S$ også varierer. Med mange frihetsgrader er den nesten lik $N(0, 1)$.</p>
+</section>
+
+<section id="steg">
+<h2>Steg for steg: en normalsannsynlighet</h2>
+<ol class="walk">
+<li><div><b>Finn $\mu$ og $\sigma$</b><p>Er variansen oppgitt, ta kvadratroten. Er det en sum eller differanse, regn ut forventning og varians først.</p></div></li>
+<li><div><b>Standardiser</b><p>$z = (x - \mu)/\sigma$.</p></div></li>
+<li><div><b>Skriv om til $\Phi$</b><p>$P(X \le x) = \Phi(z)$, $P(X &gt; x) = 1 - \Phi(z)$, og $P(a &lt; X &lt; b) = \Phi(z_b) - \Phi(z_a)$.</p></div></li>
+<li><div><b>Slå opp</b><p>Bruk symmetrien $\Phi(-z) = 1 - \Phi(z)$ hvis tabellen bare har positive verdier.</p></div></li>
+</ol>
+</section>
+
+<section id="formler">
+<h2>Formler</h2>
+<ul class="fx">
+<li><small>Standardisering</small>$$Z = \frac{X - \mu}{\sigma} \sim N(0, 1),\qquad P(X \le x) = \Phi\!\left(\frac{x - \mu}{\sigma}\right)$$</li>
+<li><small>Eksponensial</small>$$F(x) = 1 - e^{-x/\beta},\quad E = \beta,\quad \text{median} = \beta\ln 2$$</li>
+<li><small>Gamma og kjikvadrat</small>$$\text{Gamma}(\alpha, \beta):\ E = \alpha\beta,\ \text{Var} = \alpha\beta^2,\qquad \chi^2_\nu = \text{Gamma}(\nu/2,\ 2)$$</li>
+<li><small>Utvalgsfordelinger for normalfordelte data</small>$$\frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1},\qquad \frac{\bar X - \mu}{S/\sqrt n} \sim t_{n-1}$$</li>
+</ul>
+</section>
+
+<section id="fallgruver">
+<h2>Fallgruver</h2>
+<ul class="list">
+<li><b>Varians tolket som standardavvik</b>$N(2, 9)$ betyr $\sigma^2 = 9$ og $\sigma = 3$.</li>
+<li><b>Feil forventning for $X - Y$</b>$E[X - Y] = 2 - (-1) = 3$, og $\text{Var}(X - Y) = 9 + 16 = 25$, så $P(X - Y &lt; 6) = \Phi(0{,}6) \approx 0{,}726$.<small>Mai 2026, oppg. 1b</small></li>
+<li><b>Hoppet over transformasjonen</b>For å vise at $Y$ er $\chi^2_2$, regn ut $F_Y(y) = P(Y \le y)$ ved å skrive hendelsen om til en hendelse for $X$.<small>Mai 2026, oppg. 9b</small></li>
+<li><b>Feil eksponent i kjikvadrattettheten</b>$f(y) = \frac{y^{\nu/2 - 1}e^{-y/2}}{2^{\nu/2}\Gamma(\nu/2)}$. Med $\nu = 2$ blir det $\frac12 e^{-y/2}$.<small>Mai 2026, oppg. 9b</small></li>
+</ul>
+</section>
+
+<section id="eksamen">
+<h2>Slik spør eksamen</h2>
+<ul class="list exam">
+<li><time>Mai 2026</time><span>Oppg. 1 og 9b: normalsannsynligheter, og vis at $Y$ er $\chi^2_2$</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai26l.pdf">LF</a></span></li>
+<li><time>Des. 2025</time><span>Oppg. 5d: vis kjikvadrat med 2 frihetsgrader</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes25l.pdf">LF</a></span></li>
+<li><time>Aug. 2025</time><span>Oppg. 1 og 7c: normalfordelte variabler, og gamma til kjikvadrat med MGF</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug25l.pdf">LF</a></span></li>
+<li><time>Mai 2025</time><span>Oppg. 1 og 2: normalsannsynligheter</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai25l.pdf">LF</a></span></li>
+<li><time>Des. 2024</time><span>Oppg. 2 og 3a: eksponensial, og normalkvantil</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes24l.pdf">LF</a></span></li>
+</ul>
+</section>
+
+<section id="kort">
+<h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
+<div class="deck">
+<div class="meta"><span class="pos"></span><span class="cnt"></span></div>
+<div class="fc" data-id="t6-1" data-type="teori"><div class="q">Hva betyr $z_\alpha$ i Walpole og formelheftet?</div><div class="a">Den øvre $\alpha$-kvantilen: $P(Z &gt; z_\alpha) = \alpha$. For eksempel er $z_{0{,}025} = 1{,}96$.</div></div>
+<div class="fc" data-id="t6-2" data-type="teori"><div class="q">Hva er sammenhengen mellom gamma og kjikvadrat?</div><div class="a">$\chi^2_\nu$ er $\text{Gamma}(\alpha = \nu/2,\ \beta = 2)$.</div></div>
+<div class="fc" data-id="t6-3" data-type="teori"><div class="q">Hva er eksponentialfordelingen en modell for?</div><div class="a">Ventetiden til neste hendelse i en Poissonprosess, for eksempel levetiden til en komponent uten slitasje.</div></div>
+<div class="fc" data-id="t6-4" data-type="forklaring"><div class="q">Hvorfor holder det med én tabell for alle normalfordelinger?</div><div class="a">Alle normalfordelinger er samme kurve flyttet og strukket. Standardisering fører dem tilbake til $N(0, 1)$.</div></div>
+<div class="fc" data-id="t6-5" data-type="forklaring"><div class="q">Hvorfor er medianen i eksponentialfordelingen lavere enn forventningen?</div><div class="a">Fordelingen har lang hale mot høyre. De få lange ventetidene drar forventningen opp, men påvirker ikke medianen.</div></div>
+<div class="fc" data-id="t6-6" data-type="forklaring"><div class="q">Hvordan kjenner du igjen $\chi^2_2$ i en oppgave?</div><div class="a">Fordelingsfunksjonen blir $1 - e^{-y/2}$, eller tettheten $\frac12 e^{-y/2}$. Det er en eksponentialfordeling med forventning 2.</div></div>
+<div class="fc" data-id="t6-7" data-type="forklaring"><div class="q">Hvorfor har t-fordelingen tyngre haler enn normalfordelingen?</div><div class="a">$S$ er også tilfeldig. Når $S$ tilfeldigvis blir liten, blir brøken stor, og det gir flere ekstreme verdier.</div></div>
+<div class="fc" data-id="t6-8" data-type="formel"><div class="q">$P(X \le x)$ når $X \sim N(\mu, \sigma^2)$?</div><div class="a">$$\Phi\!\left(\frac{x - \mu}{\sigma}\right)$$</div></div>
+<div class="fc" data-id="t6-9" data-type="formel"><div class="q">Tettheten til $\chi^2_\nu$?</div><div class="a">$$f(y) = \frac{y^{\nu/2 - 1}e^{-y/2}}{2^{\nu/2}\,\Gamma(\nu/2)},\quad y &gt; 0$$</div></div>
+<div class="fc" data-id="t6-10" data-type="formel"><div class="q">Fordelingen til $(n-1)S^2/\sigma^2$ for normalfordelte data?</div><div class="a">$$\chi^2_{n-1}$$</div></div>
+<div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
+</div>
+</section>
+
+<section id="pensum">
+<h2>Pensum og videoer</h2>
+<ul class="list">
+<li><b>Walpole, 9. utg.</b>6.1–6.4 og 6.6–6.7. Avsnitt 6.5 (normaltilnærming til binomisk) hører til tema 7.</li>
+<li><b>Temavideoer</b>Normalfordeling. Eksponensialfordeling. Gamma- og kjikvadratfordeling. Student t-fordeling.<small><a href="https://wiki.math.ntnu.no/tma4245/2026v/temavideoer">Videoene på kurswikien</a> · <a href="https://tma4245.math.ntnu.no/viktige-kontinuerlige-fordelinger">Temasiden</a></small></li>
+</ul>
+</section>
+<nav class="pager" aria-label="Forrige og neste tema"><a href="5.html"><small>← Tema 5</small>Viktige diskrete fordelinger</a><span><small>Tema 7 →</small>Funksjoner av stokastiske variabler (kommer)</span></nav></div>
+</main>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const KEY='tma4245-kort';
+let known=get(KEY,{})||{};
+
+/* status-prikker i sidemenyen */
+function dots(){
+  $$('.nav a[data-topic]').forEach(a=>{
+    const t=a.dataset.topic,n=Number(a.dataset.cards||0),d=a.querySelector('.dot');
+    if(!d||!n)return;
+    const k=Object.keys(known).filter(x=>x.startsWith('t'+t+'-')).length;
+    d.className='dot'+(k>=n?' full':k>0?' half':'');
+    d.title=k+' av '+n+' kort';
+  });
+}
+dots();
+
+/* husk-notat */
+const husk=$('#husk');
+if(husk){husk.value=get('tma4245-husk','');husk.addEventListener('input',()=>put('tma4245-husk',husk.value));}
+
+/* meny på mobil */
+const mb=$('#menuBtn');
+if(mb){
+  mb.addEventListener('click',()=>{const on=document.body.classList.toggle('menu');mb.setAttribute('aria-expanded',on);});
+  document.addEventListener('click',e=>{if(document.body.classList.contains('menu')&&!e.target.closest('.side')&&e.target!==mb){document.body.classList.remove('menu');mb.setAttribute('aria-expanded','false');}});
+}
+
+/* sist besøkte tema */
+const here=document.body.dataset.topic;
+if(here)put('tma4245-sist',here);
+const cont=$('#fortsett');
+if(cont){const s=get('tma4245-sist',null);if(s&&document.querySelector('.rows a[data-topic="'+s+'"]')){cont.href=document.querySelector('.rows a[data-topic="'+s+'"]').getAttribute('href');cont.textContent='Fortsett med tema '+s;}}
+
+/* søk på forsiden */
+const sok=$('#sok');
+if(sok){
+  const run=()=>{const q=sok.value.trim().toLowerCase();$$('.rows li').forEach(li=>{li.hidden=q&&!li.dataset.k.toLowerCase().includes(q);});};
+  sok.addEventListener('input',run);
+  if(location.hash==='#sok')sok.focus();
+}
+
+/* kopier kontekst */
+const ctx=$('#ctx');
+if(ctx){ctx.addEventListener('click',()=>{
+  const t=$('#ctxText').textContent.trim();
+  const lab=ctx.querySelector('span');const old=lab.textContent;
+  const done=m=>{lab.textContent=m;setTimeout(()=>{lab.textContent=old;},1800);};
+  try{navigator.clipboard.writeText(t).then(()=>done('Kopiert'),()=>done('Kunne ikke kopiere'));}catch(e){done('Kunne ikke kopiere');}
+});}
+
+/* kopier kode */
+$$('.copycode').forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.for).textContent;
+  const done=m=>{b.textContent=m;setTimeout(()=>{b.textContent='Kopier';},1500);};
+  try{navigator.clipboard.writeText(t).then(()=>done('Kopiert'),()=>done('Marker og kopier'));}catch(e){done('Marker og kopier');}
+}));
+
+/* flashcards: ett kort om gangen */
+const TYPES={teori:'Teori',forklaring:'Forklaring',formel:'Formel'};
+$$('.deck').forEach(deck=>{
+  const all=[...deck.querySelectorAll('.fc')];
+  if(!all.length)return;
+  let cards=all,i=0;
+  const pos=deck.querySelector('.pos'),cnt=deck.querySelector('.cnt'),show=deck.querySelector('.show');
+  const fl=deck.previousElementSibling&&deck.previousElementSibling.classList.contains('filters')?deck.previousElementSibling:null;
+  if(fl){
+    fl.querySelectorAll('button').forEach(b=>{const f=b.dataset.f;const n=f==='alle'?all.length:all.filter(c=>c.dataset.type===f).length;b.textContent+=' ('+n+')';});
+    fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      const f=b.dataset.f;cards=f==='alle'?all:all.filter(c=>c.dataset.type===f);i=0;paint();});
+  }
+  function paint(){
+    all.forEach(c=>{c.classList.toggle('cur',c===cards[i]);c.classList.toggle('known',!!known[c.dataset.id]);});
+    deck.classList.remove('open');show.textContent='Vis svar';
+    const ty=TYPES[cards[i].dataset.type]||'';
+    pos.innerHTML=(ty?'<span class="tag">'+ty+'</span> · ':'')+'kort '+(i+1)+' av '+cards.length;
+    cnt.textContent=all.filter(c=>known[c.dataset.id]).length+' av '+all.length+' kan du';
+  }
+  const step=d=>{i=(i+d+cards.length)%cards.length;paint();};
+  deck.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const a=b.dataset.a,id=cards[i].dataset.id;
+    if(a==='show'){const on=deck.classList.toggle('open');show.textContent=on?'Skjul svar':'Vis svar';}
+    else if(a==='yes'){known[id]=1;put(KEY,known);dots();step(1);}
+    else if(a==='no'){delete known[id];put(KEY,known);dots();step(1);}
+    else if(a==='prev')step(-1);
+    else if(a==='next')step(1);
+  });
+  paint();
+});
+}
+
+</script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','output','svg']});"></script>
+</body>
+</html>

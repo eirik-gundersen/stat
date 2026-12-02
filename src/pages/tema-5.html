@@ -1,0 +1,109 @@
+<p class="core">Binomisk, geometrisk, negativ binomisk og Poisson. Det viktigste er å kjenne igjen hvilken situasjon du står i. Formlene følger da av seg selv.</p>
+<nav class="jump" aria-label="På denne siden"><a href="#forklaring">Forklaring</a><a href="#steg">Kjenn igjen fordelingen</a><a href="#formler">Formler</a><a href="#python">Python</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#pensum">Pensum</a></nav>
+
+<section id="forklaring" class="prose">
+<h2>Forklaring</h2>
+<p>Alle formler, forventninger og MGF-er står samlet på <a href="../fordelinger.html">fordelingssiden</a>, sammen med et kart over hvordan fordelingene henger sammen. Her forklarer vi hvor formlene kommer fra og når du bruker dem.</p>
+
+<h3>Binomisk: hvor kommer formelen fra?</h3>
+<p>Tenk deg $n$ uavhengige forsøk med samme suksessannsynlighet $p$. Én bestemt rekkefølge med $x$ suksesser og $n - x$ fiaskoer har sannsynlighet $p^x q^{n-x}$. Det finnes $\binom{n}{x}$ måter å plassere suksessene på, og alle har samme sannsynlighet. Derfor er $P(X = x) = \binom{n}{x} p^x q^{n-x}$.</p>
+<p class="hl">Fire krav: fast antall forsøk, to utfall, samme $p$, og uavhengighet. Trekker du uten tilbakelegging fra en liten populasjon, er forsøkene ikke uavhengige, og da er det ikke binomisk.</p>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 2</b><p>200 supportere ror hver med sannsynlighet 0,99. Antallet som ikke ror er $\text{Bin}(200;\ 0{,}01)$ med forventning 2. Sannsynligheten for at minst én ikke ror er $1 - 0{,}99^{200} \approx 0{,}866$.</p></div>
+
+<h3>Geometrisk og negativ binomisk</h3>
+<p>Den geometriske fordelingen teller forsøk til første suksess. For at første suksess skal komme i forsøk $x$, må de $x - 1$ første være fiaskoer: $P(X = x) = q^{x-1}p$. Den negative binomiske teller forsøk til $k$-te suksess. Det siste forsøket må være en suksess, og de $k - 1$ andre suksessene kan ligge hvor som helst blant de $x - 1$ første. Det gir faktoren $\binom{x-1}{k-1}$.</p>
+<div class="real"><b>Eksempel: terningkast</b><p>Antall kast til første sekser er geometrisk med $p = 1/6$ og forventning 6. Antall kast til tredje sekser er negativ binomisk med forventning 18.</p></div>
+
+<h3>Poissonprosessen</h3>
+<p>Mange tellinger skjer i tid eller rom: mål i en kamp, påkjørsler på en vei, telefoner til en sentral. Er raten $\lambda$ konstant, og er antallene i tidsrom som ikke overlapper uavhengige, har du en Poissonprosess. Antallet i et tidsrom av lengde $t$ er da Poisson med $\mu = \lambda t$. Dobler du tidsrommet, dobles $\mu$.</p>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 4a</b><p>Mål for lag A er $\text{Poisson}(1{,}2)$ og for lag B $\text{Poisson}(0{,}4)$, uavhengig. Antakelsene er konstant scoringsrate gjennom kampen og uavhengige antall i ulike deler av kampen. Da er $P(2\text{–}1) = e^{-1{,}2}\frac{1{,}2^2}{2} \cdot e^{-0{,}4}\,0{,}4 \approx 0{,}058$.</p></div>
+<div class="real"><b>Ekte eksempel: mai 2024, oppg. 3a</b><p>Summen av uavhengige Poisson-variabler er Poisson. Med $X \sim \text{Poisson}(3)$ og $Y \sim \text{Poisson}(2)$ er $X + Y \sim \text{Poisson}(5)$, så $P(X + Y \le 5) \approx 0{,}616$.</p></div>
+
+<h3>Poisson som tilnærming til binomisk</h3>
+<p>Når $n$ er stor og $p$ liten, er det mange sjanser, men hver er sjelden. Da betyr bare det forventede antallet $np$ noe, og $\text{Bin}(n, p) \approx \text{Poisson}(np)$.</p>
+<div class="real"><b>Ekte eksempel: konten august 2026, oppg. 2c</b><p>Med $n = 200$ og $p = 0{,}01$ gir $\text{Poisson}(2)$ sannsynligheten $1 - e^{-2} \approx 0{,}865$, nesten det samme som det eksakte $0{,}866$.</p></div>
+
+<h3>Betinget på at noe har skjedd</h3>
+<p>Betingede sannsynligheter regnes på samme måte for fordelinger som for hendelser.</p>
+<div class="real"><b>Ekte eksempel: desember 2024, oppg. 1a</b><p>Med $X \sim \text{Poisson}(3)$ er $P(X \le 3) \approx 0{,}647$. Gitt at $X &gt; 0$ blir det $\frac{P(X \le 3) - P(X = 0)}{1 - P(X = 0)} \approx 0{,}629$.</p></div>
+</section>
+
+<section id="steg">
+<h2>Kjenn igjen fordelingen</h2>
+<ol class="walk">
+<li><div><b>Hva teller du?</b><p>Suksesser, forsøk eller hendelser i tid? Det avgjør familien.</p></div></li>
+<li><div><b>Fast antall forsøk?</b><p>Ja: binomisk. Teller du forsøk til første eller $k$-te suksess: geometrisk eller negativ binomisk.</p></div></li>
+<li><div><b>Hendelser i et tidsrom med konstant rate?</b><p>Poisson med $\mu = \lambda t$. Skaler $\mu$ med lengden på tidsrommet.</p></div></li>
+<li><div><b>Skriv antakelsene</b><p>Uavhengighet og konstant $p$ eller $\lambda$ gir ofte egne poeng på eksamen.</p></div></li>
+</ol>
+</section>
+
+<section id="formler">
+<h2>Formler</h2>
+<ul class="fx">
+<li><small>Binomisk</small>$$P(X = x) = \binom{n}{x}p^x q^{n-x},\quad E = np,\quad \text{Var} = npq$$</li>
+<li><small>Geometrisk</small>$$P(X = x) = q^{x-1}p,\quad E = \frac1p,\quad \text{Var} = \frac{q}{p^2}$$</li>
+<li><small>Negativ binomisk</small>$$P(X = x) = \binom{x-1}{k-1}p^k q^{x-k},\quad E = \frac{k}{p},\quad \text{Var} = \frac{kq}{p^2}$$</li>
+<li><small>Poisson</small>$$P(X = x) = e^{-\mu}\frac{\mu^x}{x!},\quad \mu = \lambda t,\quad E = \text{Var} = \mu$$</li>
+</ul>
+</section>
+
+<section id="python">
+<h2>Python</h2>
+<div class="codehd"><h3>Sannsynligheter med scipy</h3><button class="btn copycode" data-for="q1">Kopier</button></div>
+<pre id="q1"><code>from scipy import stats
+
+stats.binom.pmf(0, 200, 0.01)          # P(X = 0) for Bin(200, 0.01)
+1 - stats.binom.pmf(0, 200, 0.01)      # minst én: 0.866
+stats.poisson.cdf(5, 5)                # P(X + Y &lt;= 5) for Poisson(5): 0.616
+stats.binom.sf(11, 16, 0.5)            # P(X &gt;= 12) = P(X &gt; 11): 0.038
+stats.geom.mean(1/6)                   # forventet antall kast: 6</code></pre>
+</section>
+
+<section id="fallgruver">
+<h2>Fallgruver</h2>
+<ul class="list">
+<li><b>«Minst én» uten komplement</b>Svaret $0{,}01$ var sannsynligheten for én bestemt person. Minst én av 200 er $1 - 0{,}99^{200}$.<small>Konten august 2026, oppg. 2a</small></li>
+<li><b>Hoppet over Poisson-tilnærmingen</b>Når $n$ er stor og $p$ liten, sett $\mu = np$ og bruk $1 - e^{-\mu}$.<small>Konten august 2026, oppg. 2c</small></li>
+<li><b>Manglende antakelser</b>Skriv konstant rate og uavhengighet når du begrunner en Poisson-modell. Det gir poeng for seg.<small>Konten august 2026, oppg. 4a</small></li>
+<li><b>Feil summasjonsgrenser</b>$P(X &gt; Y) = \sum_{x=1}^{\infty}\sum_{y=0}^{x-1}P(X = x)P(Y = y)$. Sensor trakk for feil grenser.<small>Konten august 2026, oppg. 4b</small></li>
+</ul>
+</section>
+
+<section id="eksamen">
+<h2>Slik spør eksamen</h2>
+<ul class="list exam">
+<li><time>Aug. 2026</time><span>Oppg. 2 og 4: binomisk, Poisson-tilnærming og Poisson-mål</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug26l.pdf">LF</a></span></li>
+<li><time>Des. 2025</time><span>Oppg. 7: Poisson-modell for viltpåkjørsler</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes25l.pdf">LF</a></span></li>
+<li><time>Aug. 2025</time><span>Oppg. 3: to uavhengige Poisson-variabler</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug25l.pdf">LF</a></span></li>
+<li><time>Des. 2024</time><span>Oppg. 1: Poisson og null-trunkert Poisson</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes24l.pdf">LF</a></span></li>
+<li><time>Mai 2024</time><span>Oppg. 3: sum av Poisson og Poissonprosess</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai24b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai24l.pdf">LF</a></span></li>
+</ul>
+</section>
+
+<section id="kort">
+<h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
+<div class="deck">
+<div class="meta"><span class="pos"></span><span class="cnt"></span></div>
+<div class="fc" data-id="t5-1" data-type="teori"><div class="q">Hvilke fire krav gjør en situasjon binomisk?</div><div class="a">Fast antall forsøk, to utfall i hvert, samme $p$ hver gang, og uavhengige forsøk.</div></div>
+<div class="fc" data-id="t5-2" data-type="teori"><div class="q">Hva teller den geometriske og den negativ binomiske fordelingen?</div><div class="a">Geometrisk: antall forsøk til første suksess. Negativ binomisk: antall forsøk til $k$-te suksess.</div></div>
+<div class="fc" data-id="t5-3" data-type="teori"><div class="q">Hva er antakelsene bak en Poissonprosess?</div><div class="a">Konstant rate $\lambda$, og uavhengige antall i tidsrom som ikke overlapper.<div class="an">Regndråper på et tak: like tett hele tiden, og hvert minutt uavhengig av det forrige.</div></div></div>
+<div class="fc" data-id="t5-4" data-type="forklaring"><div class="q">Hvor kommer $\binom{n}{x}$ fra i binomisk?</div><div class="a">Hver rekkefølge med $x$ suksesser har sannsynlighet $p^x q^{n-x}$, og det finnes $\binom{n}{x}$ slike rekkefølger.</div></div>
+<div class="fc" data-id="t5-5" data-type="forklaring"><div class="q">Hvorfor tilnærmer Poisson binomisk når $n$ er stor og $p$ liten?</div><div class="a">Med mange sjanser som hver er sjeldne, er det bare forventet antall $np$ som betyr noe.</div></div>
+<div class="fc" data-id="t5-6" data-type="forklaring"><div class="q">Hvordan endres $\mu$ i Poisson når tidsrommet dobles?</div><div class="a">Den dobles, fordi $\mu = \lambda t$. Påkjørsler over to år har dobbelt så høy $\mu$ som over ett.</div></div>
+<div class="fc" data-id="t5-7" data-type="formel"><div class="q">Binomisk punktsannsynlighet, forventning og varians?</div><div class="a">$$\binom{n}{x}p^x q^{n-x},\quad E = np,\quad \text{Var} = npq$$</div></div>
+<div class="fc" data-id="t5-8" data-type="formel"><div class="q">Poisson punktsannsynlighet, forventning og varians?</div><div class="a">$$e^{-\mu}\frac{\mu^x}{x!},\quad E = \text{Var} = \mu$$</div></div>
+<div class="fc" data-id="t5-9" data-type="formel"><div class="q">Geometrisk punktsannsynlighet og forventning?</div><div class="a">$$q^{x-1}p,\quad E = 1/p$$</div></div>
+<div class="fc" data-id="t5-10" data-type="formel"><div class="q">Fordelingen til $X + Y$ når $X \sim \text{Poisson}(\mu_1)$ og $Y \sim \text{Poisson}(\mu_2)$ er uavhengige?</div><div class="a">$$X + Y \sim \text{Poisson}(\mu_1 + \mu_2)$$</div></div>
+<div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
+</div>
+</section>
+
+<section id="pensum">
+<h2>Pensum og videoer</h2>
+<ul class="list">
+<li><b>Walpole, 9. utg.</b>5.1–5.2 og 5.4–5.6.</li>
+<li><b>Temavideoer</b>Introduksjon til diskrete og kontinuerlige fordelinger. Binomisk fordeling. Geometrisk og negativ binomisk fordeling. Poissonprosess og poissonfordeling. Poissonfordeling som tilnærming til binomisk fordeling.<small><a href="https://wiki.math.ntnu.no/tma4245/2026v/temavideoer">Videoene på kurswikien</a> · <a href="https://tma4245.math.ntnu.no/viktige-diskrete-fordelinger">Temasiden</a></small></li>
+</ul>
+</section>

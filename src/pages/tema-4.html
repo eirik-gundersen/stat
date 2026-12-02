@@ -1,0 +1,102 @@
+<p class="core">Forventningen er tyngdepunktet i fordelingen, og variansen måler spredningen rundt det. Regnereglene for summer er blant de mest brukte verktøyene i hele emnet.</p>
+<nav class="jump" aria-label="På denne siden"><a href="#forklaring">Forklaring</a><a href="#steg">Steg for steg</a><a href="#formler">Formler</a><a href="#fallgruver">Fallgruver</a><a href="#eksamen">Eksamen</a><a href="#kort">Flashcards</a><a href="#pensum">Pensum</a></nav>
+
+<section id="forklaring" class="prose">
+<h2>Forklaring</h2>
+
+<h3>Forventningsverdi</h3>
+<p>$E[X]$ er gjennomsnittet du får i det lange løp hvis du gjentar forsøket mange ganger. Du vekter hver verdi med sannsynligheten: $E[X] = \sum x\,f(x)$, eller $\int x\,f(x)\,dx$ for kontinuerlige variabler.</p>
+<div class="real"><b>Analogi: vippehuska</b><p>Legg sannsynlighetsmassen ut langs en planke. Forventningen er punktet der planken balanserer. Et langt utliggende punkt trekker balansen mot seg selv om det har liten masse.</p></div>
+
+<h3>Forventningen til en funksjon</h3>
+<p>Vil du ha $E[g(X)]$, trenger du ikke fordelingen til $g(X)$. Du vekter $g(x)$ med fordelingen til $X$: $E[g(X)] = \sum g(x)\,f(x)$. Vanligvis er $E[g(X)] \ne g(E[X])$. For eksempel er $E[X^2]$ større enn $(E[X])^2$ når $X$ varierer.</p>
+
+<h3>Varians og standardavvik</h3>
+<p>Variansen er forventet kvadrert avstand fra forventningen: $\text{Var}(X) = E[(X - \mu)^2]$. Den er lettest å regne som $E[X^2] - \mu^2$. Standardavviket $\sigma = \sqrt{\text{Var}(X)}$ har samme enhet som $X$, og er det du tolker.</p>
+
+<h3>Lineære funksjoner</h3>
+<p>Flytter du alle verdier med $b$, flytter forventningen seg like mye, men spredningen er den samme. Skalerer du med $a$, skaleres standardavviket med $|a|$ og variansen med $a^2$.</p>
+<p class="hl">$E[aX + b] = aE[X] + b$ og $\text{Var}(aX + b) = a^2\,\text{Var}(X)$.</p>
+
+<h3>Kovarians og korrelasjon</h3>
+<p>Kovariansen måler om to variabler pleier å ligge over snittet samtidig: $\text{Cov}(X, Y) = E[XY] - E[X]E[Y]$. Korrelasjonen $\rho = \text{Cov}(X, Y)/(\sigma_X \sigma_Y)$ er den samme målestokken gjort enhetsløs, mellom $-1$ og $1$. Uavhengige variabler har kovarians 0, men kovarians 0 betyr ikke nødvendigvis uavhengighet. Korrelasjon måler bare lineær sammenheng.</p>
+
+<h3>Summer og lineærkombinasjoner</h3>
+<p>Forventningen til en sum er alltid summen av forventningene, også når variablene er avhengige. For variansen må du ta med kovariansen. Er variablene uavhengige, faller den bort.</p>
+<p class="hl">$\text{Var}(aX + bY) = a^2\text{Var}(X) + b^2\text{Var}(Y) + 2ab\,\text{Cov}(X, Y)$. For uavhengige variabler er $\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y)$: usikkerheten legges alltid sammen.</p>
+<div class="real"><b>Ekte eksempel: august 2025, oppg. 2</b><p>$E[X] = 1$, $E[Y] = -1$, $\text{Var}(X) = 4$, $\text{Var}(Y) = 3$ og $\text{Cov}(X, Y) = -2$. Da er $E[X - Y] = 2$ og $\text{Var}(X - Y) = 4 + 3 - 2(-2) = 11$, mens $\text{Var}(X + Y) = 4 + 3 + 2(-2) = 3$. Negativ kovarians gjør summen mer stabil og differansen mer variabel.</p></div>
+<div class="real"><b>Ekte eksempel: mai 2026, oppg. 9c</b><p>Med ulike konstanter $z_i$ og $E[z_iX_i^2] = \theta$ er $E\big[\frac1n \sum z_iX_i^2\big] = \frac1n \sum \theta = \theta$. Konstantene står inne i summen, så du må ta forventningen ledd for ledd og ikke behandle alle $z_i$ som like.</p></div>
+
+<h3>Gjennomsnittet</h3>
+<p>For $n$ uavhengige observasjoner med forventning $\mu$ og varians $\sigma^2$ er $E[\bar X] = \mu$ og $\text{Var}(\bar X) = \sigma^2/n$. Gjennomsnittet treffer i snitt riktig, og usikkerheten krymper med $\sqrt n$. Dette er grunnen til at flere observasjoner gir smalere konfidensintervaller.</p>
+</section>
+
+<section id="steg">
+<h2>Steg for steg: forventning og varians til en lineærkombinasjon</h2>
+<ol class="walk">
+<li><div><b>Skriv uttrykket som en sum</b><p>For eksempel $W = 2X - 3Y + 1$, med $a = 2$, $b = -3$ og konstant $1$.</p></div></li>
+<li><div><b>Forventningen ledd for ledd</b><p>$E[W] = 2E[X] - 3E[Y] + 1$. Konstanten blir med.</p></div></li>
+<li><div><b>Variansen med kvadrerte koeffisienter</b><p>$\text{Var}(W) = 4\text{Var}(X) + 9\text{Var}(Y) + 2 \cdot 2 \cdot (-3)\,\text{Cov}(X, Y)$. Konstanten forsvinner.</p></div></li>
+<li><div><b>Sjekk uavhengighet</b><p>Er $X$ og $Y$ uavhengige, er kovariansleddet null.</p></div></li>
+</ol>
+</section>
+
+<section id="formler">
+<h2>Formler</h2>
+<ul class="fx">
+<li><small>Forventning</small>$$E[X] = \sum_x x\,f(x) \quad\text{eller}\quad \int x\,f(x)\,dx,\qquad E[g(X)] = \sum_x g(x)\,f(x)$$</li>
+<li><small>Varians</small>$$\text{Var}(X) = E[(X - \mu)^2] = E[X^2] - \mu^2$$</li>
+<li><small>Lineær transformasjon</small>$$E[aX + b] = aE[X] + b,\qquad \text{Var}(aX + b) = a^2\,\text{Var}(X)$$</li>
+<li><small>Kovarians og korrelasjon</small>$$\text{Cov}(X, Y) = E[XY] - E[X]E[Y],\qquad \rho = \frac{\text{Cov}(X, Y)}{\sigma_X \sigma_Y}$$</li>
+<li><small>Lineærkombinasjon</small>$$\text{Var}(aX + bY) = a^2\text{Var}(X) + b^2\text{Var}(Y) + 2ab\,\text{Cov}(X, Y)$$</li>
+<li><small>Gjennomsnitt av $n$ uavhengige</small>$$E[\bar X] = \mu,\qquad \text{Var}(\bar X) = \frac{\sigma^2}{n}$$</li>
+</ul>
+</section>
+
+<section id="fallgruver">
+<h2>Fallgruver</h2>
+<ul class="list">
+<li><b>Fortegnsfeil i $E[X - Y]$</b>Med $E[X] = 2$ og $E[Y] = -1$ er $E[X - Y] = 3$, ikke 1. Variansen er $9 + 16 = 25$.<small>Mai 2026, oppg. 1b</small></li>
+<li><b>Varians av en differanse</b>$\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y)$ for uavhengige. Ikke trekk fra, og ikke kvadrer forventningene.<small>Sensorveiledningen, august 2026</small></li>
+<li><b>$\sigma$ i stedet for $\sigma/\sqrt n$</b>Standardavviket til $\bar X$ er $\sigma/\sqrt n$. Med $\sigma$ ble intervallet tre ganger for bredt.<small>Konten august 2026, oppg. 6b</small></li>
+<li><b>Forventning av en sum med ulike vekter</b>$E\big[\sum z_iX_i^2\big] = \sum z_iE[X_i^2]$. Ikke trekk ut én felles $z$, og ikke ta forventningen av teller og nevner hver for seg.<small>Mai 2026, oppg. 9c</small></li>
+</ul>
+</section>
+
+<section id="eksamen">
+<h2>Slik spør eksamen</h2>
+<ul class="list exam">
+<li><time>Aug. 2026</time><span>Oppg. 4d: forventning og varians til $X - Y$</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug26l.pdf">LF</a></span></li>
+<li><time>Mai 2026</time><span>Oppg. 1 og 9c: $X - Y$, og forventning og varians til to estimatorer</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai26b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai26l.pdf">LF</a></span></li>
+<li><time>Des. 2025</time><span>Oppg. 4: standardavvik og forventning fra en tetthet</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksDes25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksDes25l.pdf">LF</a></span></li>
+<li><time>Aug. 2025</time><span>Oppg. 2: lineærkombinasjoner med kovarians</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksAug25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksAug25l.pdf">LF</a></span></li>
+<li><time>Mai 2025</time><span>Oppg. 2: to uavhengige normalfordelte variabler</span><span><a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/oppg/eksMai25b.pdf">Oppgave</a> · <a href="https://www.math.ntnu.no/emner/TMA4240/eksamen/lsf/eksMai25l.pdf">LF</a></span></li>
+</ul>
+</section>
+
+<section id="kort">
+<h2>Flashcards</h2>
+<div class="filters" role="group" aria-label="Velg korttype"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="teori" aria-pressed="false">Teori</button><button data-f="forklaring" aria-pressed="false">Forklaring</button><button data-f="formel" aria-pressed="false">Formel</button></div>
+<div class="deck">
+<div class="meta"><span class="pos"></span><span class="cnt"></span></div>
+<div class="fc" data-id="t4-1" data-type="teori"><div class="q">Hva betyr forventningsverdien?</div><div class="a">Gjennomsnittet i det lange løp hvis forsøket gjentas mange ganger.<div class="an">Balansepunktet på en planke der sannsynlighetsmassen ligger.</div></div></div>
+<div class="fc" data-id="t4-2" data-type="teori"><div class="q">Hva måler korrelasjonen?</div><div class="a">Hvor sterk den lineære sammenhengen mellom to variabler er, på en skala fra $-1$ til $1$.</div></div>
+<div class="fc" data-id="t4-3" data-type="teori"><div class="q">Betyr kovarians 0 at variablene er uavhengige?</div><div class="a">Nei. Uavhengighet gir kovarians 0, men ikke omvendt. Kovarians fanger bare lineær sammenheng.</div></div>
+<div class="fc" data-id="t4-4" data-type="forklaring"><div class="q">Hvorfor endrer ikke $+b$ variansen?</div><div class="a">Å flytte alle verdiene like mye flytter også forventningen like mye. Avstandene til forventningen er de samme, og variansen måler bare disse avstandene.</div></div>
+<div class="fc" data-id="t4-5" data-type="forklaring"><div class="q">Hvorfor er $\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y)$ for uavhengige?</div><div class="a">Koeffisienten foran $Y$ er $-1$, og den kvadreres til 1. Usikkerheten i to tall legges sammen uansett om du summerer eller trekker fra.</div></div>
+<div class="fc" data-id="t4-6" data-type="forklaring"><div class="q">Hvorfor blir gjennomsnittet sikrere med flere observasjoner?</div><div class="a">$\text{Var}(\bar X) = \sigma^2/n$. Tilfeldige avvik i ulike retninger utligner hverandre, så standardavviket krymper med $\sqrt n$.</div></div>
+<div class="fc" data-id="t4-7" data-type="formel"><div class="q">Varians uttrykt med $E[X^2]$?</div><div class="a">$$\text{Var}(X) = E[X^2] - (E[X])^2$$</div></div>
+<div class="fc" data-id="t4-8" data-type="formel"><div class="q">$\text{Var}(aX + bY)$?</div><div class="a">$$a^2\text{Var}(X) + b^2\text{Var}(Y) + 2ab\,\text{Cov}(X, Y)$$</div></div>
+<div class="fc" data-id="t4-9" data-type="formel"><div class="q">Kovarians?</div><div class="a">$$\text{Cov}(X, Y) = E[XY] - E[X]\,E[Y]$$</div></div>
+<div class="fc" data-id="t4-10" data-type="formel"><div class="q">Forventning og varians til $\bar X$?</div><div class="a">$$E[\bar X] = \mu,\qquad \text{Var}(\bar X) = \frac{\sigma^2}{n}$$</div></div>
+<div class="acts"><button class="btn pri show" data-a="show">Vis svar</button><button class="btn" data-a="yes">Kunne det</button><button class="btn" data-a="no">Øv igjen</button><span class="sp"></span><button class="btn" data-a="prev" aria-label="Forrige kort">←</button><button class="btn" data-a="next" aria-label="Neste kort">→</button></div>
+</div>
+</section>
+
+<section id="pensum">
+<h2>Pensum og videoer</h2>
+<ul class="list">
+<li><b>Walpole, 9. utg.</b>4.1–4.2, og 4.3 fram til «What If the Function Is Nonlinear?». Resten av 4.3 hører til tema 7.</li>
+<li><b>Temavideoer</b>Forventningsverdi, varians og standardavvik. Forventningsverdi av funksjoner av stokastiske variabler. Kovarians og korrelasjon. Forventningsverdi og varians til lineære funksjoner. Noen flere regneregler for forventningsverdi og varians.<small><a href="https://wiki.math.ntnu.no/tma4245/2026v/temavideoer">Videoene på kurswikien</a> · <a href="https://tma4245.math.ntnu.no/forventing-og-varians">Temasiden</a></small></li>
+</ul>
+</section>
